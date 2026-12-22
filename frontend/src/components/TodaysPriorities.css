@@ -1,0 +1,215 @@
+/* =====================
+   Today's Priorities card
+   Colors come from the shared theme variables in index.css
+===================== */
+
+.priorities-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
+}
+
+.priorities-card h3,
+.priorities-card p {
+  margin: 0;
+}
+
+/* ===== Heading ===== */
+
+.priorities-heading {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.priorities-card .card-subtitle {
+  display: block;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.priorities-heading h3 {
+  margin-top: 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  color: var(--heading);
+}
+
+.priorities-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+
+/* ===== Task list (scrolls when there are many tasks) ===== */
+
+.priority-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 130px;
+  max-height: 200px;
+  padding: 2px 4px 2px 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.priority-item {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Hidden from view, but the keyboard can still reach it */
+.priority-item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* ===== Custom checkbox ===== */
+
+.custom-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  color: transparent;
+  transition: 0.2s;
+}
+
+.priority-item input:checked + .custom-check {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.priority-item input:focus-visible + .custom-check {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.priority-item input:disabled ~ span {
+  opacity: 0.5;
+}
+
+.priority-text {
+  min-width: 0;
+  color: var(--heading);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.priority-done {
+  color: var(--text);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .priority-item:hover {
+    background: var(--hover);
+    border-color: var(--accent);
+  }
+}
+
+/* ===== Empty, error and loading states ===== */
+
+.priority-empty,
+.priority-loader-container {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  box-sizing: border-box;
+  background: var(--soft);
+  border-radius: 12px;
+}
+
+.priority-empty {
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.priority-empty p {
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.priority-empty small {
+  color: var(--text);
+  font-size: 11px;
+}
+
+.priority-error {
+  flex-shrink: 0;
+  margin-top: 10px;
+  color: #b83d57;
+  font-size: 11px;
+}
+
+.priority-loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: prioritySpin 0.8s linear infinite;
+}
+
+@keyframes prioritySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Smaller screens ===== */
+
+@media (max-width: 900px) {
+  .priorities-card {
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .priorities-card {
+    padding: 18px;
+  }
+}

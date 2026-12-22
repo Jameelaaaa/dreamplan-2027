@@ -1,0 +1,1104 @@
+/* =========================
+   Habit Page Theme Variables
+========================= */
+
+.habit-page {
+  --habit-card: #ffffff;
+  --habit-surface: #f7f2fa;
+  --habit-item: #f7f2fa;
+  --habit-heading: #43245e;
+  --habit-text: #593675;
+  --habit-muted: #927da2;
+  --habit-border: #e7dcef;
+  --habit-accent: #76538c;
+  --habit-accent-hover: #43245e;
+  --habit-track: #e7dcef;
+  --habit-shadow: rgba(67, 36, 94, 0.06);
+
+  min-height: 100vh;
+  animation: habitFade 0.4s ease;
+}
+
+/* =========================
+   Lavender Dream
+========================= */
+
+body[data-theme="lavender"] .habit-page {
+  --habit-card: #ffffff;
+  --habit-surface: #f7f2fa;
+  --habit-item: #f7f2fa;
+  --habit-heading: #43245e;
+  --habit-text: #593675;
+  --habit-muted: #927da2;
+  --habit-border: #e7dcef;
+  --habit-accent: #76538c;
+  --habit-accent-hover: #43245e;
+  --habit-track: #e7dcef;
+}
+
+/* =========================
+   Soft Lilac
+========================= */
+
+body[data-theme="lilac"] .habit-page {
+  --habit-card: #f5f0fa;
+  --habit-surface: #e7dcef;
+  --habit-item: #eee5f6;
+  --habit-heading: #503267;
+  --habit-text: #62447a;
+  --habit-muted: #89729c;
+  --habit-border: #dccbea;
+  --habit-accent: #806096;
+  --habit-accent-hover: #604477;
+  --habit-track: #dccbea;
+}
+
+/* =========================
+   Deep Lavender
+========================= */
+
+body[data-theme="dark"] .habit-page {
+  --habit-card: #e5d9f0;
+  --habit-surface: #f0e8f7;
+  --habit-item: #eee5f6;
+  --habit-heading: #39204f;
+  --habit-text: #513468;
+  --habit-muted: #79618e;
+  --habit-border: #cbb5df;
+  --habit-accent: #65417f;
+  --habit-accent-hover: #43245e;
+  --habit-track: #dccbea;
+  --habit-shadow: rgba(55, 30, 75, 0.1);
+}
+
+/* =========================
+   Reset
+========================= */
+
+.habit-page h1,
+.habit-page h3,
+.habit-page h4,
+.habit-page p {
+  margin: 0;
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes habitFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Page Heading
+========================= */
+
+.habit-title {
+  margin-bottom: 28px;
+}
+
+.habit-page .card-subtitle {
+  display: block;
+  color: var(--habit-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.habit-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: var(--habit-heading);
+  margin: 8px 0;
+}
+
+.habit-title p {
+  color: var(--habit-muted);
+  font-size: 13px;
+}
+
+/* =========================
+   Main Card
+========================= */
+
+.habit-card,
+.habit-history-card {
+  box-sizing: border-box;
+  background: var(--habit-card);
+  border: 1px solid var(--habit-border);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 850px;
+  box-shadow: 0 5px 20px var(--habit-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.habit-history-card {
+  margin-top: 24px;
+}
+
+/* =========================
+   Card Heading
+========================= */
+
+.habit-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--habit-accent);
+  margin-bottom: 25px;
+}
+
+.habit-heading svg {
+  flex-shrink: 0;
+}
+
+.habit-heading h3 {
+  color: var(--habit-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.habit-heading p {
+  color: var(--habit-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* =========================
+   Date Selector
+========================= */
+
+.habit-date-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  color: var(--habit-text);
+  font-size: 13px;
+}
+
+.habit-date-selector > svg {
+  color: var(--habit-accent);
+  flex-shrink: 0;
+}
+
+.habit-date-selector label {
+  font-weight: 600;
+}
+
+/* =========================
+   Custom Date Picker
+========================= */
+
+.habit-date-picker {
+  position: relative;
+  display: inline-flex;
+  z-index: 10;
+}
+
+/* Date Button */
+
+.habit-date-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 39px;
+  padding: 8px 13px;
+  border: 1px solid var(--habit-border);
+  border-radius: 10px;
+  background: var(--habit-surface);
+  color: var(--habit-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.habit-date-trigger:hover,
+.habit-date-trigger.active {
+  border-color: var(--habit-accent);
+  background: var(--habit-card);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.09);
+}
+
+.habit-date-trigger svg {
+  color: var(--habit-accent);
+  flex-shrink: 0;
+}
+
+.habit-date-chevron {
+  transition: transform 0.2s ease;
+}
+
+.habit-date-chevron.rotated {
+  transform: rotate(90deg);
+}
+
+/* Calendar Popup */
+
+.habit-date-popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 285px;
+  padding: 17px;
+  background: var(--habit-card);
+  border: 1px solid var(--habit-border);
+  border-radius: 15px;
+  box-shadow: 0 12px 35px rgba(67, 36, 94, 0.16);
+  z-index: 100;
+  animation: habitCalendarOpen 0.18s ease;
+}
+
+@keyframes habitCalendarOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calendar Header */
+
+.habit-date-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.habit-date-popup-header strong {
+  color: var(--habit-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.habit-date-popup-header button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--habit-border);
+  border-radius: 8px;
+  background: var(--habit-surface);
+  color: var(--habit-accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.habit-date-popup-header button:hover:not(:disabled) {
+  background: var(--habit-accent);
+  border-color: var(--habit-accent);
+  color: #ffffff;
+}
+
+.habit-date-popup-header button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Weekday Names */
+
+.habit-date-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.habit-date-weekdays span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  color: var(--habit-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Calendar Days Grid */
+
+.habit-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.habit-date-empty {
+  height: 32px;
+}
+
+/* Individual Day */
+
+.habit-date-day {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--habit-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.habit-date-day:hover:not(:disabled) {
+  background: var(--habit-surface);
+  border-color: var(--habit-border);
+  color: var(--habit-accent);
+}
+
+/* Today's Date */
+
+.habit-date-day.today {
+  border-color: var(--habit-accent);
+  color: var(--habit-accent);
+  font-weight: 700;
+}
+
+/* Selected Date */
+
+.habit-date-day.selected {
+  background: var(--habit-accent);
+  border-color: var(--habit-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.habit-date-day.selected:hover {
+  background: var(--habit-accent-hover);
+  color: #ffffff;
+}
+
+/* Future Dates */
+
+.habit-date-day:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Calendar Footer */
+
+.habit-date-popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--habit-border);
+}
+
+.habit-date-popup-footer span {
+  color: var(--habit-muted);
+  font-size: 10px;
+}
+
+.habit-date-popup-footer button {
+  padding: 7px 13px;
+  border: 1px solid var(--habit-accent);
+  border-radius: 8px;
+  background: var(--habit-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.habit-date-popup-footer button:hover {
+  background: var(--habit-accent-hover);
+  border-color: var(--habit-accent-hover);
+}
+
+/* =========================
+   Progress
+========================= */
+
+.habit-progress {
+  background: var(--habit-surface);
+  border: 1px solid var(--habit-border);
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 24px;
+}
+
+.habit-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 11px;
+  color: var(--habit-text);
+  font-size: 12px;
+}
+
+.habit-progress-info strong {
+  color: var(--habit-heading);
+  font-size: 14px;
+}
+
+.habit-progress-track {
+  width: 100%;
+  height: 9px;
+  background: var(--habit-track);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.habit-progress-fill {
+  height: 100%;
+  background: var(--habit-accent);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* =========================
+   Input Area
+========================= */
+
+.habit-input-area {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.habit-input-area input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid var(--habit-border);
+  border-radius: 11px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  color: var(--habit-text);
+  background: var(--habit-surface);
+  transition: 0.2s ease;
+}
+
+.habit-input-area input::placeholder {
+  color: var(--habit-muted);
+}
+
+.habit-input-area input:focus {
+  border-color: var(--habit-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.habit-input-area button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 11px;
+  background: var(--habit-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.habit-input-area button:hover:not(:disabled) {
+  background: var(--habit-accent-hover);
+}
+
+/* =========================
+   Habit List
+========================= */
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.habit-empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--habit-muted);
+  font-size: 13px;
+  background: var(--habit-surface);
+  border: 1px solid var(--habit-border);
+  border-radius: 12px;
+}
+
+/* =========================
+   Individual Habit
+========================= */
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: var(--habit-item);
+  border: 1px solid var(--habit-border);
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.habit-item:hover {
+  border-color: var(--habit-accent);
+}
+
+.habit-item > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--habit-text);
+  overflow-wrap: anywhere;
+}
+
+.habit-item > span.habit-done {
+  text-decoration: line-through;
+  color: var(--habit-muted);
+}
+
+/* =========================
+   Current Streak
+========================= */
+
+.habit-streak {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--habit-accent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.habit-streak span {
+  color: var(--habit-accent);
+  font-size: 12px;
+}
+
+/* =========================
+   Edit Habit Input
+========================= */
+
+.habit-edit-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--habit-border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--habit-surface);
+  color: var(--habit-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.habit-edit-input:focus {
+  border-color: var(--habit-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+/* =========================
+   Edit and Delete Buttons
+========================= */
+
+.habit-edit-button,
+.habit-delete {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  padding: 7px;
+  transition: 0.2s ease;
+}
+
+.habit-edit-button {
+  color: var(--habit-accent);
+}
+
+.habit-edit-button:hover:not(:disabled) {
+  color: var(--habit-accent-hover);
+  background: var(--habit-surface);
+}
+
+.habit-delete {
+  color: var(--habit-muted);
+}
+
+.habit-delete:hover:not(:disabled) {
+  color: #b34d65;
+  background: #fff0f2;
+}
+
+/* =========================
+   Complete Button
+========================= */
+
+.habit-check {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid var(--habit-accent);
+  border-radius: 7px;
+  background: var(--habit-card);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s ease;
+}
+
+.habit-check.checked {
+  background: var(--habit-accent);
+  border-color: var(--habit-accent);
+}
+
+/* =========================
+   Error Message
+========================= */
+
+.habit-error {
+  margin: 0 0 16px;
+  padding: 10px 13px;
+  background: #fff2f5;
+  border: 1px solid #f3dce2;
+  border-radius: 8px;
+  color: #bd3d4b;
+  font-size: 12px;
+}
+
+/* =========================
+   Disabled Buttons
+========================= */
+
+.habit-check:disabled,
+.habit-edit-button:disabled,
+.habit-delete:disabled,
+.habit-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Monthly History Heading
+========================= */
+
+.habit-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.habit-history-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--habit-accent);
+}
+
+.habit-history-title svg {
+  flex-shrink: 0;
+}
+
+.habit-history-title h3 {
+  color: var(--habit-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.habit-history-title p {
+  color: var(--habit-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* =========================
+   Month Controls
+========================= */
+
+.habit-month-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-month-controls .month-picker-trigger {
+  min-width: 175px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.habit-this-month-btn {
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--habit-accent);
+  border-radius: 9px;
+  background: var(--habit-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.habit-this-month-btn:hover {
+  background: var(--habit-accent-hover);
+  border-color: var(--habit-accent-hover);
+}
+
+/* =========================
+   Selected Month
+========================= */
+
+.habit-selected-month {
+  margin: 60px 0 16px;
+  color: var(--habit-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+}
+
+/* =========================
+   Total Calendar Days
+========================= */
+
+.habit-calendar-days {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--habit-border);
+  border-radius: 12px;
+  background: var(--habit-surface);
+  color: var(--habit-accent);
+}
+
+.habit-calendar-days div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.habit-calendar-days strong {
+  color: var(--habit-heading);
+  font-size: 20px;
+}
+
+.habit-calendar-days span {
+  color: var(--habit-muted);
+  font-size: 11px;
+}
+
+/* =========================
+   Monthly Summary
+========================= */
+
+.habit-month-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.habit-summary-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid var(--habit-border);
+  border-radius: 12px;
+  background: var(--habit-surface);
+  color: var(--habit-accent);
+}
+
+.habit-summary-box.missed {
+  color: #b16a7a;
+}
+
+.habit-summary-box div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.habit-summary-box strong {
+  color: var(--habit-heading);
+  font-size: 20px;
+}
+
+.habit-summary-box span {
+  color: var(--habit-muted);
+  font-size: 11px;
+}
+
+/* =========================
+   Monthly Habit Records
+========================= */
+
+.habit-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.habit-history-item {
+  padding: 17px;
+  border: 1px solid var(--habit-border);
+  border-radius: 13px;
+  background: var(--habit-item);
+}
+
+.habit-history-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.habit-history-item-top h4 {
+  color: var(--habit-heading);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.habit-history-percentage {
+  flex-shrink: 0;
+  color: var(--habit-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================
+   Monthly Completed / Missed
+========================= */
+
+.habit-history-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+
+.habit-history-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.habit-history-stat.completed {
+  color: var(--habit-accent);
+}
+
+.habit-history-stat.missed {
+  color: #b16a7a;
+}
+
+/* =========================
+   Monthly Progress Bar
+========================= */
+
+.habit-history-track {
+  width: 100%;
+  height: 8px;
+  background: var(--habit-track);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.habit-history-fill {
+  height: 100%;
+  background: var(--habit-accent);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.habit-history-total {
+  margin-top: 9px;
+  color: var(--habit-muted);
+  font-size: 10px;
+}
+
+/* =========================
+   PAGE LOADER
+========================= */
+
+.page-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.page-loader {
+  --loader-track: #e7dcef;
+  --loader-color: #76538c;
+
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--loader-track);
+  border-top-color: var(--loader-color);
+  border-radius: 50%;
+  animation: page-loader-spin 0.8s linear infinite;
+}
+
+body[data-theme="lilac"] .page-loader {
+  --loader-track: #dccbea;
+  --loader-color: #806096;
+}
+
+body[data-theme="dark"] .page-loader {
+  --loader-track: #cbb5df;
+  --loader-color: #65417f;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 600px) {
+  .habit-card,
+  .habit-history-card {
+    padding: 18px;
+  }
+
+  .habit-title h1 {
+    font-size: 25px;
+  }
+
+  .habit-input-area {
+    flex-direction: column;
+  }
+
+  .habit-input-area button {
+    width: 100%;
+  }
+
+  .habit-date-selector {
+    flex-wrap: wrap;
+  }
+
+  .habit-date-popup {
+    left: 0;
+    width: min(285px, calc(100vw - 55px));
+  }
+
+  .habit-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .habit-month-controls {
+    width: 100%;
+  }
+
+  .habit-month-controls .month-picker-trigger {
+    min-width: 0;
+  }
+
+  .habit-this-month-btn {
+    flex: 0 0 auto;
+  }
+
+  .habit-calendar-days {
+    padding: 13px;
+  }
+
+  .habit-month-summary {
+    gap: 9px;
+  }
+
+  .habit-summary-box {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .habit-summary-box strong {
+    font-size: 17px;
+  }
+
+  .habit-summary-box span {
+    font-size: 10px;
+  }
+
+  .habit-history-stats {
+    gap: 12px;
+  }
+
+  .habit-item {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .habit-streak span {
+    font-size: 11px;
+  }
+}
+
+/* =========================
+   Extra Space Above Selected Month
+========================= */
+
+.habit-history-card .habit-selected-month {
+  display: block !important;
+  margin-top: 20px !important;
+  margin-bottom: 16px !important;
+  padding-top: 0 !important;
+}

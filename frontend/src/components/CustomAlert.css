@@ -1,0 +1,319 @@
+/* =========================
+   ALERT OVERLAY
+========================= */
+
+.custom-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(45, 27, 61, 0.32);
+  backdrop-filter: blur(5px);
+
+  animation: alertOverlayIn 0.2s ease;
+}
+
+/* =========================
+   ALERT BOX
+========================= */
+
+.custom-alert-box {
+  --alert-accent: #76538c;
+  --alert-icon-bg: #f8f1df;
+
+  position: relative;
+
+  width: 100%;
+  max-width: 410px;
+
+  box-sizing: border-box;
+  padding: 28px 30px 32px;
+
+  border: 1px solid #e7dcef;
+  border-radius: 22px;
+
+  background: #ffffff;
+
+  box-shadow: 0 18px 55px rgba(67, 36, 94, 0.18);
+
+  text-align: center;
+
+  animation: alertPopupIn 0.3s ease;
+}
+
+.custom-alert-error {
+  --alert-accent: #b85d69;
+  --alert-icon-bg: #fff0f2;
+}
+
+.custom-alert-warning,
+.custom-alert-confirm {
+  --alert-accent: #9a7945;
+  --alert-icon-bg: #fbf3e5;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.custom-alert-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f7f2fa;
+  color: #806b91;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.custom-alert-close:hover {
+  background: #e7dcef;
+  color: #43245e;
+}
+
+/* =========================
+   ALERT ICON
+========================= */
+
+.custom-alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin: 0 auto 22px;
+
+  border-radius: 50%;
+
+  background: var(--alert-icon-bg);
+  color: var(--alert-accent);
+}
+
+/* =========================
+   ALERT HEADING
+========================= */
+
+.custom-alert-box h3 {
+  margin: 0 0 14px;
+
+  color: #43245e;
+
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* =========================
+   ALERT MESSAGE
+========================= */
+
+.custom-alert-box p {
+  max-width: 320px;
+
+  margin: 0 auto;
+
+  padding-top: 0;
+
+  color: #806e8d;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================
+   ALERT ACTION BUTTONS
+========================= */
+
+.custom-alert-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 290px;
+
+  gap: 12px;
+
+  margin: 26px auto 0;
+}
+
+.custom-alert-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  width: 50%;
+  min-width: 0;
+  height: 48px;
+
+  padding: 0 10px;
+
+  border: none;
+  border-radius: 11px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Confirm / Okay Button */
+
+.custom-alert-ok,
+.custom-alert-confirm {
+  background: var(--alert-accent);
+  color: #ffffff;
+}
+
+.custom-alert-ok:hover,
+.custom-alert-confirm:hover {
+  filter: brightness(0.9);
+}
+
+/* Cancel Button */
+
+.custom-alert-cancel {
+  background: #f2ebf7;
+  color: #604477;
+}
+
+.custom-alert-cancel:hover {
+  background: #e7dcef;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes alertOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes alertPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   LILAC THEME
+========================= */
+
+body[data-theme="lilac"] .custom-alert-box {
+  background: #f5f0fa;
+  border-color: #dccbea;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+body[data-theme="dark"] .custom-alert-box {
+  background: #e5d9f0;
+  border-color: #cbb5df;
+}
+
+body[data-theme="dark"] .custom-alert-box h3 {
+  color: #39204f;
+}
+
+body[data-theme="dark"] .custom-alert-box p {
+  color: #62447a;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+  .custom-alert-overlay {
+    padding: 16px;
+  }
+
+  .custom-alert-box {
+    max-width: 100%;
+    padding: 26px 20px 28px;
+    border-radius: 19px;
+  }
+
+  .custom-alert-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 19px;
+  }
+
+  .custom-alert-box h3 {
+    font-size: 21px;
+    margin-bottom: 13px;
+  }
+
+  .custom-alert-box p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .custom-alert-actions {
+    gap: 10px;
+    max-width: 290px;
+    margin-top: 23px;
+  }
+
+  .custom-alert-actions button {
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-alert-overlay,
+  .custom-alert-box {
+    animation: none;
+  }
+}

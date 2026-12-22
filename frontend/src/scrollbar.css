@@ -1,0 +1,76 @@
+/* =========================
+   Themed Scrollbars (whole app)
+   Colors follow body[data-theme]:
+   lavender | lilac | dark (Deep Lavender)
+========================= */
+
+/* Default = Lavender Dream */
+:root {
+  --scroll-track: #f7f2fa;
+  --scroll-thumb: #cdb7de;
+  --scroll-thumb-hover: #b697cc;
+  --scroll-thumb-active: #9b70bd;
+}
+
+html:has(body[data-theme="lavender"]),
+body[data-theme="lavender"] {
+  --scroll-track: #f7f2fa;
+  --scroll-thumb: #cdb7de;
+  --scroll-thumb-hover: #b697cc;
+  --scroll-thumb-active: #9b70bd;
+}
+
+html:has(body[data-theme="lilac"]),
+body[data-theme="lilac"] {
+  --scroll-track: #eee5f6;
+  --scroll-thumb: #bfa5d3;
+  --scroll-thumb-hover: #a98bc2;
+  --scroll-thumb-active: #9275b5;
+}
+
+html:has(body[data-theme="dark"]),
+body[data-theme="dark"] {
+  --scroll-track: #e2d4ee;
+  --scroll-thumb: #ad91c4;
+  --scroll-thumb-hover: #9275b5;
+  --scroll-thumb-active: #76538c;
+}
+
+/* Chrome, Edge, Safari */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid var(--scroll-track);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scroll-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}

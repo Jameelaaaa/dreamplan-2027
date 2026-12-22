@@ -1,0 +1,363 @@
+/* =====================
+   Calendar Card
+   Saare colors index.css ke common theme colors se aate hain
+===================== */
+
+.calendar-card {
+  --cal-card-bg: var(--card-bg);
+  --cal-border: var(--border);
+  --cal-heading: var(--heading);
+  --cal-text: var(--text);
+  --cal-muted: var(--text);
+  --cal-light: color-mix(in srgb, var(--accent) 60%, white);
+  --cal-soft-bg: var(--soft);
+  --cal-hover: var(--hover);
+  --cal-accent: var(--accent);
+  --cal-accent-hover: var(--accent-hover);
+  --cal-selected: var(--hover);
+  --cal-dot: var(--accent);
+
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 22px;
+  background: var(--cal-card-bg);
+  border: 1px solid var(--cal-border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
+}
+
+/* Remove default margins so spacing is fully controlled below */
+.calendar-card h3,
+.calendar-card h4,
+.calendar-card p {
+  margin: 0;
+}
+
+/* =====================
+   Calendar Header
+===================== */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.calendar-card .card-subtitle {
+  display: block;
+  color: var(--cal-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.calendar-header h3 {
+  margin-top: 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  color: var(--cal-heading);
+}
+
+.calendar-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--cal-soft-bg);
+  color: var(--cal-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================
+   Month Navigation
+===================== */
+
+.calendar-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-month h4 {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: var(--cal-heading);
+}
+
+.calendar-month button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: var(--cal-soft-bg);
+  color: var(--cal-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* =====================
+   Calendar Grid
+   Always 1 header row + 6 date rows, so the card keeps the
+   same height in every month (5 or 6 weeks).
+===================== */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 30px repeat(6, 40px);
+  gap: 6px;
+  text-align: center;
+}
+
+.calendar-day-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--cal-light);
+  font-weight: 600;
+}
+
+.calendar-date,
+.calendar-empty {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  border-radius: 10px;
+}
+
+.calendar-date {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cal-text);
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: inherit;
+}
+
+/* Today */
+
+.calendar-date.today {
+  background: var(--cal-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Selected Date */
+
+.calendar-date.selected {
+  outline: 2px solid var(--cal-light);
+  outline-offset: 1px;
+  background: var(--cal-selected);
+  color: var(--cal-heading);
+  font-weight: 700;
+}
+
+.calendar-date.today.selected {
+  background: var(--cal-accent-hover);
+  color: #ffffff;
+  outline-color: var(--cal-light);
+}
+
+/* =====================
+   Event Indicator
+===================== */
+
+.calendar-date.has-events {
+  font-weight: 700;
+}
+
+.calendar-event-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cal-dot);
+}
+
+.calendar-date.today .calendar-event-dot {
+  background: #ffffff;
+}
+
+.calendar-date.selected .calendar-event-dot {
+  background: var(--cal-accent);
+}
+
+/* Aaj ki date selected ho to dot white dikhe */
+.calendar-date.today.selected .calendar-event-dot {
+  background: #ffffff;
+}
+
+/* =====================
+   Selected Date Details
+   Fixed-size box: content scrolls inside, so selecting a busy
+   date never pushes the dashboard layout.
+===================== */
+
+.calendar-selected-details {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 170px;
+  margin-top: 18px;
+  padding: 16px;
+  overflow-y: auto;
+  border-radius: 13px;
+  background: var(--cal-soft-bg);
+  border: 1px solid var(--cal-border);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--cal-light) transparent;
+}
+
+.calendar-selected-details::-webkit-scrollbar {
+  width: 6px;
+}
+
+.calendar-selected-details::-webkit-scrollbar-thumb {
+  background: var(--cal-light);
+  border-radius: 10px;
+}
+
+.calendar-selected-details > h4 {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  color: var(--cal-heading);
+}
+
+/* Placeholder / loading / error text: centered in the box */
+.calendar-selected-details > p {
+  margin: auto 0;
+  font-size: 12px;
+  color: var(--cal-muted);
+  text-align: center;
+}
+
+/* =====================
+   Selected Events List
+===================== */
+
+.calendar-selected-events {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calendar-selected-events > p {
+  padding: 18px 0;
+  font-size: 12px;
+  color: var(--cal-muted);
+  text-align: center;
+}
+
+.calendar-selected-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px;
+  background: var(--cal-card-bg);
+  border: 1px solid var(--cal-border);
+  border-radius: 10px;
+  color: var(--cal-text);
+  transition: border-color 0.2s;
+}
+
+.calendar-selected-event svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.calendar-selected-event strong {
+  display: block;
+  color: var(--cal-heading);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.calendar-selected-event p {
+  margin-top: 5px;
+  color: var(--cal-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =====================
+   Hover (theme ke according)
+===================== */
+
+@media (hover: hover) {
+  .calendar-month button:hover {
+    background: var(--cal-hover);
+    color: var(--cal-heading);
+  }
+
+  .calendar-date:hover {
+    background: var(--cal-hover);
+    color: var(--cal-heading);
+  }
+
+  .calendar-date.today:hover {
+    background: var(--cal-accent-hover);
+    color: #ffffff;
+  }
+
+  .calendar-date.selected:hover {
+    background: var(--cal-hover);
+    outline-color: var(--cal-accent);
+  }
+
+  .calendar-date.today.selected:hover {
+    background: var(--cal-accent-hover);
+    color: #ffffff;
+  }
+
+  .calendar-selected-event:hover {
+    border-color: var(--cal-light);
+  }
+}
+
+/* Keyboard se navigate karne par */
+.calendar-month button:focus-visible,
+.calendar-date:focus-visible {
+  outline: 2px solid var(--cal-accent);
+  outline-offset: 1px;
+}
+
+/* =====================
+   Responsive
+===================== */
+
+@media (max-width: 600px) {
+  .calendar-card {
+    padding: 16px;
+  }
+
+  .calendar-grid {
+    grid-template-rows: 28px repeat(6, 36px);
+    gap: 4px;
+  }
+
+  .calendar-selected-details {
+    height: 160px;
+    padding: 12px;
+  }
+}

@@ -1,0 +1,120 @@
+/* =========================
+   Dashboard Page
+   (card styles live in each component's own CSS file)
+========================= */
+
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Row 1: Progress + Priorities
+========================= */
+
+.dashboard-page .dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+
+.dashboard-page .dashboard-grid > * {
+  min-width: 0;
+}
+
+/* =========================
+   Row 2: Calendar | Events + Inspiration
+   Calendar decides the row height.
+   - Upcoming Events: as tall as its content (list scrolls past 380px)
+   - Daily Inspiration: fills all the remaining height
+========================= */
+
+.dashboard-page .bottom-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+
+.dashboard-page .bottom-dashboard-grid > * {
+  min-width: 0;
+}
+
+.dashboard-page .side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dashboard-page .side-stack-events {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.dashboard-page .side-stack-events > * {
+  margin: 0;
+}
+
+/* flex-basis 0 = its content never pushes the row taller */
+.dashboard-page .side-stack-inspiration {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 260px;
+  display: flex;
+}
+
+.dashboard-page .side-stack-inspiration > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+/* =========================
+   Row 3: Quick Notes (full width)
+========================= */
+
+.dashboard-page .notes-row {
+  margin-top: 22px;
+  min-width: 0;
+}
+
+.dashboard-page .notes-row > * {
+  margin: 0;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+  .dashboard-page .dashboard-grid,
+  .dashboard-page .bottom-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-page .side-stack-inspiration {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-page .dashboard-grid,
+  .dashboard-page .bottom-dashboard-grid,
+  .dashboard-page .side-stack {
+    gap: 16px;
+  }
+
+  .dashboard-page .dashboard-grid,
+  .dashboard-page .bottom-dashboard-grid,
+  .dashboard-page .notes-row {
+    margin-top: 16px;
+  }
+}

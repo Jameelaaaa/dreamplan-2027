@@ -1,0 +1,1139 @@
+/* =========================
+   Events Page Theme Variables
+========================= */
+
+.events-page {
+  --events-card: #ffffff;
+  --events-surface: #f7f2fa;
+  --events-entry: #f7f2fa;
+  --events-input: #faf8fc;
+  --events-heading: #43245e;
+  --events-text: #593675;
+  --events-muted: #927da2;
+  --events-border: #e7dcef;
+  --events-accent: #76538c;
+  --events-accent-hover: #43245e;
+  --events-shadow: rgba(67, 36, 94, 0.06);
+
+  animation: eventsFade 0.4s ease;
+}
+
+/* =========================
+   Lavender Dream
+========================= */
+
+body[data-theme="lavender"] .events-page {
+  --events-card: #ffffff;
+  --events-surface: #f7f2fa;
+  --events-entry: #f7f2fa;
+  --events-input: #faf8fc;
+  --events-heading: #43245e;
+  --events-text: #593675;
+  --events-muted: #927da2;
+  --events-border: #e7dcef;
+  --events-accent: #76538c;
+  --events-accent-hover: #43245e;
+  --events-shadow: rgba(67, 36, 94, 0.06);
+}
+
+/* =========================
+   Soft Lilac
+========================= */
+
+body[data-theme="lilac"] .events-page {
+  --events-card: #f5f0fa;
+  --events-surface: #ffffff;
+  --events-entry: #eee5f6;
+  --events-input: #ffffff;
+  --events-heading: #503267;
+  --events-text: #62447a;
+  --events-muted: #89729c;
+  --events-border: #dccbea;
+  --events-accent: #806096;
+  --events-accent-hover: #604477;
+  --events-shadow: rgba(80, 50, 103, 0.07);
+}
+
+/* =========================
+   Deep Lavender
+========================= */
+
+body[data-theme="dark"] .events-page {
+  --events-card: #e5d9f0;
+  --events-surface: #f0e8f7;
+  --events-entry: #d8c8e8;
+  --events-input: #eee5f6;
+  --events-heading: #39204f;
+  --events-text: #513468;
+  --events-muted: #79618e;
+  --events-border: #cbb5df;
+  --events-accent: #65417f;
+  --events-accent-hover: #43245e;
+  --events-shadow: rgba(55, 30, 75, 0.1);
+}
+
+/* RESET DEFAULT MARGINS */
+
+.events-page h1,
+.events-page h3,
+.events-page h4,
+.events-page p {
+  margin: 0;
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes eventsFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Page Heading
+========================= */
+
+.events-title {
+  margin-bottom: 28px;
+}
+
+.events-page .card-subtitle {
+  display: block;
+  color: var(--events-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.events-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  color: var(--events-heading);
+  margin: 8px 0;
+}
+
+.events-title p {
+  color: var(--events-muted);
+  font-size: 13px;
+}
+
+/* =========================
+   Add Event Card
+========================= */
+
+.events-form-card {
+  background: var(--events-card);
+  border: 1px solid var(--events-border);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px var(--events-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   Form Card Heading
+========================= */
+
+.events-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+  color: var(--events-accent);
+}
+
+.events-section-heading svg {
+  flex-shrink: 0;
+}
+
+.events-section-heading h3 {
+  color: var(--events-heading);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.events-section-heading p {
+  color: var(--events-muted);
+  font-size: 12px;
+}
+
+/* =========================
+   Form
+========================= */
+
+.events-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.event-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-form-group label {
+  color: var(--events-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.event-form-group input,
+.event-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid var(--events-border);
+  border-radius: 10px;
+  background: var(--events-input);
+  color: var(--events-text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.event-form-group input:focus,
+.event-form-group textarea:focus {
+  border-color: var(--events-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.event-form-group textarea {
+  min-height: 85px;
+  height: 85px;
+  resize: none;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.event-form-group input::placeholder,
+.event-form-group textarea::placeholder {
+  color: var(--events-muted);
+  opacity: 0.8;
+}
+
+/* =========================
+   Event Date Picker
+   Matches Monthly Event History Calendar
+========================= */
+
+.event-date-picker {
+  --edp-surface: #f7f2fa;
+  --edp-popup: #ffffff;
+  --edp-heading: #43245e;
+  --edp-text: #593675;
+  --edp-muted: #927da2;
+  --edp-border: #e7dcef;
+  --edp-hover: #f0e8f7;
+  --edp-accent: #76538c;
+  --edp-accent-hover: #43245e;
+  --edp-shadow: rgba(67, 36, 94, 0.18);
+
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* LAVENDER */
+
+body[data-theme="lavender"] .event-date-picker {
+  --edp-surface: #f7f2fa;
+  --edp-popup: #ffffff;
+  --edp-heading: #43245e;
+  --edp-text: #593675;
+  --edp-muted: #927da2;
+  --edp-border: #e7dcef;
+  --edp-hover: #f0e8f7;
+  --edp-accent: #76538c;
+  --edp-accent-hover: #43245e;
+}
+
+/* LILAC */
+
+body[data-theme="lilac"] .event-date-picker {
+  --edp-surface: #ffffff;
+  --edp-popup: #f5f0fa;
+  --edp-heading: #503267;
+  --edp-text: #62447a;
+  --edp-muted: #89729c;
+  --edp-border: #dccbea;
+  --edp-hover: #e7dcef;
+  --edp-accent: #806096;
+  --edp-accent-hover: #604477;
+}
+
+/* DARK */
+
+body[data-theme="dark"] .event-date-picker {
+  --edp-surface: #f0e8f7;
+  --edp-popup: #e9ddf2;
+  --edp-heading: #39204f;
+  --edp-text: #513468;
+  --edp-muted: #79618e;
+  --edp-border: #cbb5df;
+  --edp-hover: #dccbea;
+  --edp-accent: #65417f;
+  --edp-accent-hover: #43245e;
+  --edp-shadow: rgba(55, 30, 75, 0.25);
+}
+
+/* =========================
+   Date Trigger
+========================= */
+
+.event-date-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+
+  padding: 12px 15px;
+
+  border: 1px solid var(--edp-border);
+  border-radius: 10px;
+
+  background: var(--edp-surface);
+  color: var(--edp-text);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-date-picker-trigger svg {
+  color: var(--edp-accent);
+  flex-shrink: 0;
+}
+
+.event-date-picker-trigger:hover,
+.event-date-picker-trigger[aria-expanded="true"] {
+  border-color: var(--edp-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+/* =========================
+   Calendar Popup
+========================= */
+
+.event-date-picker-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+
+  z-index: 300;
+
+  width: 300px;
+  max-width: min(300px, calc(100vw - 55px));
+
+  box-sizing: border-box;
+  padding: 16px;
+
+  background: var(--edp-popup);
+
+  border: 1px solid var(--edp-border);
+  border-radius: 16px;
+
+  box-shadow: 0 12px 35px var(--edp-shadow);
+
+  animation: eventDatePickerOpen 0.18s ease;
+}
+
+@keyframes eventDatePickerOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Month Navigation
+========================= */
+
+.event-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.event-date-picker-header strong {
+  color: var(--edp-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.event-date-picker-header button {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--edp-surface);
+  color: var(--edp-accent);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-date-picker-header button:hover {
+  background: var(--edp-hover);
+}
+
+/* =========================
+   Weekday Names
+========================= */
+
+.event-date-picker-weekdays,
+.event-date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.event-date-picker-weekdays {
+  margin-bottom: 7px;
+}
+
+.event-date-picker-weekdays span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 28px;
+
+  color: var(--edp-muted);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================
+   Calendar Dates
+========================= */
+
+.event-date-picker-day {
+  position: relative;
+
+  height: 34px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: var(--edp-text);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-date-picker-day:hover:not(:disabled) {
+  background: var(--edp-hover);
+}
+
+/* DATES OUTSIDE CURRENT MONTH */
+
+.event-date-picker-day:disabled {
+  color: var(--edp-muted);
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* TODAY'S DATE */
+
+.event-date-picker-day.today:not(.selected)::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: var(--edp-accent);
+
+  transform: translateX(-50%);
+}
+
+/* SELECTED DATE */
+
+.event-date-picker-day.selected {
+  background: var(--edp-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.event-date-picker-day.selected:hover {
+  background: var(--edp-accent-hover);
+}
+
+.event-date-picker-day.selected.today::after {
+  background: #ffffff;
+}
+
+/* =========================
+   Calendar Footer
+========================= */
+
+.event-date-picker-footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 13px;
+  padding-top: 11px;
+
+  border-top: 1px solid var(--edp-border);
+}
+
+.event-date-picker-footer button {
+  padding: 8px 16px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: var(--edp-accent);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-date-picker-footer button:hover {
+  background: var(--edp-hover);
+  color: var(--edp-accent-hover);
+}
+
+/* =========================
+   Calendar Responsive
+========================= */
+
+@media (max-width: 600px) {
+  .event-date-picker-popup {
+    width: min(300px, calc(100vw - 55px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-date-picker-popup {
+    animation: none;
+  }
+}
+
+/* =========================
+   Form Buttons
+========================= */
+
+.events-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.event-save-button,
+.event-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.event-save-button {
+  background: var(--events-accent);
+  color: #ffffff;
+  border: none;
+}
+
+.event-save-button:hover {
+  background: var(--events-accent-hover);
+  transform: translateY(-2px);
+}
+
+.event-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.event-cancel-button {
+  background: var(--events-surface);
+  color: var(--events-accent);
+  border: 1px solid var(--events-border);
+}
+
+.event-cancel-button:hover {
+  background: var(--events-entry);
+}
+
+/* =========================
+   Error Message
+========================= */
+
+.events-error {
+  color: #a33b5b;
+  font-size: 12px;
+  background: #fff2f5;
+  border: 1px solid #f3dce2;
+  padding: 10px 13px;
+  border-radius: 8px;
+}
+
+/* =========================
+   Event List Sections
+========================= */
+
+.events-list-section {
+  background: var(--events-card);
+  border: 1px solid var(--events-border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px var(--events-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   Event List Heading
+========================= */
+
+.events-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.events-list-heading h3 {
+  color: var(--events-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.events-list-heading p {
+  color: var(--events-muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.events-list-heading span {
+  flex-shrink: 0;
+  background: var(--events-surface);
+  color: var(--events-accent);
+  padding: 6px 12px;
+  border: 1px solid var(--events-border);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================
+   Monthly Event Navigation
+   Direct children only, so these styles do not affect
+   buttons inside the Month Picker popup.
+========================= */
+
+.events-month-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 15px;
+  margin-bottom: 22px;
+  background: var(--events-surface);
+  border: 1px solid var(--events-border);
+  border-radius: 12px;
+}
+
+.events-month-navigation > button {
+  min-width: 37px;
+  height: 37px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--events-border);
+  border-radius: 9px;
+
+  background: var(--events-card);
+  color: var(--events-accent);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.events-month-navigation > button:hover {
+  background: var(--events-entry);
+  border-color: var(--events-accent);
+  transform: translateY(-1px);
+}
+
+.events-month-navigation > .events-today-button {
+  padding: 0 15px;
+  width: auto;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--events-accent);
+  color: #ffffff;
+  border-color: var(--events-accent);
+}
+
+.events-month-navigation > .events-today-button:hover {
+  background: var(--events-accent-hover);
+  border-color: var(--events-accent-hover);
+  color: #ffffff;
+}
+
+/* MONTH PICKER INSIDE NAVIGATION BAR */
+
+.events-month-navigation .month-picker-trigger {
+  min-width: 190px;
+  padding: 8px 12px;
+  background: var(--events-card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--events-heading);
+}
+
+/* =========================
+   Monthly Event Groups
+========================= */
+
+.events-month-group + .events-month-group {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid var(--events-border);
+}
+
+.events-month-group .events-list-heading {
+  margin-bottom: 15px;
+}
+
+.events-month-group .events-list-heading h3 {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* =========================
+   Event Items - 3 Cards Per Row
+========================= */
+
+.events-page-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  align-items: stretch;
+}
+
+/* =========================
+   Individual Event Card
+========================= */
+
+.event-page-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 15px;
+
+  min-width: 0;
+  padding: 18px;
+
+  border: 1px solid var(--events-border);
+  border-radius: 12px;
+  background: var(--events-entry);
+
+  transition: 0.25s ease;
+}
+
+.event-page-item:hover {
+  border-color: var(--events-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px var(--events-shadow);
+}
+
+/* =========================
+   Event Icon
+========================= */
+
+.event-page-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--events-surface);
+  color: var(--events-accent);
+
+  border: 1px solid var(--events-border);
+  border-radius: 12px;
+}
+
+/* =========================
+   Event Details
+========================= */
+
+.event-page-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-page-details h4 {
+  color: var(--events-heading);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.event-page-details p {
+  color: var(--events-muted);
+  font-size: 12px;
+}
+
+.event-page-details small {
+  display: block;
+  color: var(--events-muted);
+  font-size: 11px;
+  margin-top: 7px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Edit and Delete Buttons
+========================= */
+
+.event-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--events-border);
+}
+
+.event-page-actions button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.event-edit {
+  background: var(--events-surface);
+  color: var(--events-accent);
+  border: 1px solid var(--events-border);
+}
+
+.event-edit:hover {
+  background: var(--events-card);
+  border-color: var(--events-accent);
+}
+
+.event-delete {
+  background: #fff0f2;
+  color: #b45b75;
+  border: 1px solid #f3dce2;
+}
+
+.event-delete:hover {
+  background: #f8dfe5;
+  color: #a33b5b;
+}
+
+/* =========================
+   Empty State
+========================= */
+
+.events-empty {
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-align: center;
+  padding: 22px;
+
+  background: var(--events-surface);
+  border: 1px solid var(--events-border);
+  border-radius: 12px;
+
+  color: var(--events-muted);
+  font-size: 12px;
+}
+
+.events-empty svg {
+  color: var(--events-accent);
+}
+
+.events-empty h4 {
+  color: var(--events-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.events-empty p {
+  color: var(--events-muted);
+  font-size: 12px;
+}
+
+/* =========================
+   PAGE LOADER
+========================= */
+
+.page-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.page-loader {
+  --loader-track: #e7dcef;
+  --loader-color: #76538c;
+
+  width: 28px;
+  height: 28px;
+
+  border: 3px solid var(--loader-track);
+  border-top-color: var(--loader-color);
+  border-radius: 50%;
+
+  animation: page-loader-spin 0.8s linear infinite;
+}
+
+body[data-theme="lilac"] .page-loader {
+  --loader-track: #dccbea;
+  --loader-color: #806096;
+}
+
+body[data-theme="dark"] .page-loader {
+  --loader-track: #cbb5df;
+  --loader-color: #65417f;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================
+   Tablet - 2 Cards Per Row
+========================= */
+
+@media (max-width: 900px) {
+  .events-page-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   Tablet Responsive
+========================= */
+
+@media (max-width: 768px) {
+  .events-form-card,
+  .events-list-section {
+    padding: 20px;
+  }
+
+  .events-title h1 {
+    font-size: 27px;
+  }
+
+  .event-page-item {
+    padding: 15px;
+  }
+
+  .events-month-navigation {
+    gap: 8px;
+  }
+}
+
+/* =========================
+   Mobile - 1 Card Per Row
+========================= */
+
+@media (max-width: 550px) {
+  .events-page-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .events-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .events-month-navigation {
+    padding: 12px;
+  }
+
+  .events-month-navigation .month-picker {
+    flex: 1 1 100%;
+    order: -1;
+  }
+
+  .events-month-navigation .month-picker-trigger {
+    min-width: 0;
+  }
+
+  .events-month-navigation > .events-today-button {
+    flex: 1;
+  }
+
+  .event-page-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .event-page-actions {
+    gap: 5px;
+  }
+
+  .event-page-actions button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .events-list-heading h3 {
+    font-size: 17px;
+  }
+}
+
+/* =========================
+   EVENTS INPUT HOVER & FOCUS
+========================= */
+
+.events-page .event-form-group input,
+.events-page .event-form-group textarea,
+.events-page .event-date-picker-trigger {
+  transition: all 0.2s ease;
+}
+
+.events-page .event-form-group input:hover,
+.events-page .event-form-group textarea:hover,
+.events-page .event-date-picker-trigger:hover {
+  background: #faf6ff;
+  border-color: #b99bd3;
+}
+
+.events-page .event-form-group input:focus,
+.events-page .event-form-group textarea:focus,
+.events-page .event-date-picker-trigger:focus-visible {
+  outline: none;
+  border-color: #9b78bd;
+  box-shadow: 0 0 0 3px rgba(155, 120, 189, 0.18);
+  background: #fff;
+}
+
+/* =========================
+   MONTH NAVIGATION ARROWS
+========================= */
+
+.events-page .events-month-navigation > button:not(.events-today-button) {
+  transition: all 0.2s ease;
+  border-radius: 10px;
+}
+
+.events-page .events-month-navigation > button:not(.events-today-button):hover {
+  background: #eee3f8;
+  color: #593675;
+  border-color: #c9b1df;
+  transform: translateY(-1px);
+}
+
+.events-page
+  .events-month-navigation
+  > button:not(.events-today-button):active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   THIS MONTH BUTTON
+========================= */
+
+.events-page .events-today-button {
+  transition: all 0.2s ease;
+}
+
+.events-page .events-today-button:hover {
+  background: #593675;
+  color: #fff;
+  transform: translateY(-1px);
+}

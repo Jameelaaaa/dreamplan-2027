@@ -1,0 +1,142 @@
+
+from datetime import date
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from database import get_db
+from models import Planner, User
+from schemas import PlannerCreate, PlannerUpdate, PlannerResponse
+from auth import get_current_user
+
+
+router = APIRouter(
+    prefix="/planner",
+    tags=["Daily Planner"]
+)
+
+
+# =========================
+# GET ALL USER PLANS
+# =========================
+@router.get("/", response_model=list[PlannerResponse])
+def get_plans(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    return db.query(Planner).filter(
+        Planner.user_id == current_user.id
+    ).order_by(Planner.plan_date.asc()).all()
+
+
+# =========================
+# GET PLAN FOR A DATE
+# =========================
+@router.get("/{plan_date}", response_model=PlannerResponse)
+def get_plan(
+    plan_date: date,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    plan = db.query(Planner).filter(
+        Planner.user_id == current_user.id,
+        Planner.plan_date == plan_date
+    ).first()
+
+    if not plan:
+        raise HTTPException(
+            status_code=404,
+            detail="Plan not found for this date"
+        )
+
+    return plan
+
+
+# =========================
+# CREATE OR SAVE DAILY PLAN
+# =========================
+@router.post("/", response_model=PlannerResponse, status_code=201)
+def create_plan(
+    plan_data: PlannerCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    existing_plan = db.query(Planner).filter(
+        Planner.user_id == current_user.id,
+        Planner.plan_date == plan_data.plan_date
+    ).first()
+
+    if existing_plan:
+        raise HTTPException(
+            status_code=409,
+            detail="A plan already exists for this date. Update it instead."
+        )
+
+    new_plan = Planner(
+        plan_date=plan_data.plan_date,
+        plan_text=plan_data.plan_text,
+        user_id=current_user.id
+    )
+
+    db.add(new_plan)
+    db.commit()
+    db.refresh(new_plan)
+
+    return new_plan
+
+
+# =========================
+# UPDATE DAILY PLAN
+# =========================
+@router.put("/{plan_date}", response_model=PlannerResponse)
+def update_plan(
+    plan_date: date,
+    plan_data: PlannerUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    plan = db.query(Planner).filter(
+        Planner.user_id == current_user.id,
+        Planner.plan_date == plan_date
+    ).first()
+
+    if not plan:
+        raise HTTPException(
+            status_code=404,
+            detail="Plan not found for this date"
+        )
+
+    plan.plan_text = plan_data.plan_text
+
+    db.commit()
+    db.refresh(plan)
+
+    return plan
+
+
+# =========================
+# DELETE DAILY PLAN
+# =========================
+@router.delete("/{plan_date}")
+def delete_plan(
+    plan_date: date,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    plan = db.query(Planner).filter(
+        Planner.user_id == current_user.id,
+        Planner.plan_date == plan_date
+    ).first()
+
+    if not plan:
+        raise HTTPException(
+            status_code=404,
+            detail="Plan not found"
+        )
+
+    db.delete(plan)
+    db.commit()
+
+    return {
+        "message": "Daily plan deleted successfully"
+    }
