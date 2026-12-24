@@ -1,0 +1,1038 @@
+/* =========================
+   Main Planner Page
+========================= */
+
+.planner-page {
+  min-height: 100vh;
+}
+
+.planner-title {
+  margin-bottom: 28px;
+}
+
+.planner-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: var(--heading);
+  margin: 8px 0;
+}
+
+.planner-title p {
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* =========================
+   Calendar Card
+========================= */
+
+.planner-calendar-card,
+.planner-card,
+.planner-history-card {
+  max-width: 900px;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 18px rgba(67, 36, 94, 0.05);
+}
+
+.planner-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.planner-calendar-heading,
+.planner-card-heading,
+.planner-history-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.planner-heading-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+
+.planner-calendar-heading h3,
+.planner-card-heading h3,
+.planner-history-heading h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--heading);
+  font-size: 19px;
+}
+
+.planner-calendar-heading p,
+.planner-card-heading p,
+.planner-history-heading p {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+/* =========================
+   Monthly / Weekly Switch
+========================= */
+
+.planner-view-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.planner-view-switch button {
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-view-switch button.active {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(67, 36, 94, 0.12);
+}
+
+/* =========================
+   Calendar Navigation
+========================= */
+
+.planner-calendar-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 20px;
+}
+
+.planner-month-name h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--heading);
+  font-size: 21px;
+}
+
+.planner-navigation-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planner-today-button,
+.planner-arrow-button {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--accent);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-today-button {
+  padding: 9px 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+}
+
+.planner-arrow-button {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planner-today-button:hover,
+.planner-arrow-button:hover {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+/* =========================
+   Weekday Names
+========================= */
+
+.planner-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.planner-weekdays div {
+  text-align: center;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================
+   Calendar Grid
+========================= */
+
+.planner-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.planner-calendar-day,
+.planner-calendar-empty {
+  min-width: 0;
+  min-height: 75px;
+  border-radius: 11px;
+}
+
+.planner-calendar-day {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 5px;
+  border: 1px solid transparent;
+  background: var(--soft);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-calendar-day:hover {
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+.planner-calendar-day.selected {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.planner-calendar-day.today:not(.selected) {
+  border-color: var(--accent);
+  background: var(--hover);
+  font-weight: 600;
+}
+
+.planner-day-number {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.planner-day-indicator {
+  position: absolute;
+  bottom: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.planner-calendar-day.selected .planner-day-indicator {
+  background: #ffffff;
+}
+
+/* Weekly View */
+
+.planner-calendar-grid.weekly-grid {
+  gap: 10px;
+}
+
+.planner-calendar-grid.weekly-grid .planner-calendar-day {
+  min-height: 100px;
+  align-items: center;
+  padding-top: 20px;
+}
+
+/* =========================
+   Calendar Legend
+========================= */
+
+.planner-calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.planner-calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.planner-calendar-legend i {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.legend-today {
+  background: var(--border);
+}
+
+.legend-plan {
+  background: var(--accent);
+}
+
+/* =========================
+   Daily Plan Card
+========================= */
+
+.planner-card {
+  margin-bottom: 24px;
+}
+
+.planner-card-heading {
+  margin-bottom: 25px;
+}
+
+/* =========================
+   Form Fields
+========================= */
+
+.planner-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading);
+  margin: 18px 0 9px;
+}
+
+.planner-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--heading);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none !important;
+  box-shadow: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none !important;
+}
+
+.planner-textarea:focus,
+.planner-textarea:active,
+.planner-textarea:hover {
+  border-color: var(--accent);
+  outline: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.planner-textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Planner Footer Buttons
+========================= */
+
+.planner-footer {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.planner-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-save-button:hover {
+  background: var(--accent-hover);
+}
+
+.planner-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cancel Button */
+
+.planner-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--border);
+}
+
+.planner-cancel-button:hover {
+  background: var(--hover);
+}
+
+/* Delete Button */
+
+.planner-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: #b34d65;
+  background: #fff0f2;
+  border: 1px solid #f3d5dc;
+}
+
+.planner-delete-button:hover {
+  background: #ffe1e7;
+}
+
+.planner-cancel-button:disabled,
+.planner-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.planner-saved-message {
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.planner-loading-message {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* =========================
+   MONTHLY PLAN HISTORY
+========================= */
+
+.planner-history-card {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.planner-history-heading {
+  margin-bottom: 22px;
+}
+
+/* Monthly Summary */
+
+.planner-history-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.planner-history-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--hover);
+  color: var(--accent);
+  border-radius: 12px;
+}
+
+.planner-history-summary span {
+  color: var(--text);
+  font-size: 11px;
+}
+
+.planner-history-summary h2 {
+  color: var(--heading);
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+.planner-history-summary > p {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Monthly Plan List */
+
+.planner-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.planner-history-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.planner-history-date {
+  min-width: 115px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.planner-history-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.planner-history-content p {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.planner-history-view-button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-history-view-button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Empty State */
+
+.planner-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.planner-history-empty h4 {
+  color: var(--heading);
+  font-size: 14px;
+}
+
+.planner-history-empty p {
+  font-size: 11px;
+}
+
+/* =========================
+   HISTORY MONTH NAVIGATION
+========================= */
+
+.planner-history-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.planner-history-month-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.planner-history-month-box h3 {
+  min-width: 135px;
+  margin: 0;
+  text-align: center;
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+}
+
+.planner-history-arrow {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-history-arrow:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.planner-history-today-button {
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 10px 15px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.planner-history-today-button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* =========================
+   Planner Custom Date Picker
+========================= */
+
+.planner-date-picker {
+  --pdp-surface: var(--soft);
+  --pdp-popup: var(--card-bg);
+  --pdp-heading: var(--heading);
+  --pdp-text: var(--text);
+  --pdp-muted: var(--text);
+  --pdp-border: var(--border);
+  --pdp-hover: var(--hover);
+  --pdp-accent: var(--accent);
+  --pdp-accent-hover: var(--accent-hover);
+  --pdp-shadow: rgba(67, 36, 94, 0.18);
+
+  position: relative;
+  width: 100%;
+}
+
+/* Trigger */
+
+.planner-date-picker-trigger {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 15px;
+  border: 1px solid var(--pdp-border);
+  border-radius: 10px;
+  background: var(--pdp-surface);
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-trigger svg {
+  color: var(--pdp-accent);
+  flex-shrink: 0;
+}
+
+.planner-date-picker-trigger:hover,
+.planner-date-picker-trigger[aria-expanded="true"] {
+  border-color: var(--pdp-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+/* Popup */
+
+.planner-date-picker-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 300;
+  width: 300px;
+  max-width: min(300px, calc(100vw - 55px));
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--pdp-popup);
+  border: 1px solid var(--pdp-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--pdp-shadow);
+  animation: plannerDatePickerOpen 0.18s ease;
+}
+
+@keyframes plannerDatePickerOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Month Navigation */
+
+.planner-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.planner-date-picker-header strong {
+  color: var(--pdp-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.planner-date-picker-header button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9px;
+  background: var(--pdp-surface);
+  color: var(--pdp-accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-header button:hover {
+  background: var(--pdp-hover);
+}
+
+/* Weekdays and Dates */
+
+.planner-date-picker-weekdays,
+.planner-date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.planner-date-picker-weekdays {
+  margin-bottom: 7px;
+}
+
+.planner-date-picker-weekdays span {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pdp-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.planner-date-picker-day {
+  position: relative;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-day:hover:not(:disabled) {
+  background: var(--pdp-hover);
+}
+
+.planner-date-picker-day.outside {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.planner-date-picker-day.today:not(.selected)::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pdp-accent);
+  transform: translateX(-50%);
+}
+
+.planner-date-picker-day.selected {
+  background: var(--pdp-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.planner-date-picker-day.selected:hover {
+  background: var(--pdp-accent-hover);
+}
+
+.planner-date-picker-day.selected.today::after {
+  background: #ffffff;
+}
+
+/* Date Picker Footer */
+
+.planner-date-picker-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pdp-border);
+}
+
+.planner-date-picker-footer button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-footer button:hover {
+  background: var(--pdp-hover);
+  color: var(--pdp-accent-hover);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 700px) {
+  .planner-calendar-card,
+  .planner-card,
+  .planner-history-card {
+    padding: 18px;
+  }
+
+  .planner-calendar-day,
+  .planner-calendar-empty {
+    min-height: 55px;
+  }
+
+  .planner-calendar-grid {
+    gap: 4px;
+  }
+
+  .planner-calendar-day {
+    padding: 10px 3px;
+  }
+
+  .planner-day-number {
+    font-size: 11px;
+  }
+
+  .planner-history-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .planner-history-date {
+    width: 100%;
+  }
+
+  .planner-history-content {
+    flex-basis: 100%;
+  }
+
+  .planner-history-view-button {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-date-picker {
+    width: 100%;
+  }
+
+  .planner-date-picker-trigger {
+    width: 100%;
+  }
+
+  .planner-date-picker-popup {
+    width: min(300px, calc(100vw - 55px));
+  }
+}
+
+@media (max-width: 480px) {
+  .planner-calendar-header {
+    align-items: flex-start;
+  }
+
+  .planner-calendar-navigation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planner-calendar-heading h3 {
+    font-size: 17px;
+  }
+
+  .planner-title h1 {
+    font-size: 25px;
+  }
+
+  .planner-calendar-grid.weekly-grid .planner-calendar-day {
+    min-height: 75px;
+  }
+
+  .planner-weekdays div {
+    font-size: 9px;
+  }
+
+  .planner-calendar-legend {
+    gap: 12px;
+  }
+
+  .planner-footer {
+    gap: 8px;
+  }
+
+  .planner-save-button {
+    padding: 11px 14px;
+  }
+
+  .planner-cancel-button,
+  .planner-delete-button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .planner-history-summary {
+    padding: 14px;
+  }
+
+  .planner-history-summary > p {
+    font-size: 10px;
+  }
+
+  .planner-history-item {
+    padding: 12px;
+  }
+
+  .planner-history-navigation {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .planner-history-month-box {
+    gap: 7px;
+    padding: 6px;
+    max-width: 100%;
+  }
+
+  .planner-history-month-box h3 {
+    min-width: 100px;
+    font-size: 14px;
+  }
+
+  .planner-history-arrow {
+    width: 31px;
+    height: 31px;
+  }
+
+  .planner-history-today-button {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-date-picker-popup {
+    animation: none;
+  }
+}

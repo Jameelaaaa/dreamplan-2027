@@ -1,0 +1,264 @@
+/* =====================
+   Sidebar
+   Colors come from the shared theme variables in index.css
+===================== */
+
+.sidebar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 245px;
+  min-width: 245px;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  padding: 24px 17px 18px;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius, 24px);
+  box-shadow: 0 5px 18px rgba(67, 36, 94, 0.06);
+}
+
+/* ===== Logo ===== */
+
+.sidebar-logo {
+  flex-shrink: 0;
+  padding-bottom: 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-flower {
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.sidebar-logo h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.logo-year {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--hover);
+  color: var(--heading);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sidebar-logo p {
+  margin: 9px 0 0;
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* ===== Menu ===== */
+
+/* Only the menu scrolls on short screens, so the footer stays visible */
+.sidebar-menu {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  margin-top: 20px;
+  padding-right: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-link {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+/* Current page */
+.menu-link.active {
+  background: var(--hover);
+  color: var(--heading);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(67, 36, 94, 0.07);
+}
+
+.menu-link.active svg {
+  color: var(--accent);
+}
+
+/* The logout button looks like a menu link */
+.logout-link {
+  width: 100%;
+  margin-top: 6px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ===== Hover and Keyboard Focus ===== */
+
+/* Hover only with a mouse, so it does not stick on touch screens */
+@media (hover: hover) {
+  .menu-link:not(.active):hover {
+    background: var(--soft);
+    color: var(--heading);
+    transform: translateX(3px);
+  }
+
+  /* Red hover warns that this button signs you out */
+  .menu-link.logout-link:hover {
+    background: #fdeef1;
+    color: #b83d57;
+  }
+}
+
+.menu-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ===== Footer ===== */
+
+.sidebar-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding: 12px 0 0 14px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* Hide mobile buttons and overlay on desktop */
+.sidebar-toggle,
+.sidebar-close,
+.sidebar-overlay {
+  display: none;
+}
+
+/* ===== Mobile Sidebar ===== */
+
+@media (max-width: 768px) {
+  .sidebar-toggle,
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .sidebar-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(67, 36, 94, 0.12);
+  }
+
+  .sidebar-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(39, 21, 74, 0.4);
+  }
+
+  .sidebar {
+    top: 10px;
+    left: 10px;
+    width: min(270px, 82vw);
+    min-width: 0;
+    height: calc(100vh - 20px);
+    height: calc(100dvh - 20px);
+    visibility: hidden;
+    transform: translateX(calc(-100% - 20px));
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .sidebar.open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  /* Reduce extra space below Logout */
+  .sidebar-menu {
+    flex: 0 1 auto;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-footer {
+    margin-top: 0;
+  }
+
+  /* Allow the main content to use the full screen width */
+  .app-layout .main-content {
+    margin-left: 0;
+    padding-top: 68px;
+  }
+}
+
+/* Reduce space below the sidebar footer */
+@media (max-width: 768px) {
+  .sidebar {
+    height: auto;
+    max-height: calc(100dvh - 20px);
+    padding-bottom: 12px;
+  }
+
+  .sidebar-footer {
+    margin-top: 0;
+    padding: 10px 0 0 12px;
+  }
+
+  .sidebar-footer p {
+    margin: 0;
+    line-height: 1.2;
+  }
+}

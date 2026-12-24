@@ -1,0 +1,242 @@
+/* =====================
+   Quick Notes preview (dashboard)
+   Colors come from the shared theme variables in index.css
+===================== */
+
+.quick-notes-preview {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
+}
+
+.quick-notes-preview h3,
+.quick-notes-preview h4,
+.quick-notes-preview p {
+  margin: 0;
+}
+
+/* ===== Heading ===== */
+
+.quick-notes-preview .quick-notes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.quick-notes-preview .quick-notes-heading > div:first-child {
+  min-width: 0;
+}
+
+.quick-notes-preview .card-subtitle {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.quick-notes-preview .quick-notes-heading h3 {
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.quick-notes-preview .quick-notes-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+
+/* ===== Notes: side by side on wide screens ===== */
+
+.quick-notes-preview .quick-notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+
+.quick-notes-preview .quick-note-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 15px 17px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.quick-notes-preview .quick-note-item h4 {
+  margin-bottom: 7px;
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Show 3 lines at most, so the cards stay the same size */
+.quick-notes-preview .quick-note-item p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Loading, error and empty states ===== */
+
+.quick-notes-preview .quick-notes-loader-container,
+.quick-notes-preview .quick-notes-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 130px;
+  box-sizing: border-box;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.quick-notes-preview .quick-notes-loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: quickNotesSpin 0.8s linear infinite;
+}
+
+@keyframes quickNotesSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quick-notes-preview .quick-notes-error {
+  padding: 16px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: #b83d57;
+  font-size: 12px;
+}
+
+.quick-notes-preview .quick-notes-empty {
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 15px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.quick-notes-preview .quick-notes-empty p {
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+}
+
+.quick-notes-preview .quick-notes-empty span {
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* ===== Footer buttons ===== */
+
+.quick-notes-preview .quick-notes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.quick-notes-preview .save-note-button,
+.quick-notes-preview .cancel-note-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quick-notes-preview .save-note-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.quick-notes-preview .cancel-note-button {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* ===== Hover and keyboard focus ===== */
+
+@media (hover: hover) {
+  .quick-notes-preview .quick-note-item:hover {
+    border-color: var(--accent);
+  }
+
+  .quick-notes-preview .save-note-button:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .quick-notes-preview .cancel-note-button:hover {
+    background: var(--hover);
+    color: var(--heading);
+  }
+}
+
+.quick-notes-preview button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== Phones ===== */
+
+@media (max-width: 600px) {
+  .quick-notes-preview {
+    padding: 18px;
+  }
+
+  .quick-notes-preview .save-note-button,
+  .quick-notes-preview .cancel-note-button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DreamPlan 2027</title>
+
+    <!-- Loader CSS is placed first so it appears even if fonts load slowly -->
+    <style>
+      /* ===== Default Lavender Theme ===== */
+      :root {
+        --boot-bg: #f6f3fc;
+        --boot-text: #35225a;
+        --boot-petal: #c3aee0;
+        --boot-accent: #7555a8;
+      }
+
+      /* ===== Soft Lilac Theme ===== */
+      :root[data-boot="lilac"] {
+        --boot-bg: #f8eef8;
+        --boot-text: #4b2050;
+        --boot-petal: #d8b0d8;
+        --boot-accent: #99509e;
+      }
+
+      /* ===== Dark Lavender Theme ===== */
+      :root[data-boot="dark"] {
+        --boot-bg: #d8ccec;
+        --boot-text: #27154a;
+        --boot-petal: #9c82cc;
+        --boot-accent: #54368c;
+      }
+
+      /* ===== Loader Container ===== */
+      .boot-loader {
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: var(--boot-bg);
+        color: var(--boot-text);
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+      }
+
+      /* ===== Loader Text ===== */
+      .boot-loader p {
+        margin: 0;
+        font-size: 13px;
+      }
+
+      .boot-loader .boot-title {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      /* ===== Rotating Flower Animation ===== */
+      .boot-flower {
+        width: 72px;
+        height: 72px;
+        fill: var(--boot-petal);
+        animation: boot-spin 2.4s linear infinite;
+      }
+
+      .boot-flower .center {
+        fill: var(--boot-bg);
+      }
+
+      /* ===== Animated Loading Dots ===== */
+      .boot-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .boot-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--boot-accent);
+        animation: boot-bounce 1s ease-in-out infinite;
+      }
+
+      .boot-dots i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      .boot-dots i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      /* ===== Show Slow Loading Message After 8 Seconds ===== */
+      .boot-slow {
+        opacity: 0;
+        animation: boot-show 0.5s 8s forwards;
+      }
+
+      /* ===== Flower Rotation ===== */
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ===== Loading Dots Bounce ===== */
+      @keyframes boot-bounce {
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* ===== Slow Loading Message Fade In ===== */
+      @keyframes boot-show {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ===== Accessibility: Reduce Animations ===== */
+      @media (prefers-reduced-motion: reduce) {
+        .boot-flower,
+        .boot-dots i {
+          animation: none;
+        }
+      }
+
+      /* ===== React Root Container ===== */
+      #root {
+        visibility: visible;
+      }
+    </style>
+
+    <!-- Apply the user's saved theme to the loading screen -->
+    <script>
+      try {
+        if (localStorage.getItem("dreamplan-token")) {
+          document.documentElement.dataset.boot =
+            localStorage.getItem("dreamplan-theme") || "lavender";
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Preconnect to Google Fonts for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Load application fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body style="margin: 0">
+    <!-- ===== React Application Root ===== -->
+    <div id="root">
+      <!-- ===== Initial Loading Screen ===== -->
+      <div class="boot-loader" role="status">
+        <!-- Animated Flower -->
+        <svg class="boot-flower" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="27" r="22" />
+          <circle cx="72" cy="43" r="22" />
+          <circle cx="64" cy="69" r="22" />
+          <circle cx="36" cy="69" r="22" />
+          <circle cx="28" cy="43" r="22" />
+          <circle class="center" cx="50" cy="51" r="15" />
+        </svg>
+
+        <!-- Application Title -->
+        <p class="boot-title">DreamPlan 2027</p>
+
+        <!-- Animated Loading Dots -->
+        <div class="boot-dots" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+
+        <!-- Loading Message -->
+        <p>Getting your planner ready...</p>
+
+        <!-- Message displayed if loading takes longer than 8 seconds -->
+        <p class="boot-slow">Slow internet? Please wait or refresh the page.</p>
+      </div>
+    </div>
+
+    <!-- ===== Minimum Loader Display Time: 2 Seconds ===== -->
+    <script>
+      // Record when the loading screen starts
+      window.dreamplanLoaderStart = Date.now();
+
+      // Set the minimum loading screen duration to 5000 milliseconds
+      window.dreamplanMinimumLoaderTime = 2000;
+    </script>
+
+    <!-- ===== Load React Application ===== -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

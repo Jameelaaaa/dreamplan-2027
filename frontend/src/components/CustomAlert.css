@@ -1,0 +1,390 @@
+/* =========================================
+   DREAMPLAN CUSTOM ALERT
+   Fully Dynamic Theme Matching
+========================================= */
+
+.custom-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: color-mix(in srgb, var(--heading) 30%, transparent);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  animation: alertOverlayIn 0.25s ease;
+}
+
+/* =========================================
+   MAIN ALERT CARD
+========================================= */
+
+.custom-alert-box {
+  position: relative;
+
+  width: 100%;
+  max-width: 430px;
+
+  box-sizing: border-box;
+  padding: 38px 34px 32px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background: var(--card-bg);
+
+  color: var(--text);
+
+  box-shadow:
+    0 25px 65px color-mix(in srgb, var(--heading) 17%, transparent),
+    0 5px 18px color-mix(in srgb, var(--heading) 7%, transparent);
+
+  text-align: center;
+
+  animation: alertPopupIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Top decorative line */
+
+.custom-alert-box::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    var(--border),
+    var(--accent),
+    var(--hover),
+    var(--accent),
+    var(--border)
+  );
+}
+
+/* Soft decorative glow */
+
+.custom-alert-box::after {
+  content: "";
+
+  position: absolute;
+  top: -90px;
+  right: -75px;
+
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+
+  background: var(--hover);
+
+  opacity: 0.7;
+  filter: blur(45px);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.custom-alert-box .custom-alert-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--soft);
+  color: var(--text);
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.custom-alert-box .custom-alert-close:hover {
+  background: var(--hover);
+  color: var(--heading);
+
+  border-color: var(--accent);
+
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   ICON
+========================================= */
+
+.custom-alert-box .custom-alert-icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin: 5px auto 22px;
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  background: linear-gradient(145deg, var(--card-bg), var(--hover));
+
+  color: var(--accent);
+
+  box-shadow:
+    0 7px 20px color-mix(in srgb, var(--heading) 8%, transparent),
+    inset 0 1px 3px rgba(255, 255, 255, 0.65);
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.custom-alert-box h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 12px;
+
+  color: var(--heading);
+
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.custom-alert-box p {
+  position: relative;
+  z-index: 1;
+
+  max-width: 325px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  color: var(--text);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.custom-alert-box .custom-alert-actions {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 310px;
+
+  gap: 13px;
+
+  margin: 29px auto 0;
+}
+
+.custom-alert-box .custom-alert-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  width: 50%;
+  min-width: 0;
+  height: 49px;
+
+  padding: 0 12px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: all 0.22s ease;
+}
+
+.custom-alert-box .custom-alert-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.custom-alert-box .custom-alert-actions button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   YES / DELETE / OK BUTTON
+========================================= */
+
+.custom-alert-box .custom-alert-actions .custom-alert-confirm,
+.custom-alert-box .custom-alert-actions .custom-alert-ok {
+  border: 1px solid var(--accent) !important;
+
+  background: var(--accent) !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 6px 15px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.custom-alert-box .custom-alert-actions .custom-alert-confirm:hover,
+.custom-alert-box .custom-alert-actions .custom-alert-ok:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+
+  box-shadow: 0 8px 19px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+.custom-alert-box .custom-alert-actions .custom-alert-cancel {
+  border: 1px solid var(--border) !important;
+
+  background: var(--soft) !important;
+
+  color: var(--heading) !important;
+
+  box-shadow: none;
+}
+
+.custom-alert-box .custom-alert-actions .custom-alert-cancel:hover {
+  background: var(--hover) !important;
+  border-color: var(--accent) !important;
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+.custom-alert-box button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes alertOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes alertPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .custom-alert-overlay {
+    padding: 16px;
+  }
+
+  .custom-alert-box {
+    max-width: 100%;
+    padding: 33px 21px 27px;
+    border-radius: 22px;
+  }
+
+  .custom-alert-box .custom-alert-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 21px;
+    margin-bottom: 19px;
+  }
+
+  .custom-alert-box h3 {
+    font-size: 23px;
+  }
+
+  .custom-alert-box p {
+    font-size: 12px;
+  }
+
+  .custom-alert-box .custom-alert-actions {
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .custom-alert-box .custom-alert-actions button {
+    height: 46px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-alert-overlay,
+  .custom-alert-box {
+    animation: none;
+  }
+
+  .custom-alert-box button {
+    transition: none;
+  }
+}

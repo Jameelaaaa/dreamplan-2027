@@ -1,0 +1,662 @@
+/* =========================
+   VISION BOARD PAGE
+========================= */
+
+.vision-page {
+  --vision-bg: var(--card-bg, #ffffff);
+  --vision-input-bg: var(--page-bg, #f7f2fa);
+  --vision-soft-bg: var(--soft, #e7dcef);
+  --vision-heading: var(--heading, #43245e);
+  --vision-text: var(--text, #76538c);
+  --vision-muted: var(--muted, #927da2);
+  --vision-border: var(--border, #e7dcef);
+  --vision-accent: var(--accent, #76538c);
+  --vision-accent-hover: var(--accent-hover, #43245e);
+  --vision-button-text: #ffffff;
+  --vision-shadow: rgba(67, 36, 94, 0.06);
+  --vision-divider: var(--border, #e7dcef);
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  animation: visionFade 0.4s ease;
+}
+
+.vision-page,
+.vision-page * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   THEME SUPPORT
+========================= */
+
+/* Lavender Dream */
+body[data-theme="lavender"] .vision-page {
+  --vision-bg: #ffffff;
+  --vision-input-bg: #f7f2fa;
+  --vision-soft-bg: #e7dcef;
+  --vision-heading: #43245e;
+  --vision-text: #76538c;
+  --vision-muted: #927da2;
+  --vision-border: #e7dcef;
+  --vision-accent: #76538c;
+  --vision-accent-hover: #43245e;
+  --vision-button-text: #ffffff;
+  --vision-shadow: rgba(67, 36, 94, 0.06);
+  --vision-divider: #eee5f3;
+}
+
+/* Soft Lilac */
+body[data-theme="lilac"] .vision-page {
+  --vision-bg: #ffffff;
+  --vision-input-bg: #f5f0fa;
+  --vision-soft-bg: #e7dcef;
+  --vision-heading: #43245e;
+  --vision-text: #76538c;
+  --vision-muted: #987eae;
+  --vision-border: #dccbea;
+  --vision-accent: #76538c;
+  --vision-accent-hover: #43245e;
+  --vision-button-text: #ffffff;
+  --vision-shadow: rgba(67, 36, 94, 0.07);
+  --vision-divider: #dccbea;
+}
+
+/* Deep Lavender - Light Theme */
+body[data-theme="dark"] .vision-page {
+  --vision-bg: #f0e8f7;
+  --vision-input-bg: #f7f2fa;
+  --vision-soft-bg: #e5d9f0;
+  --vision-heading: #43245e;
+  --vision-text: #68477f;
+  --vision-muted: #856c9c;
+  --vision-border: #cbb5df;
+  --vision-accent: #68477f;
+  --vision-accent-hover: #43245e;
+  --vision-button-text: #ffffff;
+  --vision-shadow: rgba(67, 36, 94, 0.09);
+  --vision-divider: #cbb5df;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes visionFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.vision-title {
+  margin-bottom: 22px;
+}
+
+.vision-title .card-subtitle {
+  display: inline-block;
+  color: var(--vision-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.vision-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--vision-heading);
+  margin: 7px 0;
+}
+
+.vision-title p {
+  color: var(--vision-text);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =========================
+   ADD DREAM FORM
+========================= */
+
+.vision-form-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 22px;
+  background: var(--vision-bg);
+  border: 1px solid var(--vision-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 15px var(--vision-shadow);
+}
+
+/* Form Heading */
+
+.vision-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--vision-text);
+  margin-bottom: 16px;
+}
+
+.vision-heading > svg {
+  flex-shrink: 0;
+}
+
+.vision-heading h3 {
+  color: var(--vision-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  margin: 0;
+}
+
+.vision-heading p {
+  color: var(--vision-muted);
+  font-size: 11px;
+  margin: 3px 0 0;
+}
+
+/* Labels */
+
+.vision-label {
+  display: block;
+  color: var(--vision-text);
+  font-size: 11px;
+  font-weight: 600;
+  margin: 13px 0 6px;
+}
+
+/* Inputs */
+
+.vision-input,
+.vision-textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--vision-border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--vision-input-bg);
+  color: var(--vision-heading);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.vision-input {
+  min-height: 40px;
+}
+
+.vision-input:focus,
+.vision-textarea:focus {
+  border-color: var(--vision-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.09);
+}
+
+.vision-input::placeholder,
+.vision-textarea::placeholder {
+  color: var(--vision-muted);
+  opacity: 0.8;
+}
+
+.vision-textarea {
+  min-height: 85px;
+  resize: none;
+  line-height: 1.6;
+  background-image: none !important;
+}
+
+/* =========================
+   PHOTO UPLOAD
+========================= */
+
+.vision-upload-label {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: var(--vision-soft-bg);
+  color: var(--vision-heading);
+  border: 1px dashed var(--vision-muted);
+  border-radius: 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vision-upload-label:hover {
+  background: var(--vision-accent);
+  border-color: var(--vision-accent);
+  color: var(--vision-button-text);
+}
+
+.vision-file-input {
+  display: none;
+}
+
+.vision-file-name {
+  margin: 8px 0 0;
+  color: var(--vision-heading);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.vision-upload-hint {
+  margin: 7px 0 0;
+  color: var(--vision-muted);
+  font-size: 10px;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.vision-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 9px;
+  background: var(--vision-accent);
+  color: var(--vision-button-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vision-add-button:hover:not(:disabled) {
+  background: var(--vision-accent-hover);
+  transform: translateY(-1px);
+}
+
+.vision-add-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================
+   GALLERY SECTION
+========================= */
+
+.vision-gallery-section {
+  margin-top: 27px;
+}
+
+.vision-gallery-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--vision-text);
+  margin-bottom: 14px;
+}
+
+.vision-gallery-heading > svg {
+  flex-shrink: 0;
+}
+
+.vision-gallery-heading h3 {
+  color: var(--vision-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.vision-empty {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: var(--vision-bg);
+  border: 1px dashed var(--vision-muted);
+  border-radius: 15px;
+  color: var(--vision-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.vision-empty p {
+  margin: 0;
+}
+
+/* =========================
+   VISION GRID
+========================= */
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* =========================
+   VISION CARD
+========================= */
+
+.vision-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--vision-bg);
+  border: 1px solid var(--vision-border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px var(--vision-shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.vision-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 17px var(--vision-shadow);
+}
+
+/* Uploaded Image */
+
+.vision-image,
+.vision-image-placeholder {
+  width: 100%;
+  height: 145px;
+  display: block;
+}
+
+.vision-image {
+  object-fit: cover;
+}
+
+.vision-image-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--vision-soft-bg);
+  color: var(--vision-text);
+}
+
+/* Card Content */
+
+.vision-card-content {
+  padding: 12px;
+}
+
+.vision-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vision-card-top h4 {
+  min-width: 0;
+  color: var(--vision-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.vision-card-content > p {
+  margin: 7px 0 0;
+  color: var(--vision-text);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Delete Button */
+
+.vision-delete-button {
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: var(--vision-input-bg);
+  color: var(--vision-muted);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vision-delete-button:hover {
+  background: var(--vision-soft-bg);
+  color: var(--vision-heading);
+}
+
+/* =========================
+   DATE AND TIME ON CARDS
+========================= */
+
+.vision-card-datetime {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--vision-divider);
+  color: var(--vision-muted);
+  font-size: 10px;
+}
+
+.vision-card-datetime span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vision-card-datetime svg {
+  flex-shrink: 0;
+}
+
+/* =========================
+   PREVIOUS ENTRIES
+========================= */
+
+.vision-previous-section,
+.vision-undated-section {
+  margin-top: 28px;
+}
+
+.vision-previous-heading {
+  margin-bottom: 14px;
+}
+
+.vision-previous-heading h3 {
+  color: var(--vision-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.vision-previous-heading p {
+  margin: 4px 0 0;
+  color: var(--vision-muted);
+  font-size: 11px;
+}
+
+/* =========================
+   MONTH BUTTONS
+========================= */
+
+.vision-month-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.vision-month-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--vision-border);
+  border-radius: 9px;
+  background: var(--vision-bg);
+  color: var(--vision-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vision-month-button:hover,
+.vision-month-button.active {
+  background: var(--vision-accent);
+  border-color: var(--vision-accent);
+  color: var(--vision-button-text);
+}
+
+.vision-month-count {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  background: var(--vision-soft-bg);
+  color: var(--vision-heading);
+  text-align: center;
+  font-size: 10px;
+}
+
+.vision-month-button.active .vision-month-count {
+  background: #ffffff;
+  color: #43245e;
+}
+
+/* =========================
+   SELECTED MONTH RESULTS
+========================= */
+
+.vision-previous-results h4 {
+  margin: 0 0 12px;
+  color: var(--vision-text);
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.vision-loading-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.vision-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--vision-soft-bg);
+  border-top-color: var(--vision-accent);
+  border-radius: 50%;
+  animation: visionLoaderSpin 0.8s linear infinite;
+}
+
+@keyframes visionLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.vision-message {
+  margin-top: 10px;
+  color: var(--vision-text);
+  font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+  .vision-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vision-title h1 {
+    font-size: 25px;
+  }
+
+  .vision-form-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-form-card {
+    padding: 16px;
+  }
+
+  .vision-gallery-heading h3 {
+    font-size: 17px;
+  }
+
+  .vision-image,
+  .vision-image-placeholder {
+    height: 170px;
+  }
+
+  .vision-add-button {
+    width: 100%;
+  }
+
+  .vision-month-buttons {
+    flex-direction: column;
+  }
+
+  .vision-month-button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .vision-month-count {
+    margin-left: auto;
+  }
+}

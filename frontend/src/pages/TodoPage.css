@@ -1,0 +1,1057 @@
+/* =========================
+   To-Do Page Theme Variables
+========================= */
+
+.todo-page {
+  --todo-bg: var(--page-bg);
+  --todo-card: var(--card-bg);
+  --todo-input: var(--soft);
+  --todo-item: var(--soft);
+  --todo-heading: var(--heading);
+  --todo-text: var(--text);
+  --todo-muted: var(--text);
+  --todo-border: var(--border);
+  --todo-accent: var(--accent);
+  --todo-accent-hover: var(--accent-hover);
+  --todo-soft: var(--hover);
+  --todo-hover: var(--hover);
+  --todo-shadow: color-mix(in srgb, var(--heading) 7%, transparent);
+
+  min-height: 100vh;
+  animation: todoFade 0.4s ease;
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes todoFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Page Heading
+========================= */
+
+.todo-title {
+  margin-bottom: 28px;
+}
+
+.todo-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: var(--todo-heading);
+  margin: 8px 0;
+}
+
+.todo-title p {
+  color: var(--todo-muted);
+  font-size: 13px;
+}
+
+/* =========================
+   Main Card
+========================= */
+
+.todo-card {
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  background: var(--todo-card);
+  border: 1px solid var(--todo-border);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 1000px;
+  box-shadow: 0 5px 20px var(--todo-shadow);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   Card Heading
+========================= */
+
+.todo-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--todo-accent);
+  margin-bottom: 25px;
+}
+
+.todo-heading h3 {
+  color: var(--todo-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  margin: 0;
+}
+
+.todo-heading p {
+  color: var(--todo-muted);
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+/* =========================
+   Input Area
+========================= */
+
+.todo-input-area {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 25px;
+  align-items: center;
+}
+
+.todo-input-area > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--todo-border);
+  border-radius: 11px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  color: var(--todo-text);
+  background: var(--todo-input);
+  transition: 0.2s ease;
+}
+
+.todo-input-area > input::placeholder {
+  color: var(--todo-muted);
+  opacity: 0.85;
+}
+
+.todo-input-area > input:focus {
+  border-color: var(--todo-accent);
+  box-shadow: 0 0 0 3px var(--todo-hover);
+}
+
+/* =========================
+   Custom Priority Dropdown
+========================= */
+
+.todo-priority-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  z-index: 30;
+}
+
+.todo-priority-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--todo-border);
+  border-radius: 11px;
+  background: var(--todo-input);
+  color: var(--todo-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.todo-priority-trigger:hover,
+.todo-priority-trigger.active {
+  border-color: var(--todo-accent);
+  background: var(--todo-card);
+  box-shadow: 0 0 0 3px var(--todo-hover);
+}
+
+.todo-priority-chevron {
+  color: var(--todo-accent);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.todo-priority-chevron.rotated {
+  transform: rotate(90deg);
+}
+
+.todo-priority-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  background: var(--todo-card);
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--todo-shadow);
+  z-index: 100;
+  animation: todoPriorityOpen 0.18s ease;
+}
+
+@keyframes todoPriorityOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-priority-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--todo-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-priority-option:hover {
+  background: var(--todo-input);
+  color: var(--todo-heading);
+}
+
+.todo-priority-option.selected {
+  background: var(--todo-soft);
+  color: var(--todo-heading);
+  font-weight: 600;
+}
+
+.todo-priority-option > svg {
+  margin-left: auto;
+  color: var(--todo-accent);
+  flex-shrink: 0;
+}
+
+.todo-priority-option-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.todo-priority-option.low .todo-priority-option-dot {
+  background: #65a879;
+}
+
+.todo-priority-option.medium .todo-priority-option-dot {
+  background: #d6a044;
+}
+
+.todo-priority-option.high .todo-priority-option-dot {
+  background: #c75c70;
+}
+
+/* =========================
+   Add Task Button
+========================= */
+
+.todo-input-area > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 17px;
+  border: none;
+  border-radius: 11px;
+  background: var(--todo-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-input-area > button:hover {
+  background: var(--todo-accent-hover);
+}
+
+.todo-input-area > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Custom Date Picker
+   Uses shared theme variables
+========================= */
+
+.todo-date-picker {
+  --pdp-surface: var(--soft);
+  --pdp-popup: var(--card-bg);
+  --pdp-heading: var(--heading);
+  --pdp-text: var(--text);
+  --pdp-muted: var(--text);
+  --pdp-border: var(--border);
+  --pdp-hover: var(--hover);
+  --pdp-accent: var(--accent);
+  --pdp-accent-hover: var(--accent-hover);
+  --pdp-shadow: color-mix(in srgb, var(--heading) 18%, transparent);
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Calendar Trigger */
+
+.todo-date-picker-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--pdp-border);
+  border-radius: 11px;
+  background: var(--pdp-surface);
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-date-picker-trigger svg {
+  color: var(--pdp-accent);
+  flex-shrink: 0;
+}
+
+.todo-date-picker-trigger:hover,
+.todo-date-picker-trigger[aria-expanded="true"] {
+  border-color: var(--pdp-accent);
+  box-shadow: 0 0 0 3px var(--pdp-hover);
+}
+
+/* Calendar Popup */
+
+.todo-date-picker-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 300;
+  width: 300px;
+  max-width: min(300px, calc(100vw - 55px));
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--pdp-popup);
+  border: 1px solid var(--pdp-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--pdp-shadow);
+  animation: todoDatePickerOpen 0.18s ease;
+}
+
+@keyframes todoDatePickerOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calendar Month Header */
+
+.todo-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.todo-date-picker-header strong {
+  color: var(--pdp-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.todo-date-picker-header button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9px;
+  background: var(--pdp-surface);
+  color: var(--pdp-accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-date-picker-header button:hover {
+  background: var(--pdp-hover);
+}
+
+/* Weekdays and Dates */
+
+.todo-date-picker-weekdays,
+.todo-date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.todo-date-picker-weekdays {
+  margin-bottom: 7px;
+}
+
+.todo-date-picker-weekdays span {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pdp-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.todo-date-picker-day {
+  position: relative;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-date-picker-day:hover:not(:disabled) {
+  background: var(--pdp-hover);
+}
+
+.todo-date-picker-day.outside {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.todo-date-picker-day.today:not(.selected)::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pdp-accent);
+  transform: translateX(-50%);
+}
+
+.todo-date-picker-day.selected {
+  background: var(--pdp-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.todo-date-picker-day.selected:hover {
+  background: var(--pdp-accent-hover);
+}
+
+.todo-date-picker-day.selected.today::after {
+  background: #ffffff;
+}
+
+/* Calendar Footer */
+
+.todo-date-picker-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pdp-border);
+}
+
+.todo-date-picker-footer button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-date-picker-footer button:hover {
+  background: var(--pdp-hover);
+  color: var(--pdp-accent-hover);
+}
+
+/* =========================
+   Error Message
+========================= */
+
+.todo-page .auth-error {
+  color: #a33b5b;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+/* =========================
+   Task List
+========================= */
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.todo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--todo-muted);
+  font-size: 13px;
+  background: var(--todo-input);
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+}
+
+.todo-empty h4 {
+  margin: 0;
+  color: var(--todo-heading);
+  font-size: 15px;
+}
+
+.todo-empty p {
+  margin: 0;
+  color: var(--todo-muted);
+  font-size: 12px;
+}
+
+/* =========================
+   Individual Task
+========================= */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: var(--todo-item);
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.todo-item:hover {
+  border-color: var(--todo-accent);
+}
+
+.todo-task-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.todo-item span {
+  font-size: 13px;
+  color: var(--todo-text);
+  word-break: break-word;
+}
+
+.todo-item span.task-done {
+  text-decoration: line-through;
+  color: var(--todo-muted);
+}
+
+.todo-task-details small {
+  font-size: 10px;
+  color: var(--todo-muted);
+}
+
+/* =========================
+   Complete Button
+========================= */
+
+.todo-check {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--todo-accent);
+  border-radius: 7px;
+  background: var(--todo-card);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s ease;
+}
+
+.todo-check.checked {
+  background: var(--todo-accent);
+  border-color: var(--todo-accent);
+}
+
+/* =========================
+   Delete Button
+========================= */
+
+.todo-delete {
+  border: none;
+  background: transparent;
+  color: var(--todo-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  transition: 0.2s ease;
+  flex-shrink: 0;
+}
+
+.todo-delete:hover {
+  color: #b34d65;
+}
+
+/* =========================
+   Monthly Todo History Card
+========================= */
+
+.todo-history-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000px;
+  margin: 25px 0;
+  padding: 28px;
+  background: var(--todo-card);
+  border: 1px solid var(--todo-border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px var(--todo-shadow);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   History Heading
+========================= */
+
+.todo-history-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.todo-history-icon,
+.todo-summary-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--todo-input);
+  color: var(--todo-accent);
+}
+
+.todo-history-heading h3 {
+  margin: 0 0 5px;
+  color: var(--todo-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.todo-history-heading p {
+  margin: 0;
+  color: var(--todo-muted);
+  font-size: 12px;
+}
+
+/* =========================
+   Month Navigation
+   Journal Fixed Size
+========================= */
+
+.todo-month-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 18px;
+  padding: 14px 18px;
+  background: var(--todo-input);
+  border: 1px solid var(--todo-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px var(--todo-shadow);
+  box-sizing: border-box;
+}
+
+.todo-month-navigation h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  margin: 0;
+  padding: 11px 18px;
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  background: var(--todo-card);
+  color: var(--todo-heading);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.todo-month-arrow {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--todo-border);
+  border-radius: 10px;
+  background: var(--todo-card);
+  color: var(--todo-accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.todo-this-month-button {
+  height: 38px;
+  padding: 10px 15px;
+  flex-shrink: 0;
+  border: 1px solid var(--todo-accent);
+  border-radius: 10px;
+  background: var(--todo-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* =========================
+   Monthly Summary
+========================= */
+
+.todo-month-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin: 22px 0;
+}
+
+.todo-summary-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  background: var(--todo-input);
+  transition: 0.2s ease;
+}
+
+.todo-summary-box span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--todo-muted);
+  font-size: 11px;
+}
+
+.todo-summary-box h2 {
+  margin: 0;
+  color: var(--todo-heading);
+  font-size: 22px;
+}
+
+/* =========================
+   Monthly Progress
+========================= */
+
+.todo-month-progress {
+  margin: 20px 0;
+}
+
+.todo-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: var(--todo-text);
+  font-size: 12px;
+}
+
+.todo-progress-heading strong {
+  color: var(--todo-accent);
+}
+
+.todo-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--todo-soft);
+}
+
+.todo-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--todo-accent);
+  transition: width 0.3s ease;
+}
+
+/* =========================
+   Task Priority
+========================= */
+
+.todo-priority {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.todo-priority.low {
+  background: #e9f5ec;
+  color: #438455;
+}
+
+.todo-priority.medium {
+  background: #fff3dc;
+  color: #a87523;
+}
+
+.todo-priority.high {
+  background: #fbe8eb;
+  color: #b84c61;
+}
+
+/* =========================
+   Completed Task
+========================= */
+
+.todo-item.completed {
+  opacity: 0.8;
+}
+
+/* =========================
+   Page Loader
+========================= */
+
+.todo-page .page-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.todo-page .page-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--todo-border);
+  border-top-color: var(--todo-accent);
+  border-radius: 50%;
+  animation: page-loader-spin 0.8s linear infinite;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   Hover and Focus
+========================= */
+
+@media (hover: hover) {
+  .todo-month-arrow:hover {
+    background: var(--todo-hover);
+    color: var(--todo-heading);
+  }
+
+  .todo-this-month-button:hover {
+    background: var(--todo-accent-hover);
+    border-color: var(--todo-accent-hover);
+  }
+
+  .todo-date-picker-day:not(.selected):hover {
+    background: var(--pdp-hover);
+  }
+
+  .todo-item:hover {
+    border-color: var(--todo-accent);
+  }
+
+  .todo-delete:hover {
+    color: #b34d65;
+  }
+}
+
+.todo-page button:focus-visible {
+  outline: 2px solid var(--todo-accent);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 900px) {
+  .todo-input-area {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .todo-card,
+  .todo-history-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .todo-card,
+  .todo-history-card {
+    padding: 18px;
+  }
+
+  .todo-input-area {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-input-area > button {
+    width: 100%;
+  }
+
+  .todo-title h1 {
+    font-size: 25px;
+  }
+
+  .todo-month-navigation {
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .todo-month-navigation h3 {
+    min-width: 165px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .todo-month-arrow {
+    width: 35px;
+    height: 35px;
+  }
+
+  .todo-this-month-button {
+    height: 35px;
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .todo-month-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-summary-box {
+    padding: 12px;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-task-details {
+    flex: 1 1 65%;
+  }
+
+  .todo-date-picker-popup {
+    width: min(300px, calc(100vw - 55px));
+  }
+}
+
+@media (max-width: 380px) {
+  .todo-month-navigation {
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .todo-month-navigation h3 {
+    min-width: 135px;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .todo-this-month-button {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .todo-month-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-page,
+  .todo-date-picker-popup,
+  .todo-priority-options,
+  .todo-page .page-loader {
+    animation: none;
+  }
+}

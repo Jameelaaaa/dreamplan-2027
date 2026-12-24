@@ -1,0 +1,144 @@
+/* =====================
+   Welcome banner
+   Colors come from the shared theme variables in index.css
+===================== */
+
+.welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 220px;
+  box-sizing: border-box;
+  margin-bottom: 28px;
+  padding: 30px 35px;
+  overflow: hidden;
+  background: var(--hover);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--hover));
+  border-radius: 22px;
+}
+
+/* ===== Text ===== */
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.banner-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 13px;
+  color: var(--heading);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.banner-content h2 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--heading);
+}
+
+.banner-content p {
+  margin: 0 0 18px;
+  color: var(--heading);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ===== Button ===== */
+
+.banner-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@media (hover: hover) {
+  .banner-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.banner-button:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+/* ===== Flower decoration ===== */
+
+.banner-decoration {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 170px;
+  color: var(--accent);
+}
+
+.banner-flower {
+  font-size: 105px;
+  opacity: 0.55;
+}
+
+.banner-star,
+.banner-heart {
+  position: absolute;
+}
+
+.banner-star {
+  font-size: 25px;
+}
+
+.star-one {
+  top: 15px;
+  right: 25px;
+}
+
+.star-two {
+  bottom: 20px;
+  left: 15px;
+}
+
+.banner-heart {
+  right: 0;
+  bottom: 15px;
+  font-size: 30px;
+}
+
+/* ===== Phones ===== */
+
+@media (max-width: 600px) {
+  .welcome-banner {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .banner-decoration {
+    display: none;
+  }
+
+  .banner-content h2 {
+    font-size: 25px;
+  }
+}

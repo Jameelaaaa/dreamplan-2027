@@ -1,0 +1,322 @@
+/* =====================
+   Dashboard header
+   Colors come from the shared theme variables in index.css
+===================== */
+
+.dashboard {
+  width: 100%;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.welcome-label {
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.welcome-text h1 {
+  margin: 8px 0 7px;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.welcome-text p {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.welcome-date {
+  display: block;
+  margin-top: 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* ===== Bell and profile buttons ===== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon,
+.profile-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.header-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--card-bg);
+}
+
+.profile-circle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.dashboard-profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Notifications ===== */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-button {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--card-bg);
+  border-radius: 20px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  z-index: 1000;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 12px 35px rgba(67, 36, 94, 0.16);
+  animation: notificationOpen 0.2s ease;
+}
+
+@keyframes notificationOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notification-header h3 {
+  margin: 0 0 4px;
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.notification-header p {
+  margin: 0;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.notification-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.notification-list {
+  max-height: 350px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.notification-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 12px;
+  color: var(--heading);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notification-section-title:not(:first-child) {
+  margin-top: 20px;
+}
+
+.notification-section-title svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.notification-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: var(--hover);
+  color: var(--heading);
+  font-size: 10px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 8px;
+  padding: 11px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.notification-item-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hover);
+  color: var(--accent);
+}
+
+.notification-item h4 {
+  margin: 0 0 4px;
+  color: var(--heading);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.notification-item p {
+  margin: 0;
+  color: var(--text);
+  font-size: 10px;
+}
+
+.notification-no-item {
+  padding: 13px;
+  text-align: center;
+  color: var(--text);
+  font-size: 11px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.notification-footer {
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 10px;
+}
+
+/* ===== Hover and keyboard focus ===== */
+
+/* Hover only on devices with a mouse, so it does not stick on phones */
+@media (hover: hover) {
+  .header-icon:hover,
+  .profile-circle:hover {
+    background: var(--hover);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .notification-close:hover {
+    background: var(--hover);
+    color: var(--heading);
+  }
+
+  .notification-item:hover {
+    border-color: var(--accent);
+  }
+}
+
+.header-icon:focus-visible,
+.profile-circle:focus-visible,
+.notification-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== Phones ===== */
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Keep the buttons on the right so the dropdown stays on screen */
+  .header-actions {
+    align-self: flex-end;
+  }
+
+  .welcome-text h1 {
+    font-size: 24px;
+  }
+
+  .notification-dropdown {
+    right: -56px; /* profile button width + gap */
+    width: 310px;
+  }
+}

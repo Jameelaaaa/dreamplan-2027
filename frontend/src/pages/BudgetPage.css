@@ -1,0 +1,821 @@
+/* =========================
+   Budget Page Theme Variables
+========================= */
+.budget-page {
+  --budget-card: #ffffff;
+  --budget-surface: #f7f2fa;
+  --budget-item: #f7f2fa;
+  --budget-icon-bg: #e7dcef;
+  --budget-heading: #43245e;
+  --budget-text: #593675;
+  --budget-muted: #927da2;
+  --budget-border: #e7dcef;
+  --budget-accent: #76538c;
+  --budget-accent-hover: #43245e;
+  --budget-shadow: rgba(67, 36, 94, 0.06);
+  animation: budgetFade 0.4s ease;
+}
+
+/* Lavender Dream */
+body[data-theme="lavender"] .budget-page {
+  --budget-card: #ffffff;
+  --budget-surface: #f7f2fa;
+  --budget-item: #f7f2fa;
+  --budget-icon-bg: #e7dcef;
+  --budget-heading: #43245e;
+  --budget-text: #593675;
+  --budget-muted: #927da2;
+  --budget-border: #e7dcef;
+  --budget-accent: #76538c;
+  --budget-accent-hover: #43245e;
+}
+
+/* Soft Lilac */
+body[data-theme="lilac"] .budget-page {
+  --budget-card: #f5f0fa;
+  --budget-surface: #ffffff;
+  --budget-item: #eee5f6;
+  --budget-icon-bg: #dccbea;
+  --budget-heading: #503267;
+  --budget-text: #62447a;
+  --budget-muted: #89729c;
+  --budget-border: #dccbea;
+  --budget-accent: #806096;
+  --budget-accent-hover: #604477;
+}
+
+/* Deep Lavender */
+body[data-theme="dark"] .budget-page {
+  --budget-card: #e5d9f0;
+  --budget-surface: #f0e8f7;
+  --budget-item: #eee5f6;
+  --budget-icon-bg: #dccbea;
+  --budget-heading: #39204f;
+  --budget-text: #513468;
+  --budget-muted: #79618e;
+  --budget-border: #cbb5df;
+  --budget-accent: #65417f;
+  --budget-accent-hover: #43245e;
+  --budget-shadow: rgba(55, 30, 75, 0.1);
+}
+
+/* Reset default margins so spacing is controlled here */
+.budget-page h1,
+.budget-page h2,
+.budget-page h3,
+.budget-page p {
+  margin: 0;
+}
+
+@keyframes budgetFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Page Heading
+========================= */
+.budget-title {
+  margin-bottom: 28px;
+}
+
+.budget-page .card-subtitle {
+  display: block;
+  color: var(--budget-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.budget-title h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  color: var(--budget-heading);
+  margin: 8px 0;
+}
+
+.budget-title p {
+  color: var(--budget-muted);
+  font-size: 13px;
+}
+
+/* =========================
+   Messages (error + success)
+========================= */
+.budget-page .auth-error,
+.budget-success {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.budget-page .auth-error {
+  background: #fff0f2;
+  border: 1px solid #f1c4ce;
+  color: #b83d57;
+}
+
+.budget-success {
+  background: #eef7f1;
+  border: 1px solid #cfe5d7;
+  color: #3f7655;
+}
+
+/* =========================
+   Summary Cards
+========================= */
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.budget-summary-card {
+  min-width: 0;
+  background: var(--budget-card);
+  border: 1px solid var(--budget-border);
+  border-radius: 16px;
+  padding: 19px;
+  box-shadow: 0 4px 15px var(--budget-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.budget-summary-card svg {
+  color: var(--budget-accent);
+  margin-bottom: 12px;
+}
+
+.budget-summary-card p {
+  color: var(--budget-muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.budget-summary-card h2 {
+  color: var(--budget-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Common Cards
+========================= */
+.budget-card {
+  background: var(--budget-card);
+  border: 1px solid var(--budget-border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px var(--budget-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.budget-card h3 {
+  color: var(--budget-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+/* =========================
+   Budget Setting
+========================= */
+.budget-setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.budget-setting input {
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid var(--budget-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--budget-surface);
+  color: var(--budget-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.budget-setting input:focus {
+  border-color: var(--budget-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.budget-setting .budget-save-button {
+  margin-top: 0;
+}
+
+/* =========================
+   Transaction Form
+   5 fields in one row, buttons on the next row
+========================= */
+.budget-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1.1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.budget-form input,
+.budget-form select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--budget-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--budget-surface);
+  color: var(--budget-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+}
+
+.budget-form input::placeholder {
+  color: var(--budget-muted);
+}
+
+.budget-form input:focus,
+.budget-form select:focus {
+  border-color: var(--budget-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.budget-form select option {
+  background: var(--budget-card);
+  color: var(--budget-text);
+}
+
+/* Add / Update / Cancel Buttons
+   ">" keeps these styles away from the calendar buttons */
+.budget-form > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  min-width: 110px;
+  height: 42px;
+  justify-self: start;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--budget-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.budget-form > button:hover {
+  background: var(--budget-accent-hover);
+}
+
+.budget-form .budget-cancel-button {
+  background: var(--budget-muted);
+}
+
+.budget-form .budget-cancel-button:hover {
+  background: var(--budget-accent-hover);
+}
+
+/* =========================
+   Transaction List
+========================= */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.transaction-empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--budget-muted);
+  font-size: 13px;
+  background: var(--budget-surface);
+  border: 1px solid var(--budget-border);
+  border-radius: 12px;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: var(--budget-item);
+  border: 1px solid var(--budget-border);
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.transaction-item:hover {
+  border-color: var(--budget-accent);
+}
+
+.transaction-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: var(--budget-icon-bg);
+  color: var(--budget-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.transaction-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.transaction-details strong {
+  color: var(--budget-heading);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.transaction-details span {
+  color: var(--budget-muted);
+  font-size: 11px;
+}
+
+.income-amount,
+.expense-amount {
+  flex-shrink: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.income-amount {
+  color: #56866a;
+}
+
+.expense-amount {
+  color: #a45e72;
+}
+
+/* =========================
+   Transaction Edit / Delete Buttons
+========================= */
+.transaction-edit,
+.transaction-delete {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  padding: 7px;
+  transition: 0.2s ease;
+}
+
+.transaction-edit {
+  color: var(--budget-accent);
+}
+
+.transaction-edit:hover {
+  color: var(--budget-accent-hover);
+  background: var(--budget-surface);
+}
+
+.transaction-delete {
+  color: var(--budget-muted);
+}
+
+.transaction-delete:hover {
+  color: #b34d65;
+  background: #fff0f2;
+}
+
+/* =========================
+   Month Selector
+========================= */
+.budget-month-input {
+  padding: 12px 15px;
+  border: 1px solid var(--budget-border);
+  border-radius: 10px;
+  background: var(--budget-surface);
+  color: var(--budget-text);
+  font-family: "Poppins", sans-serif;
+  outline: none;
+}
+
+.budget-month-input:focus {
+  border-color: var(--budget-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.budget-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--budget-accent);
+  color: #ffffff;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.budget-save-button:hover {
+  background: var(--budget-accent-hover);
+}
+
+.budget-page button:disabled,
+.budget-page input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.budget-month-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.budget-this-month-button {
+  padding: 12px 17px;
+  border: 1px solid var(--budget-accent);
+  border-radius: 10px;
+  background: var(--budget-accent);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.budget-this-month-button:hover {
+  background: var(--budget-accent-hover);
+  border-color: var(--budget-accent-hover);
+}
+
+/* =========================
+   Custom Date Picker (same as Planner)
+========================= */
+.planner-date-picker {
+  --pdp-surface: var(--soft);
+  --pdp-popup: var(--card-bg);
+  --pdp-heading: var(--heading);
+  --pdp-text: var(--text);
+  --pdp-muted: var(--text);
+  --pdp-border: var(--border);
+  --pdp-hover: var(--hover);
+  --pdp-accent: var(--accent);
+  --pdp-accent-hover: var(--accent-hover);
+  --pdp-shadow: rgba(67, 36, 94, 0.18);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.planner-date-picker-trigger {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--pdp-border);
+  border-radius: 10px;
+  background: var(--pdp-surface);
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-trigger svg {
+  color: var(--pdp-accent);
+  flex-shrink: 0;
+}
+
+.planner-date-picker-trigger:hover,
+.planner-date-picker-trigger[aria-expanded="true"] {
+  border-color: var(--pdp-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.planner-date-picker-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 300;
+  width: min(300px, calc(100vw - 55px));
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--pdp-popup);
+  border: 1px solid var(--pdp-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px var(--pdp-shadow);
+  animation: plannerDatePickerOpen 0.18s ease;
+}
+
+@keyframes plannerDatePickerOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.planner-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.planner-date-picker-header strong {
+  color: var(--pdp-heading);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.planner-date-picker-header button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--pdp-surface);
+  color: var(--pdp-accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-header button:hover {
+  background: var(--pdp-hover);
+}
+
+.planner-date-picker-weekdays,
+.planner-date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.planner-date-picker-weekdays {
+  margin-bottom: 7px;
+}
+
+.planner-date-picker-weekdays span {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pdp-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.planner-date-picker-day {
+  position: relative;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-day:hover:not(:disabled) {
+  background: var(--pdp-hover);
+}
+
+.budget-page .planner-date-picker-day.outside {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.planner-date-picker-day.today:not(.selected)::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pdp-accent);
+  transform: translateX(-50%);
+}
+
+.planner-date-picker-day.selected {
+  background: var(--pdp-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.planner-date-picker-day.selected:hover:not(:disabled) {
+  background: var(--pdp-accent-hover);
+}
+
+.planner-date-picker-day.selected.today::after {
+  content: "";
+  background: #ffffff;
+}
+
+.planner-date-picker-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pdp-border);
+}
+
+.planner-date-picker-footer button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pdp-accent);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.planner-date-picker-footer button:hover {
+  background: var(--pdp-hover);
+  color: var(--pdp-accent-hover);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 1100px) {
+  .budget-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .budget-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .planner-date-picker-popup {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .budget-summary {
+    gap: 10px;
+  }
+  .budget-summary-card {
+    padding: 14px;
+  }
+  .budget-summary-card h2 {
+    font-size: 17px;
+  }
+  .budget-card {
+    padding: 18px;
+  }
+  .budget-form {
+    grid-template-columns: 1fr;
+  }
+  .budget-form > button {
+    width: 100%;
+    justify-self: stretch;
+  }
+  .budget-setting input {
+    max-width: none;
+  }
+  .budget-month-controls {
+    gap: 9px;
+  }
+  .budget-month-input {
+    flex: 1;
+    min-width: 0;
+  }
+  .budget-this-month-button {
+    padding: 11px 13px;
+  }
+  .transaction-item {
+    gap: 8px;
+    padding: 12px;
+  }
+  .budget-title h1 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-date-picker-popup {
+    animation: none;
+  }
+}
+
+/* =========================
+   PAGE LOADER
+   Also used by other pages (Events etc.), so its colors do NOT depend
+   on the .budget-page variables.
+========================= */
+.page-loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.page-loader {
+  --loader-track: #e7dcef;
+  --loader-color: #76538c;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--loader-track);
+  border-top-color: var(--loader-color);
+  border-radius: 50%;
+  animation: page-loader-spin 0.8s linear infinite;
+}
+
+body[data-theme="lilac"] .page-loader {
+  --loader-track: #dccbea;
+  --loader-color: #806096;
+}
+
+body[data-theme="dark"] .page-loader {
+  --loader-track: #cbb5df;
+  --loader-color: #65417f;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================
+   Calendar stays inside the screen
+   Extra class names make this stronger than PlannerPage.css (left: 0)
+========================= */
+.budget-page .budget-form .planner-date-picker-popup {
+  left: auto;
+  right: 0;
+}
+
+/* 2-column layout: date field is on the left side */
+@media (max-width: 1100px) {
+  .budget-page .budget-form .planner-date-picker-popup {
+    left: 0;
+    right: auto;
+  }
+}
