@@ -37,13 +37,17 @@ import "./HabitPage.css";
 // DATE HELPERS
 // =========================
 
+function makeDateValue(year, month, day) {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(
+    2,
+    "0",
+  )}`;
+}
+
 function getToday() {
   const today = new Date();
 
-  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(
-    2,
-    "0",
-  )}-${String(today.getDate()).padStart(2, "0")}`;
+  return makeDateValue(today.getFullYear(), today.getMonth(), today.getDate());
 }
 
 function getCurrentMonth() {
@@ -57,10 +61,7 @@ function formatMonth(monthValue) {
 
   return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
     "en-IN",
-    {
-      month: "long",
-      year: "numeric",
-    },
+    { month: "long", year: "numeric" },
   );
 }
 
@@ -82,16 +83,11 @@ function formatDateLabel(dateValue) {
   });
 }
 
-function makeDateValue(year, month, day) {
-  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(
-    2,
-    "0",
-  )}`;
-}
+// =========================
+// DATE PICKER
+// =========================
 
-// =========================
-// CUSTOM DATE PICKER
-// =========================
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function HabitDatePicker({ value, onChange, maxDate }) {
   const [open, setOpen] = useState(false);
@@ -108,14 +104,12 @@ function HabitDatePicker({ value, onChange, maxDate }) {
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
 
-  const firstDay = new Date(year, month, 1).getDay();
-  const mondayOffset = (firstDay + 6) % 7;
+  const mondayOffset = (new Date(year, month, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-  const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-  const isFutureMonth =
-    year > maxYear || (year === maxYear && month + 1 > maxMonth);
+  // Future months cannot be opened
+  const isLastMonth =
+    year > maxYear || (year === maxYear && month + 1 >= maxMonth);
 
   useEffect(() => {
     if (!open) return;
@@ -149,26 +143,16 @@ function HabitDatePicker({ value, onChange, maxDate }) {
   }
 
   function changeMonth(amount) {
-    setViewDate((previous) => {
-      return new Date(previous.getFullYear(), previous.getMonth() + amount, 1);
-    });
+    setViewDate(
+      (previous) =>
+        new Date(previous.getFullYear(), previous.getMonth() + amount, 1),
+    );
   }
 
-  function chooseDate(day) {
-    const dateValue = makeDateValue(year, month, day);
-
+  function chooseDate(dateValue) {
     if (dateValue > maxDate) return;
 
     onChange(dateValue);
-    setOpen(false);
-  }
-
-  function chooseToday() {
-    onChange(maxDate);
-
-    const [todayYear, todayMonth] = maxDate.split("-").map(Number);
-
-    setViewDate(new Date(todayYear, todayMonth - 1, 1));
     setOpen(false);
   }
 
@@ -216,9 +200,7 @@ function HabitDatePicker({ value, onChange, maxDate }) {
             <button
               type="button"
               onClick={() => changeMonth(1)}
-              disabled={
-                isFutureMonth || (year === maxYear && month + 1 === maxMonth)
-              }
+              disabled={isLastMonth}
               aria-label="Next month"
             >
               <ChevronRight size={17} />
@@ -226,7 +208,7 @@ function HabitDatePicker({ value, onChange, maxDate }) {
           </div>
 
           <div className="habit-date-weekdays">
-            {weekdays.map((day) => (
+            {WEEKDAYS.map((day) => (
               <span key={day}>{day}</span>
             ))}
           </div>
@@ -239,20 +221,18 @@ function HabitDatePicker({ value, onChange, maxDate }) {
             {Array.from({ length: daysInMonth }).map((_, index) => {
               const day = index + 1;
               const dateValue = makeDateValue(year, month, day);
-
               const isSelected = dateValue === value;
               const isToday = dateValue === maxDate;
-              const isFuture = dateValue > maxDate;
 
               return (
                 <button
                   type="button"
                   key={day}
-                  disabled={isFuture}
+                  disabled={dateValue > maxDate}
                   className={`habit-date-day ${
                     isSelected ? "selected" : ""
                   } ${isToday ? "today" : ""}`}
-                  onClick={() => chooseDate(day)}
+                  onClick={() => chooseDate(dateValue)}
                   aria-label={dateValue}
                   aria-pressed={isSelected}
                 >
@@ -265,7 +245,7 @@ function HabitDatePicker({ value, onChange, maxDate }) {
           <div className="habit-date-popup-footer">
             <span>{formatDateLabel(value)}</span>
 
-            <button type="button" onClick={chooseToday}>
+            <button type="button" onClick={() => chooseDate(maxDate)}>
               Today
             </button>
           </div>
@@ -288,7 +268,11 @@ async function fetchHabitsWithStreaks() {
     habits.map(async (habit) => {
       try {
         const response = await API.get(`/habits/${habit.id}/streak`);
-        return [habit.id, response.data.streak ?? 0];
+
+        return [
+          habit.id,
+          response.data?.current_streak ?? response.data?.streak ?? 0,
+        ];
       } catch {
         return [habit.id, 0];
       }
@@ -302,10 +286,7 @@ function fetchMonthlyHistory(monthValue) {
   const [year, month] = monthValue.split("-");
 
   return API.get("/habits/monthly-history", {
-    params: {
-      year: Number(year),
-      month: Number(month),
-    },
+    params: { year: Number(year), month: Number(month) },
   }).then((response) => response.data);
 }
 
@@ -322,9 +303,6 @@ function HabitPage() {
   const [editTitle, setEditTitle] = useState("");
 
   const [saving, setSaving] = useState(false);
-
-  // CUSTOM ALERT STATE
-
   const [alert, setAlert] = useState(null);
 
   function showAlert(type, message, title = "") {
@@ -352,57 +330,51 @@ function HabitPage() {
   const {
     data: monthlyHistory,
     loading: monthlyLoading,
-    error: monthlyLoadError,
+    error: monthlyError,
     refresh: refreshMonthly,
   } = useCachedFetch(`habit-monthly-${selectedMonth}`, () =>
     fetchMonthlyHistory(selectedMonth),
   );
 
-  const monthlyError = monthlyLoadError
-    ? "Unable to load monthly history."
-    : "";
-
   function refreshAll() {
     return Promise.all([refreshHabits(), refreshLogs(), refreshMonthly()]);
   }
 
-  // =========================
-  // AUTOMATIC DATE AND MONTH UPDATE
-  // =========================
-
+  // Move to the new day or month automatically
   useEffect(() => {
-    let lastCheckedDate = getToday();
-    let lastCurrentMonth = getCurrentMonth();
+    let lastDate = getToday();
+    let lastMonth = getCurrentMonth();
 
     function checkDateChange() {
       const currentDate = getToday();
       const currentMonth = getCurrentMonth();
 
-      if (currentDate !== lastCheckedDate) {
-        setSelectedDate((previousDate) =>
-          previousDate === lastCheckedDate ? currentDate : previousDate,
+      if (currentDate !== lastDate) {
+        const oldDate = lastDate;
+
+        setSelectedDate((previous) =>
+          previous === oldDate ? currentDate : previous,
         );
 
-        lastCheckedDate = currentDate;
+        lastDate = currentDate;
       }
 
-      if (currentMonth !== lastCurrentMonth) {
-        setSelectedMonth((previousMonth) =>
-          previousMonth === lastCurrentMonth ? currentMonth : previousMonth,
+      if (currentMonth !== lastMonth) {
+        const oldMonth = lastMonth;
+
+        setSelectedMonth((previous) =>
+          previous === oldMonth ? currentMonth : previous,
         );
 
-        lastCurrentMonth = currentMonth;
+        lastMonth = currentMonth;
       }
+    }
+
+    function handleVisibilityChange() {
+      if (document.visibilityState === "visible") checkDateChange();
     }
 
     const interval = setInterval(checkDateChange, 60000);
-
-    function handleVisibilityChange() {
-      if (document.visibilityState === "visible") {
-        checkDateChange();
-      }
-    }
-
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
@@ -412,7 +384,7 @@ function HabitPage() {
   }, []);
 
   // =========================
-  // ADD HABIT
+  // ACTIONS
   // =========================
 
   async function addHabit() {
@@ -439,9 +411,10 @@ function HabitPage() {
     }
   }
 
-  // =========================
-  // EDIT HABIT
-  // =========================
+  function cancelEdit() {
+    setEditingId(null);
+    setEditTitle("");
+  }
 
   async function saveEdit(id) {
     if (!editTitle.trim()) {
@@ -456,8 +429,7 @@ function HabitPage() {
     try {
       await updateHabit(id, { title: editTitle.trim() });
 
-      setEditingId(null);
-      setEditTitle("");
+      cancelEdit();
 
       await Promise.all([refreshHabits(), refreshMonthly()]);
 
@@ -472,10 +444,6 @@ function HabitPage() {
     }
   }
 
-  // =========================
-  // DELETE HABIT
-  // =========================
-
   function handleDelete(id) {
     if (saving) return;
 
@@ -489,16 +457,12 @@ function HabitPage() {
 
   async function confirmDeleteHabit(id) {
     closeAlert();
-
     setSaving(true);
 
     try {
       await deleteHabit(id);
 
-      if (editingId === id) {
-        setEditingId(null);
-        setEditTitle("");
-      }
+      if (editingId === id) cancelEdit();
 
       await refreshAll();
 
@@ -512,10 +476,6 @@ function HabitPage() {
       setSaving(false);
     }
   }
-
-  // =========================
-  // TOGGLE HABIT
-  // =========================
 
   async function toggleHabit(id) {
     if (saving) return;
@@ -549,13 +509,8 @@ function HabitPage() {
     }
   }
 
-  function cancelEdit() {
-    setEditingId(null);
-    setEditTitle("");
-  }
-
   // =========================
-  // DAILY PROGRESS
+  // TOTALS
   // =========================
 
   const completedCount = logs.filter(
@@ -568,10 +523,6 @@ function HabitPage() {
       ? 0
       : Math.round((completedCount / habits.length) * 100);
 
-  // =========================
-  // MONTHLY TOTALS
-  // =========================
-
   const monthlyCompleted = monthlyHistory.reduce(
     (total, item) => total + (item.completed_days || 0),
     0,
@@ -582,16 +533,12 @@ function HabitPage() {
     0,
   );
 
-  const calendarDays = getDaysInMonth(selectedMonth);
-
   // =========================
   // UI
   // =========================
 
   return (
     <main className="main-content habit-page">
-      {/* CUSTOM ALERT */}
-
       {alert && (
         <CustomAlert
           type={alert.type}
@@ -623,10 +570,8 @@ function HabitPage() {
           </div>
         </div>
 
-        {/* CUSTOM DATE SELECTOR */}
-
         <div className="habit-date-selector">
-          <label>Select Date</label>
+          <span>Select Date</span>
 
           <HabitDatePicker
             value={selectedDate}
@@ -634,8 +579,6 @@ function HabitPage() {
             maxDate={getToday()}
           />
         </div>
-
-        {/* DAILY PROGRESS */}
 
         <div className="habit-progress">
           <div className="habit-progress-info">
@@ -651,12 +594,11 @@ function HabitPage() {
           </div>
         </div>
 
-        {/* ADD HABIT */}
-
         <div className="habit-input-area">
           <input
             type="text"
             placeholder="Add a new habit..."
+            aria-label="New habit name"
             value={newHabit}
             onChange={(e) => setNewHabit(e.target.value)}
             maxLength={200}
@@ -665,13 +607,11 @@ function HabitPage() {
             }}
           />
 
-          <button onClick={addHabit} disabled={saving}>
+          <button type="button" onClick={addHabit} disabled={saving}>
             <Plus size={17} />
             Add Habit
           </button>
         </div>
-
-        {/* HABIT LIST */}
 
         {loading && habits.length === 0 ? (
           <div className="page-loader-wrapper">
@@ -686,7 +626,6 @@ function HabitPage() {
             ) : (
               habits.map((habit) => {
                 const log = logs.find((item) => item.habit_id === habit.id);
-
                 const completed = log?.is_completed || false;
                 const streak = streaks[habit.id] ?? 0;
 
@@ -696,9 +635,11 @@ function HabitPage() {
                       <>
                         <input
                           className="habit-edit-input"
+                          aria-label="Habit name"
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
                           maxLength={200}
+                          autoFocus
                           onKeyDown={(e) => {
                             if (e.key === "Enter") saveEdit(habit.id);
                             if (e.key === "Escape") cancelEdit();
@@ -706,6 +647,7 @@ function HabitPage() {
                         />
 
                         <button
+                          type="button"
                           className="habit-edit-button"
                           onClick={() => saveEdit(habit.id)}
                           disabled={saving}
@@ -715,6 +657,7 @@ function HabitPage() {
                         </button>
 
                         <button
+                          type="button"
                           className="habit-delete"
                           onClick={cancelEdit}
                           aria-label="Cancel editing"
@@ -725,12 +668,14 @@ function HabitPage() {
                     ) : (
                       <>
                         <button
+                          type="button"
                           className={`habit-check ${
                             completed ? "checked" : ""
                           }`}
                           onClick={() => toggleHabit(habit.id)}
                           disabled={saving}
                           aria-label="Toggle habit completion"
+                          aria-pressed={completed}
                         >
                           {completed && <Check size={14} />}
                         </button>
@@ -747,6 +692,7 @@ function HabitPage() {
                         </div>
 
                         <button
+                          type="button"
                           className="habit-edit-button"
                           onClick={() => {
                             setEditingId(habit.id);
@@ -758,6 +704,7 @@ function HabitPage() {
                         </button>
 
                         <button
+                          type="button"
                           className="habit-delete"
                           onClick={() => handleDelete(habit.id)}
                           disabled={saving}
@@ -803,25 +750,21 @@ function HabitPage() {
 
         <h4 className="habit-selected-month">{formatMonth(selectedMonth)}</h4>
 
-        {/* CALENDAR DAYS */}
-
         <div className="habit-calendar-days">
           <CalendarDays size={19} />
 
           <div>
-            <strong>{calendarDays}</strong>
+            <strong>{getDaysInMonth(selectedMonth)}</strong>
             <span>Total Calendar Days</span>
           </div>
         </div>
-
-        {/* MONTHLY HISTORY CONTENT */}
 
         {monthlyLoading ? (
           <div className="page-loader-wrapper">
             <span className="page-loader"></span>
           </div>
         ) : monthlyError ? (
-          <p className="habit-error">{monthlyError}</p>
+          <p className="habit-error">Unable to load monthly history.</p>
         ) : monthlyHistory.length === 0 ? (
           <p className="habit-empty">No habits found for this month.</p>
         ) : (
@@ -848,12 +791,9 @@ function HabitPage() {
 
             <div className="habit-history-list">
               {monthlyHistory.map((item) => {
-                const percentage =
-                  item.tracked_days === 0
-                    ? 0
-                    : Math.round(
-                        (item.completed_days / item.tracked_days) * 100,
-                      );
+                const percentage = item.tracked_days
+                  ? Math.round((item.completed_days / item.tracked_days) * 100)
+                  : 0;
 
                 return (
                   <div className="habit-history-item" key={item.habit_id}>

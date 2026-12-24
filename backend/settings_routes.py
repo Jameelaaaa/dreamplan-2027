@@ -1,6 +1,7 @@
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 
 from database import get_db
 from models import User, UserSettings
@@ -15,6 +16,20 @@ router = APIRouter(
 
 
 # =========================
+# DEFAULT SETTINGS
+# =========================
+
+def create_default_settings(user_id: int):
+    return UserSettings(
+        user_id=user_id,
+        theme="lavender",
+        date_format="DD/MM/YYYY",
+        week_start="Monday",
+        calendar_view="Monthly"
+    )
+
+
+# =========================
 # GET SETTINGS OF LOGGED-IN USER
 # =========================
 
@@ -23,25 +38,46 @@ def get_settings(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    settings = db.query(UserSettings).filter(
-        UserSettings.user_id == current_user.id
-    ).first()
+    try:
+        settings = db.query(UserSettings).filter(
+            UserSettings.user_id == current_user.id
+        ).first()
 
-    # CREATE DEFAULT SETTINGS FOR A NEW USER
-    if not settings:
-        settings = UserSettings(
-            user_id=current_user.id,
-            theme="lavender",
-            date_format="DD/MM/YYYY",
-            week_start="Monday",
-            calendar_view="Monthly"
-        )
+        if settings:
+            return settings
+
+        # Create default settings
+        settings = create_default_settings(current_user.id)
 
         db.add(settings)
         db.commit()
         db.refresh(settings)
 
-    return settings
+        return settings
+
+    except IntegrityError:
+        db.rollback()
+
+        # Another simultaneous request may have created settings
+        settings = db.query(UserSettings).filter(
+            UserSettings.user_id == current_user.id
+        ).first()
+
+        if settings:
+            return settings
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to create default user settings."
+        )
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to retrieve user settings."
+        )
 
 
 # =========================
@@ -54,28 +90,44 @@ def update_settings(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    settings = db.query(UserSettings).filter(
-        UserSettings.user_id == current_user.id
-    ).first()
+    try:
+        settings = db.query(UserSettings).filter(
+            UserSettings.user_id == current_user.id
+        ).first()
 
-    # GET VALIDATED SETTINGS DATA
-    update_data = settings_data.model_dump()
+        update_data = settings_data.model_dump()
 
-    # CREATE SETTINGS IF THEY DO NOT EXIST
-    if not settings:
-        settings = UserSettings(
-            user_id=current_user.id,
-            **update_data
+        # Create settings if they do not exist
+        if not settings:
+            settings = UserSettings(
+                user_id=current_user.id,
+                **update_data
+            )
+
+            db.add(settings)
+
+        # Update existing settings
+        else:
+            for key, value in update_data.items():
+                setattr(settings, key, value)
+
+        db.commit()
+        db.refresh(settings)
+
+        return settings
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="Settings could not be saved due to a conflict. Please try again."
         )
 
-        db.add(settings)
+    except Exception:
+        db.rollback()
 
-    # UPDATE EXISTING SETTINGS
-    else:
-        for key, value in update_data.items():
-            setattr(settings, key, value)
-
-    db.commit()
-    db.refresh(settings)
-
-    return settings
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to save user settings."
+        )

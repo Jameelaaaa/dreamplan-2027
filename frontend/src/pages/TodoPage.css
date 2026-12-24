@@ -3,75 +3,22 @@
 ========================= */
 
 .todo-page {
-  --todo-bg: #fbf8fd;
-  --todo-card: #ffffff;
-  --todo-input: #f7f2fa;
-  --todo-item: #f7f2fa;
-  --todo-heading: #43245e;
-  --todo-text: #593675;
-  --todo-muted: #927da2;
-  --todo-border: #e7dcef;
-  --todo-accent: #76538c;
-  --todo-accent-hover: #43245e;
-  --todo-soft: #e7dcef;
-  --todo-shadow: rgba(67, 36, 94, 0.06);
+  --todo-bg: var(--page-bg);
+  --todo-card: var(--card-bg);
+  --todo-input: var(--soft);
+  --todo-item: var(--soft);
+  --todo-heading: var(--heading);
+  --todo-text: var(--text);
+  --todo-muted: var(--text);
+  --todo-border: var(--border);
+  --todo-accent: var(--accent);
+  --todo-accent-hover: var(--accent-hover);
+  --todo-soft: var(--hover);
+  --todo-hover: var(--hover);
+  --todo-shadow: color-mix(in srgb, var(--heading) 7%, transparent);
 
   min-height: 100vh;
   animation: todoFade 0.4s ease;
-}
-
-/* =========================
-   Lavender Dream Theme
-========================= */
-
-body[data-theme="lavender"] .todo-page {
-  --todo-card: #ffffff;
-  --todo-input: #f7f2fa;
-  --todo-item: #f7f2fa;
-  --todo-heading: #43245e;
-  --todo-text: #593675;
-  --todo-muted: #927da2;
-  --todo-border: #e7dcef;
-  --todo-accent: #76538c;
-  --todo-accent-hover: #43245e;
-  --todo-soft: #e7dcef;
-  --todo-shadow: rgba(67, 36, 94, 0.06);
-}
-
-/* =========================
-   Soft Lilac Theme
-========================= */
-
-body[data-theme="lilac"] .todo-page {
-  --todo-card: #f5f0fa;
-  --todo-input: #ffffff;
-  --todo-item: #eee5f6;
-  --todo-heading: #503267;
-  --todo-text: #62447a;
-  --todo-muted: #89729c;
-  --todo-border: #dccbea;
-  --todo-accent: #806096;
-  --todo-accent-hover: #604477;
-  --todo-soft: #e7dcef;
-  --todo-shadow: rgba(80, 50, 103, 0.07);
-}
-
-/* =========================
-   Deep Lavender Theme
-========================= */
-
-body[data-theme="dark"] .todo-page {
-  --todo-card: #e5d9f0;
-  --todo-input: #f7f2fa;
-  --todo-item: #eee5f6;
-  --todo-heading: #39204f;
-  --todo-text: #513468;
-  --todo-muted: #79618e;
-  --todo-border: #cbb5df;
-  --todo-accent: #65417f;
-  --todo-accent-hover: #43245e;
-  --todo-soft: #d2bfe3;
-  --todo-shadow: rgba(55, 30, 75, 0.1);
 }
 
 /* =========================
@@ -117,6 +64,7 @@ body[data-theme="dark"] .todo-page {
 .todo-card {
   position: relative;
   z-index: 5;
+  box-sizing: border-box;
   background: var(--todo-card);
   border: 1px solid var(--todo-border);
   border-radius: 20px;
@@ -144,12 +92,13 @@ body[data-theme="dark"] .todo-page {
   color: var(--todo-heading);
   font-family: "Playfair Display", serif;
   font-size: 19px;
+  margin: 0;
 }
 
 .todo-heading p {
   color: var(--todo-muted);
   font-size: 12px;
-  margin-top: 4px;
+  margin: 4px 0 0;
 }
 
 /* =========================
@@ -165,6 +114,7 @@ body[data-theme="dark"] .todo-page {
 }
 
 .todo-input-area > input {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   padding: 13px 14px;
@@ -174,7 +124,7 @@ body[data-theme="dark"] .todo-page {
   font-family: "Poppins", sans-serif;
   font-size: 12px;
   color: var(--todo-text);
-  background-color: var(--todo-input);
+  background: var(--todo-input);
   transition: 0.2s ease;
 }
 
@@ -185,7 +135,7 @@ body[data-theme="dark"] .todo-page {
 
 .todo-input-area > input:focus {
   border-color: var(--todo-accent);
-  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.13);
+  box-shadow: 0 0 0 3px var(--todo-hover);
 }
 
 /* =========================
@@ -199,9 +149,8 @@ body[data-theme="dark"] .todo-page {
   z-index: 30;
 }
 
-/* Dropdown Trigger */
-
 .todo-priority-trigger {
+  box-sizing: border-box;
   width: 100%;
   min-height: 44px;
   display: flex;
@@ -209,17 +158,13 @@ body[data-theme="dark"] .todo-page {
   justify-content: space-between;
   gap: 10px;
   padding: 13px 14px;
-
   border: 1px solid var(--todo-border);
   border-radius: 11px;
-
   background: var(--todo-input);
   color: var(--todo-text);
-
   font-family: "Poppins", sans-serif;
   font-size: 12px;
   text-align: left;
-
   cursor: pointer;
   outline: none;
   transition: 0.2s ease;
@@ -229,7 +174,7 @@ body[data-theme="dark"] .todo-page {
 .todo-priority-trigger.active {
   border-color: var(--todo-accent);
   background: var(--todo-card);
-  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+  box-shadow: 0 0 0 3px var(--todo-hover);
 }
 
 .todo-priority-chevron {
@@ -242,8 +187,6 @@ body[data-theme="dark"] .todo-page {
   transform: rotate(90deg);
 }
 
-/* Dropdown Options Box */
-
 .todo-priority-options {
   position: absolute;
   top: calc(100% + 7px);
@@ -251,14 +194,11 @@ body[data-theme="dark"] .todo-page {
   width: 100%;
   box-sizing: border-box;
   padding: 6px;
-
   background: var(--todo-card);
   border: 1px solid var(--todo-border);
   border-radius: 12px;
-
   box-shadow: 0 10px 25px var(--todo-shadow);
   z-index: 100;
-
   animation: todoPriorityOpen 0.18s ease;
 }
 
@@ -274,25 +214,19 @@ body[data-theme="dark"] .todo-page {
   }
 }
 
-/* Individual Options */
-
 .todo-priority-option {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-
   padding: 11px 10px;
   border: none;
   border-radius: 8px;
-
   background: transparent;
   color: var(--todo-text);
-
   font-family: "Poppins", sans-serif;
   font-size: 12px;
   text-align: left;
-
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -314,8 +248,6 @@ body[data-theme="dark"] .todo-page {
   flex-shrink: 0;
 }
 
-/* Priority Dots */
-
 .todo-priority-option-dot {
   width: 8px;
   height: 8px;
@@ -335,7 +267,9 @@ body[data-theme="dark"] .todo-page {
   background: #c75c70;
 }
 
-/* Add Task Button */
+/* =========================
+   Add Task Button
+========================= */
 
 .todo-input-area > button {
   display: flex;
@@ -365,53 +299,30 @@ body[data-theme="dark"] .todo-page {
 
 /* =========================
    Custom Date Picker
+   Uses shared theme variables
 ========================= */
 
 .todo-date-picker {
-  --pdp-surface: #f7f2fa;
-  --pdp-popup: #ffffff;
-  --pdp-heading: #43245e;
-  --pdp-text: #593675;
-  --pdp-muted: #927da2;
-  --pdp-border: #e7dcef;
-  --pdp-hover: #f0e8f7;
-  --pdp-accent: #76538c;
-  --pdp-accent-hover: #43245e;
-  --pdp-shadow: rgba(67, 36, 94, 0.18);
+  --pdp-surface: var(--soft);
+  --pdp-popup: var(--card-bg);
+  --pdp-heading: var(--heading);
+  --pdp-text: var(--text);
+  --pdp-muted: var(--text);
+  --pdp-border: var(--border);
+  --pdp-hover: var(--hover);
+  --pdp-accent: var(--accent);
+  --pdp-accent-hover: var(--accent-hover);
+  --pdp-shadow: color-mix(in srgb, var(--heading) 18%, transparent);
 
   position: relative;
   width: 100%;
   min-width: 0;
 }
 
-body[data-theme="lilac"] .todo-date-picker {
-  --pdp-surface: #ffffff;
-  --pdp-popup: #f5f0fa;
-  --pdp-heading: #503267;
-  --pdp-text: #62447a;
-  --pdp-muted: #89729c;
-  --pdp-border: #dccbea;
-  --pdp-hover: #e7dcef;
-  --pdp-accent: #806096;
-  --pdp-accent-hover: #604477;
-}
-
-body[data-theme="dark"] .todo-date-picker {
-  --pdp-surface: #f0e8f7;
-  --pdp-popup: #e9ddf2;
-  --pdp-heading: #39204f;
-  --pdp-text: #513468;
-  --pdp-muted: #79618e;
-  --pdp-border: #cbb5df;
-  --pdp-hover: #dccbea;
-  --pdp-accent: #65417f;
-  --pdp-accent-hover: #43245e;
-  --pdp-shadow: rgba(55, 30, 75, 0.25);
-}
-
 /* Calendar Trigger */
 
 .todo-date-picker-trigger {
+  box-sizing: border-box;
   width: 100%;
   min-height: 44px;
   display: flex;
@@ -437,7 +348,7 @@ body[data-theme="dark"] .todo-date-picker {
 .todo-date-picker-trigger:hover,
 .todo-date-picker-trigger[aria-expanded="true"] {
   border-color: var(--pdp-accent);
-  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+  box-shadow: 0 0 0 3px var(--pdp-hover);
 }
 
 /* Calendar Popup */
@@ -737,10 +648,11 @@ body[data-theme="dark"] .todo-date-picker {
 }
 
 /* =========================
-   MONTHLY TODO HISTORY CARD
+   Monthly Todo History Card
 ========================= */
 
 .todo-history-card {
+  box-sizing: border-box;
   width: 100%;
   max-width: 1000px;
   margin: 25px 0;
@@ -792,72 +704,74 @@ body[data-theme="dark"] .todo-date-picker {
 }
 
 /* =========================
-   Month Navigation Box
+   Month Navigation
+   Journal Fixed Size
 ========================= */
 
 .todo-month-navigation {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
   width: fit-content;
   max-width: 100%;
-  padding: 7px 10px;
-  margin: 20px 0;
-  border: 1px solid var(--todo-border);
-  border-radius: 12px;
+  margin: 22px 0 18px;
+  padding: 14px 18px;
   background: var(--todo-input);
+  border: 1px solid var(--todo-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px var(--todo-shadow);
+  box-sizing: border-box;
 }
 
 .todo-month-navigation h3 {
-  min-width: 135px;
-  margin: 0;
-  text-align: center;
-  color: var(--todo-heading);
-  font-family: "Playfair Display", serif;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.todo-month-arrow {
-  width: 35px;
-  height: 35px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 190px;
+  margin: 0;
+  padding: 11px 18px;
   border: 1px solid var(--todo-border);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--todo-card);
-  color: var(--todo-text);
-  cursor: pointer;
+  color: var(--todo-heading);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.todo-month-arrow {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  border: 1px solid var(--todo-border);
+  border-radius: 10px;
+  background: var(--todo-card);
+  color: var(--todo-accent);
+  cursor: pointer;
   transition: 0.2s ease;
 }
 
-.todo-month-arrow:hover {
-  background: var(--todo-accent);
-  border-color: var(--todo-accent);
-  color: #ffffff;
-}
-
 .todo-this-month-button {
+  height: 38px;
+  padding: 10px 15px;
   flex-shrink: 0;
-  padding: 9px 14px;
   border: 1px solid var(--todo-accent);
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--todo-accent);
   color: #ffffff;
   font-family: "Poppins", sans-serif;
   font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
+  font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
   transition: 0.2s ease;
-}
-
-.todo-this-month-button:hover {
-  background: var(--todo-accent-hover);
-  border-color: var(--todo-accent-hover);
 }
 
 /* =========================
@@ -968,10 +882,10 @@ body[data-theme="dark"] .todo-date-picker {
 }
 
 /* =========================
-   PAGE LOADER
+   Page Loader
 ========================= */
 
-.page-loader-wrapper {
+.todo-page .page-loader-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -979,11 +893,11 @@ body[data-theme="dark"] .todo-date-picker {
   min-height: 100px;
 }
 
-.page-loader {
+.todo-page .page-loader {
   width: 28px;
   height: 28px;
-  border: 3px solid #e7dcef;
-  border-top-color: #76538c;
+  border: 3px solid var(--todo-border);
+  border-top-color: var(--todo-accent);
   border-radius: 50%;
   animation: page-loader-spin 0.8s linear infinite;
 }
@@ -995,12 +909,52 @@ body[data-theme="dark"] .todo-date-picker {
 }
 
 /* =========================
+   Hover and Focus
+========================= */
+
+@media (hover: hover) {
+  .todo-month-arrow:hover {
+    background: var(--todo-hover);
+    color: var(--todo-heading);
+  }
+
+  .todo-this-month-button:hover {
+    background: var(--todo-accent-hover);
+    border-color: var(--todo-accent-hover);
+  }
+
+  .todo-date-picker-day:not(.selected):hover {
+    background: var(--pdp-hover);
+  }
+
+  .todo-item:hover {
+    border-color: var(--todo-accent);
+  }
+
+  .todo-delete:hover {
+    color: #b34d65;
+  }
+}
+
+.todo-page button:focus-visible {
+  outline: 2px solid var(--todo-accent);
+  outline-offset: 2px;
+}
+
+/* =========================
    Responsive Design
 ========================= */
 
 @media (max-width: 900px) {
   .todo-input-area {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .todo-card,
+  .todo-history-card {
+    padding: 20px;
   }
 }
 
@@ -1023,23 +977,25 @@ body[data-theme="dark"] .todo-date-picker {
   }
 
   .todo-month-navigation {
-    gap: 7px;
-    padding: 6px;
+    gap: 8px;
     flex-wrap: wrap;
+    padding: 12px;
   }
 
   .todo-month-navigation h3 {
-    min-width: 105px;
-    font-size: 15px;
+    min-width: 165px;
+    padding: 10px 12px;
+    font-size: 12px;
   }
 
   .todo-month-arrow {
-    width: 31px;
-    height: 31px;
+    width: 35px;
+    height: 35px;
   }
 
   .todo-this-month-button {
-    padding: 9px 10px;
+    height: 35px;
+    padding: 9px 12px;
     font-size: 10px;
   }
 
@@ -1067,27 +1023,35 @@ body[data-theme="dark"] .todo-date-picker {
 @media (max-width: 380px) {
   .todo-month-navigation {
     gap: 5px;
-    padding: 5px;
+    padding: 10px;
   }
 
   .todo-month-navigation h3 {
-    min-width: 90px;
-    font-size: 14px;
+    min-width: 135px;
+    padding: 9px 8px;
+    font-size: 11px;
   }
 
   .todo-this-month-button {
-    padding: 8px;
+    padding: 8px 9px;
+    font-size: 10px;
   }
 
   .todo-month-arrow {
-    width: 29px;
-    height: 29px;
+    width: 32px;
+    height: 32px;
   }
 }
 
+/* =========================
+   Reduced Motion
+========================= */
+
 @media (prefers-reduced-motion: reduce) {
+  .todo-page,
   .todo-date-picker-popup,
-  .todo-priority-options {
+  .todo-priority-options,
+  .todo-page .page-loader {
     animation: none;
   }
 }

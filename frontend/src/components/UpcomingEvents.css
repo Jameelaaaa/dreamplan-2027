@@ -1,90 +1,24 @@
-/* =========================
-   Upcoming Events Theme Variables
-========================= */
+/* =====================
+   Upcoming Events card
+   Colors come from the shared theme variables in index.css
+===================== */
 
+/* The heading stays in place and only the list scrolls */
 .upcoming-card {
-  --upcoming-card: #ffffff;
-  --upcoming-surface: #f7f2fa;
-  --upcoming-entry: #f7f2fa;
-  --upcoming-heading: #43245e;
-  --upcoming-text: #593675;
-  --upcoming-muted: #927da2;
-  --upcoming-border: #e7dcef;
-  --upcoming-accent: #76538c;
-  --upcoming-accent-hover: #43245e;
-  --upcoming-shadow: rgba(67, 36, 94, 0.06);
-
-  /* Header stays fixed, only the list scrolls */
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
   max-height: 380px;
   box-sizing: border-box;
-  padding: 24px;
-  background: var(--upcoming-card);
-  border: 1px solid var(--upcoming-border);
+  padding: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 20px;
-  box-shadow: 0 5px 20px var(--upcoming-shadow);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
 }
 
-/* =========================
-   Lavender Dream
-========================= */
-
-body[data-theme="lavender"] .upcoming-card {
-  --upcoming-card: #ffffff;
-  --upcoming-surface: #f7f2fa;
-  --upcoming-entry: #f7f2fa;
-  --upcoming-heading: #43245e;
-  --upcoming-text: #593675;
-  --upcoming-muted: #927da2;
-  --upcoming-border: #e7dcef;
-  --upcoming-accent: #76538c;
-  --upcoming-accent-hover: #43245e;
-  --upcoming-shadow: rgba(67, 36, 94, 0.06);
-}
-
-/* =========================
-   Soft Lilac
-========================= */
-
-body[data-theme="lilac"] .upcoming-card {
-  --upcoming-card: #f5f0fa;
-  --upcoming-surface: #ffffff;
-  --upcoming-entry: #eee5f6;
-  --upcoming-heading: #503267;
-  --upcoming-text: #62447a;
-  --upcoming-muted: #89729c;
-  --upcoming-border: #dccbea;
-  --upcoming-accent: #806096;
-  --upcoming-accent-hover: #604477;
-  --upcoming-shadow: rgba(80, 50, 103, 0.07);
-}
-
-/* =========================
-   Deep Lavender
-========================= */
-
-body[data-theme="dark"] .upcoming-card {
-  --upcoming-card: #e5d9f0;
-  --upcoming-surface: #f0e8f7;
-  --upcoming-entry: #d8c8e8;
-  --upcoming-heading: #39204f;
-  --upcoming-text: #513468;
-  --upcoming-muted: #79618e;
-  --upcoming-border: #cbb5df;
-  --upcoming-accent: #65417f;
-  --upcoming-accent-hover: #43245e;
-  --upcoming-shadow: rgba(55, 30, 75, 0.1);
-}
-
-/* =========================
-   Heading
-========================= */
+/* ===== Heading ===== */
 
 .upcoming-heading {
   display: flex;
@@ -92,63 +26,53 @@ body[data-theme="dark"] .upcoming-card {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 22px;
-}
-
-.upcoming-heading h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
-  color: var(--upcoming-heading);
-  margin-top: 5px;
-  margin-bottom: 0;
+  margin-bottom: 20px;
 }
 
 .upcoming-card .card-subtitle {
-  color: var(--upcoming-muted);
+  display: block;
+  color: var(--text);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.5px;
 }
 
-.upcoming-icon {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  background: var(--upcoming-surface);
-  color: var(--upcoming-accent);
+.upcoming-heading h3 {
+  margin: 5px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  color: var(--heading);
+}
+
+.upcoming-icon,
+.event-icon {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--accent);
 }
 
-/* =========================
-   Events List (scrolls inside the card)
-========================= */
+.upcoming-icon {
+  background: var(--soft);
+}
+
+/* ===== Event list ===== */
 
 .upcoming-list {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
   flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
   min-height: 0;
-  overflow-y: auto;
   padding-right: 4px;
-
+  overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--upcoming-border) transparent;
+  scrollbar-color: var(--accent) transparent;
 }
-
-.upcoming-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.upcoming-list::-webkit-scrollbar-thumb {
-  background: var(--upcoming-border);
-  border-radius: 10px;
-}
-
-/* Individual Event Box */
 
 .upcoming-event {
   display: flex;
@@ -157,109 +81,85 @@ body[data-theme="dark"] .upcoming-card {
   gap: 13px;
   min-width: 0;
   padding: 12px;
+  background: var(--soft);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--upcoming-entry);
-  border: 1px solid var(--upcoming-border);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+  transition: 0.2s ease;
 }
-
-/* =========================
-   Event Icons
-========================= */
 
 .event-icon {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
+  background: var(--hover);
 }
-
-.event-purple,
-.event-pink,
-.event-lavender {
-  background: var(--upcoming-surface);
-  color: var(--upcoming-accent);
-}
-
-/* =========================
-   Event Details
-========================= */
 
 .event-details {
   min-width: 0;
 }
 
 .event-details h4 {
-  color: var(--upcoming-heading);
+  margin: 0 0 5px;
+  color: var(--heading);
   font-size: 13px;
   font-weight: 600;
-  margin: 0 0 5px;
   overflow-wrap: anywhere;
 }
 
 .event-details p {
-  color: var(--upcoming-muted);
-  font-size: 11px;
   margin: 0;
+  color: var(--text);
+  font-size: 11px;
 }
 
-/* =========================
-   Empty / Error State
-========================= */
+@media (hover: hover) {
+  .upcoming-event:hover {
+    background: var(--hover);
+    border-color: var(--accent);
+  }
 
-.upcoming-empty {
-  min-height: 130px;
-  padding: 25px 15px;
+  .upcoming-event:hover .event-icon {
+    background: var(--card-bg);
+  }
+}
+
+/* ===== Empty, error and loading states ===== */
+
+.upcoming-empty,
+.upcoming-loader-container {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  text-align: center;
-  background: var(--upcoming-surface);
-  border: 1px solid var(--upcoming-border);
+  min-height: 130px;
+  box-sizing: border-box;
+  background: var(--soft);
+  border: 1px solid var(--border);
   border-radius: 15px;
-  color: var(--upcoming-muted);
+}
+
+.upcoming-empty {
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 25px 15px;
+  text-align: center;
+  color: var(--accent);
   font-size: 12px;
 }
 
 .upcoming-empty p {
-  color: var(--upcoming-heading);
-  font-size: 13px;
   margin: 0;
+  color: var(--heading);
+  font-size: 13px;
 }
 
 .upcoming-empty small {
-  color: var(--upcoming-muted);
+  color: var(--text);
   font-size: 11px;
-}
-
-/* =========================
-   Loader
-========================= */
-
-.upcoming-loader-container {
-  width: 100%;
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--upcoming-surface);
-  border: 1px solid var(--upcoming-border);
-  border-radius: 15px;
 }
 
 .upcoming-loader {
   width: 34px;
   height: 34px;
-  border: 3px solid var(--upcoming-border);
-  border-top-color: var(--upcoming-accent);
-  border-right-color: var(--upcoming-accent);
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: upcomingSpin 0.8s linear infinite;
 }
@@ -270,18 +170,9 @@ body[data-theme="dark"] .upcoming-card {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .upcoming-loader {
-    animation-duration: 2s;
-  }
-}
-
-/* =========================
-   Responsive
-========================= */
+/* ===== Smaller screens ===== */
 
 @media (max-width: 900px) {
-  /* Stacked layout: no fixed height needed */
   .upcoming-card {
     max-height: 420px;
   }
@@ -290,10 +181,6 @@ body[data-theme="dark"] .upcoming-card {
 @media (max-width: 600px) {
   .upcoming-card {
     padding: 18px;
-  }
-
-  .upcoming-heading h3 {
-    font-size: 18px;
   }
 
   .upcoming-event {

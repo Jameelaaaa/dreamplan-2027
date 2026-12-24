@@ -1,17 +1,15 @@
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from database import get_db
-from models import JournalEntry
+from models import JournalEntry, User
 from schemas import (
     JournalCreate,
     JournalUpdate,
     JournalResponse
 )
 from auth import get_current_user
-from models import User
 
 
 router = APIRouter(
@@ -23,6 +21,7 @@ router = APIRouter(
 # =========================
 # GET ALL JOURNAL ENTRIES
 # =========================
+
 @router.get("/", response_model=list[JournalResponse])
 def get_journal_entries(
     db: Session = Depends(get_db),
@@ -30,7 +29,9 @@ def get_journal_entries(
 ):
     entries = db.scalars(
         select(JournalEntry)
-        .where(JournalEntry.user_id == current_user.id)
+        .where(
+            JournalEntry.user_id == current_user.id
+        )
         .order_by(
             JournalEntry.entry_date.desc(),
             JournalEntry.created_at.desc()
@@ -43,36 +44,63 @@ def get_journal_entries(
 # =========================
 # CREATE JOURNAL ENTRY
 # =========================
-@router.post("/", response_model=JournalResponse)
+
+@router.post(
+    "/",
+    response_model=JournalResponse,
+    status_code=201
+)
 def create_journal_entry(
     entry: JournalCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    new_entry = JournalEntry(
-        user_id=current_user.id,
-        title=entry.title.strip(),
-        content=entry.content.strip(),
-        entry_date=entry.entry_date
-    )
+    title = entry.title.strip()
+    content = entry.content.strip()
 
-    if not new_entry.title or not new_entry.content:
+    if not title:
         raise HTTPException(
-            status_code=400,
-            detail="Title and content cannot be empty."
+            status_code=422,
+            detail="Journal title cannot be empty."
         )
 
-    db.add(new_entry)
-    db.commit()
-    db.refresh(new_entry)
+    if not content:
+        raise HTTPException(
+            status_code=422,
+            detail="Journal content cannot be empty."
+        )
 
-    return new_entry
+    try:
+        new_entry = JournalEntry(
+            user_id=current_user.id,
+            title=title,
+            content=content,
+            entry_date=entry.entry_date
+        )
+
+        db.add(new_entry)
+        db.commit()
+        db.refresh(new_entry)
+
+        return new_entry
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to create journal entry."
+        )
 
 
 # =========================
 # UPDATE JOURNAL ENTRY
 # =========================
-@router.put("/{entry_id}", response_model=JournalResponse)
+
+@router.put(
+    "/{entry_id}",
+    response_model=JournalResponse
+)
 def update_journal_entry(
     entry_id: int,
     entry: JournalUpdate,
@@ -92,29 +120,72 @@ def update_journal_entry(
             detail="Journal entry not found."
         )
 
-    update_data = entry.model_dump(exclude_unset=True)
+    update_data = entry.model_dump(
+        exclude_unset=True
+    )
 
-    for field, value in update_data.items():
-        if isinstance(value, str):
-            value = value.strip()
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No journal details were provided."
+        )
 
-            if not value:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"{field} cannot be empty."
-                )
+    # Validate title
+    if "title" in update_data:
+        if (
+            update_data["title"] is None
+            or not update_data["title"].strip()
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Journal title cannot be empty."
+            )
 
-        setattr(existing_entry, field, value)
+        update_data["title"] = update_data["title"].strip()
 
-    db.commit()
-    db.refresh(existing_entry)
+    # Validate content
+    if "content" in update_data:
+        if (
+            update_data["content"] is None
+            or not update_data["content"].strip()
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Journal content cannot be empty."
+            )
 
-    return existing_entry
+        update_data["content"] = update_data["content"].strip()
+
+    # Validate entry date
+    if "entry_date" in update_data:
+        if update_data["entry_date"] is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Journal entry date cannot be empty."
+            )
+
+    try:
+        for field, value in update_data.items():
+            setattr(existing_entry, field, value)
+
+        db.commit()
+        db.refresh(existing_entry)
+
+        return existing_entry
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to update journal entry."
+        )
 
 
 # =========================
 # DELETE JOURNAL ENTRY
 # =========================
+
 @router.delete("/{entry_id}")
 def delete_journal_entry(
     entry_id: int,
@@ -134,9 +205,18 @@ def delete_journal_entry(
             detail="Journal entry not found."
         )
 
-    db.delete(existing_entry)
-    db.commit()
+    try:
+        db.delete(existing_entry)
+        db.commit()
 
-    return {
-        "message": "Journal entry deleted successfully."
-    }
+        return {
+            "message": "Journal entry deleted successfully."
+        }
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to delete journal entry."
+        )

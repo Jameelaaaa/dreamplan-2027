@@ -384,7 +384,7 @@ function ProfilePage() {
 
   const handleLogout = () => {
     logoutUser();
-    navigate("/login");
+    navigate("/", { replace: true });
   };
 
   // =========================

@@ -1,8 +1,42 @@
-
 from datetime import date, datetime
-from typing import Optional, Literal
+from typing import Annotated, Optional, Literal
 
-from pydantic import BaseModel, EmailStr, ConfigDict, Field
+from pydantic import (
+    BaseModel,
+    EmailStr,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
+
+
+# =========================
+# SHARED TEXT TYPES
+# =========================
+# Spaces at both ends are removed first, so "   " is rejected.
+
+Name = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=2, max_length=100),
+]
+
+Title = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=200),
+]
+
+Content = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1),
+]
+
+Thought = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=300),
+]
+
+# Stops very large numbers from crashing the database
+MAX_AMOUNT = 2_000_000_000
 
 
 # =========================
@@ -10,14 +44,14 @@ from pydantic import BaseModel, EmailStr, ConfigDict, Field
 # =========================
 
 class UserCreate(BaseModel):
-    name: str = Field(min_length=2, max_length=100)
+    name: Name
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
 
 
 class UserLogin(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(max_length=128)
 
 
 class UserResponse(BaseModel):
@@ -32,7 +66,6 @@ class UserResponse(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
-
     id: int
     name: str
     email: EmailStr
@@ -43,21 +76,20 @@ class TokenResponse(BaseModel):
 # TODO SCHEMAS
 # =========================
 
+TodoPriority = Literal["Low", "Medium", "High"]
+
+
 class TodoCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: Title
     due_date: date
-    priority: str = "Medium"
+    priority: TodoPriority = "Medium"
     notes: Optional[str] = None
 
 
 class TodoUpdate(BaseModel):
-    title: Optional[str] = Field(
-        default=None,
-        min_length=1,
-        max_length=200
-    )
+    title: Optional[Title] = None
     due_date: Optional[date] = None
-    priority: Optional[str] = None
+    priority: Optional[TodoPriority] = None
     is_completed: Optional[bool] = None
     notes: Optional[str] = None
 
@@ -66,7 +98,7 @@ class TodoResponse(BaseModel):
     id: int
     title: str
     due_date: date
-    priority: str
+    priority: TodoPriority
     is_completed: bool
     notes: Optional[str] = None
 
@@ -78,17 +110,13 @@ class TodoResponse(BaseModel):
 # =========================
 
 class EventCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: Title
     event_date: date
     description: Optional[str] = None
 
 
 class EventUpdate(BaseModel):
-    title: Optional[str] = Field(
-        default=None,
-        min_length=1,
-        max_length=200
-    )
+    title: Optional[Title] = None
     event_date: Optional[date] = None
     description: Optional[str] = None
 
@@ -108,11 +136,11 @@ class EventResponse(BaseModel):
 
 class PlannerCreate(BaseModel):
     plan_date: date
-    plan_text: str = Field(min_length=1)
+    plan_text: Content
 
 
 class PlannerUpdate(BaseModel):
-    plan_text: str = Field(min_length=1)
+    plan_text: Content
 
 
 class PlannerResponse(BaseModel):
@@ -129,7 +157,7 @@ class PlannerResponse(BaseModel):
 
 class BudgetCreate(BaseModel):
     budget_month: date
-    budget_limit: int = Field(ge=0)
+    budget_limit: int = Field(ge=0, le=MAX_AMOUNT)
 
 
 class BudgetResponse(BaseModel):
@@ -140,22 +168,34 @@ class BudgetResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# =========================
+# TRANSACTION SCHEMAS
+# =========================
+
 class TransactionCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    amount: int = Field(gt=0)
-    transaction_type: str
-    category: str
+    title: Title
+    amount: int = Field(gt=0, le=MAX_AMOUNT)
+    transaction_type: str = Field(min_length=1, max_length=20)
+    category: str = Field(min_length=1, max_length=100)
     transaction_date: date
-    description: str | None = None
+    description: Optional[str] = None
 
 
 class TransactionUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
-    amount: int | None = Field(default=None, gt=0)
-    transaction_type: str | None = None
-    category: str | None = None
-    transaction_date: date | None = None
-    description: str | None = None
+    title: Optional[Title] = None
+    amount: Optional[int] = Field(default=None, gt=0, le=MAX_AMOUNT)
+    transaction_type: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=20
+    )
+    category: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=100
+    )
+    transaction_date: Optional[date] = None
+    description: Optional[str] = None
 
 
 class TransactionResponse(BaseModel):
@@ -165,7 +205,7 @@ class TransactionResponse(BaseModel):
     transaction_type: str
     category: str
     transaction_date: date
-    description: str | None = None
+    description: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -175,15 +215,15 @@ class TransactionResponse(BaseModel):
 # =========================
 
 class JournalCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    content: str = Field(min_length=1)
+    title: Title
+    content: Content
     entry_date: date
 
 
 class JournalUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
-    content: str | None = Field(default=None, min_length=1)
-    entry_date: date | None = None
+    title: Optional[Title] = None
+    content: Optional[Content] = None
+    entry_date: Optional[date] = None
 
 
 class JournalResponse(BaseModel):
@@ -200,11 +240,11 @@ class JournalResponse(BaseModel):
 # =========================
 
 class HabitCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: Title
 
 
 class HabitUpdate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: Title
 
 
 class HabitResponse(BaseModel):
@@ -233,27 +273,13 @@ class HabitLogResponse(BaseModel):
 # =========================
 
 class QuickNoteCreate(BaseModel):
-    title: str = Field(
-        min_length=1,
-        max_length=200
-    )
-
-    content: str = Field(
-        min_length=1
-    )
+    title: Title
+    content: Content
 
 
 class QuickNoteUpdate(BaseModel):
-    title: Optional[str] = Field(
-        default=None,
-        min_length=1,
-        max_length=200
-    )
-
-    content: Optional[str] = Field(
-        default=None,
-        min_length=1
-    )
+    title: Optional[Title] = None
+    content: Optional[Content] = None
 
 
 class QuickNoteResponse(BaseModel):
@@ -261,10 +287,9 @@ class QuickNoteResponse(BaseModel):
     title: str
     content: str
     created_at: datetime
+    updated_at: datetime
 
-    model_config = ConfigDict(
-        from_attributes=True
-    )
+    model_config = ConfigDict(from_attributes=True)
 
 
 # =========================
@@ -272,18 +297,22 @@ class QuickNoteResponse(BaseModel):
 # =========================
 
 class VisionCreate(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200)
+    title: Title
     description: Optional[str] = None
-    image_data: Optional[str] = None
-    image_content_type: Optional[str] = None
 
 
 class VisionResponse(BaseModel):
     id: int
     title: str
     description: Optional[str] = None
+
+    image_url: Optional[str] = None
+    image_public_id: Optional[str] = None
+
+    # Legacy fields for existing records
     image_data: Optional[str] = None
     image_content_type: Optional[str] = None
+
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -294,18 +323,19 @@ class VisionResponse(BaseModel):
 # =========================
 
 class SettingsUpdate(BaseModel):
-    theme: Literal["lavender", "lilac", "dark"] = "lavender"
+    theme: Literal["lavender", "lilac", "dark"]
 
     date_format: Literal[
         "DD/MM/YYYY",
         "MM/DD/YYYY",
         "YYYY-MM-DD",
-        "DD - MM - YYYY"
-    ] = "DD/MM/YYYY"
+        "DD - MM - YYYY",
+        "MM - DD - YYYY"
+    ]
 
-    week_start: Literal["Monday", "Sunday"] = "Monday"
+    week_start: Literal["Monday", "Sunday"]
 
-    calendar_view: Literal["Monthly", "Weekly"] = "Monthly"
+    calendar_view: Literal["Monthly", "Weekly"]
 
 
 class SettingsResponse(BaseModel):
@@ -322,19 +352,12 @@ class SettingsResponse(BaseModel):
 # =========================
 
 class DailyInspirationCreate(BaseModel):
-    inspiration_text: str = Field(
-        min_length=1,
-        max_length=300
-    )
-
+    inspiration_text: Thought
     inspiration_date: date
 
 
 class DailyInspirationUpdate(BaseModel):
-    inspiration_text: str = Field(
-        min_length=1,
-        max_length=300
-    )
+    inspiration_text: Thought
 
 
 class DailyInspirationResponse(BaseModel):
@@ -342,31 +365,21 @@ class DailyInspirationResponse(BaseModel):
     inspiration_text: str
     inspiration_date: date
 
-    model_config = ConfigDict(
-        from_attributes=True
-    )
+    model_config = ConfigDict(from_attributes=True)
 
 
 # =========================
-# UPDATE USER PROFILE SCHEMAS
+# PROFILE SCHEMAS
 # =========================
 
 class UserProfileUpdate(BaseModel):
-    name: str = Field(min_length=2, max_length=100)
+    name: Name
     email: EmailStr
 
-
-# =========================
-# PROFILE PHOTO SCHEMA
-# =========================
 
 class ProfilePhotoUpdate(BaseModel):
     profile_image_url: Optional[str] = None
 
-
-# =========================
-# CHANGE PASSWORD SCHEMA
-# =========================
 
 class ChangePassword(BaseModel):
     current_password: str = Field(min_length=8, max_length=128)
@@ -374,41 +387,27 @@ class ChangePassword(BaseModel):
 
 
 # =========================
-# FORGOT PASSWORD SCHEMAS
+# PASSWORD RESET SCHEMAS
 # =========================
 
 class ForgotPasswordRequest(BaseModel):
     email: EmailStr
 
 
-# =========================
-# VERIFY OTP SCHEMA
-# =========================
-
 class VerifyOTPRequest(BaseModel):
     email: EmailStr
-
     otp: str = Field(
         min_length=6,
         max_length=6,
         pattern=r"^\d{6}$"
     )
 
-
-# =========================
-# RESET PASSWORD SCHEMA
-# =========================
 
 class ResetPasswordRequest(BaseModel):
     email: EmailStr
-
     otp: str = Field(
         min_length=6,
         max_length=6,
         pattern=r"^\d{6}$"
     )
-
-    new_password: str = Field(
-        min_length=8,
-        max_length=128
-    )
+    new_password: str = Field(min_length=8, max_length=128)

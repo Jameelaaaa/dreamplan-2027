@@ -1,6 +1,5 @@
 /* =====================
    Calendar Card
-   Saare colors index.css ke common theme colors se aate hain
 ===================== */
 
 .calendar-card {
@@ -26,7 +25,6 @@
   box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
 }
 
-/* Remove default margins so spacing is fully controlled below */
 .calendar-card h3,
 .calendar-card h4,
 .calendar-card p {
@@ -198,7 +196,6 @@
   background: var(--cal-accent);
 }
 
-/* Aaj ki date selected ho to dot white dikhe */
 .calendar-date.today.selected .calendar-event-dot {
   background: #ffffff;
 }
@@ -301,7 +298,7 @@
 }
 
 /* =====================
-   Hover (theme ke according)
+   Hover 
 ===================== */
 
 @media (hover: hover) {
@@ -335,7 +332,6 @@
   }
 }
 
-/* Keyboard se navigate karne par */
 .calendar-month button:focus-visible,
 .calendar-date:focus-visible {
   outline: 2px solid var(--cal-accent);

@@ -1,204 +1,4 @@
-// import {
-//   LayoutDashboard,
-//   CalendarDays,
-//   CalendarPlus,
-//   CheckSquare,
-//   Target,
-//   Wallet,
-//   BookHeart,
-//   NotebookPen,
-//   Image,
-//   Settings,
-//   LogOut,
-//   Flower2,
-// } from "lucide-react";
-
-// import { NavLink, useNavigate } from "react-router-dom";
-// import "./Sidebar.css";
-
-// const menuItems = [
-//   { title: "Dashboard", icon: LayoutDashboard, path: "/" },
-//   { title: "My Planner", icon: CalendarDays, path: "/planner" },
-//   { title: "To-Do List", icon: CheckSquare, path: "/todo" },
-//   { title: "Upcoming Events", icon: CalendarPlus, path: "/events" },
-//   { title: "Habit Tracker", icon: Target, path: "/habits" },
-//   { title: "Budget", icon: Wallet, path: "/budget" },
-//   { title: "Journal", icon: BookHeart, path: "/journal" },
-//   { title: "Quick Notes", icon: NotebookPen, path: "/quick-notes" },
-//   { title: "Vision Board", icon: Image, path: "/vision-board" },
-//   { title: "Settings", icon: Settings, path: "/settings" },
-// ];
-
-// function Sidebar() {
-//   const navigate = useNavigate();
-
-//   // =========================
-//   // LOGOUT
-//   // Clears the saved login data and sends the user to the login page.
-//   // NOTE: change the key names below if your app stores the token
-//   // under a different name.
-//   // =========================
-
-//   function handleLogout() {
-//     localStorage.removeItem("token");
-//     localStorage.removeItem("access_token");
-//     localStorage.removeItem("dreamplan-name");
-
-//     navigate("/login", { replace: true });
-//   }
-
-//   return (
-//     <aside className="sidebar">
-//       <div className="sidebar-logo">
-//         <Flower2 className="logo-flower" size={22} />
-
-//         <h2>DreamPlan</h2>
-
-//         <span className="logo-year">2027</span>
-
-//         <p>Your little happy place</p>
-//       </div>
-
-//       <nav className="sidebar-menu">
-//         {menuItems.map((item) => {
-//           const Icon = item.icon;
-
-//           return (
-//             <NavLink
-//               to={item.path}
-//               key={item.title}
-//               end={item.path === "/"}
-//               className={({ isActive }) =>
-//                 isActive ? "menu-link active" : "menu-link"
-//               }
-//             >
-//               <Icon size={18} />
-//               <span>{item.title}</span>
-//             </NavLink>
-//           );
-//         })}
-
-//         {/* LOGOUT (below Settings) */}
-//         <button
-//           type="button"
-//           className="menu-link logout-link"
-//           onClick={handleLogout}
-//         >
-//           <LogOut size={18} />
-//           <span>Logout</span>
-//         </button>
-//       </nav>
-
-//       <div className="sidebar-footer">
-//         <p>Make today a little magical.</p>
-//       </div>
-//     </aside>
-//   );
-// }
-
-// export default Sidebar;
-//'''''''''''''''''''''''''''''
-
-// import {
-//   LayoutDashboard,
-//   CalendarDays,
-//   CalendarPlus,
-//   CheckSquare,
-//   Target,
-//   Wallet,
-//   BookHeart,
-//   NotebookPen,
-//   Image,
-//   Settings,
-//   LogOut,
-//   Flower2,
-// } from "lucide-react";
-
-// import { NavLink, useNavigate } from "react-router-dom";
-// import { logoutUser } from "../api/auth";
-// import "./Sidebar.css";
-
-// const menuItems = [
-//   { title: "Dashboard", icon: LayoutDashboard, path: "/" },
-//   { title: "My Planner", icon: CalendarDays, path: "/planner" },
-//   { title: "To-Do List", icon: CheckSquare, path: "/todo" },
-//   { title: "Upcoming Events", icon: CalendarPlus, path: "/events" },
-//   { title: "Habit Tracker", icon: Target, path: "/habits" },
-//   { title: "Budget", icon: Wallet, path: "/budget" },
-//   { title: "Journal", icon: BookHeart, path: "/journal" },
-//   { title: "Quick Notes", icon: NotebookPen, path: "/quick-notes" },
-//   { title: "Vision Board", icon: Image, path: "/vision-board" },
-//   { title: "Settings", icon: Settings, path: "/settings" },
-// ];
-
-// function Sidebar() {
-//   const navigate = useNavigate();
-
-//   // =========================
-//   // LOGOUT
-//   // =========================
-
-//   function handleLogout() {
-//     // Token, user details, profile aur page cache sab saaf karta hai
-//     logoutUser();
-
-//     navigate("/login", { replace: true });
-//   }
-
-//   return (
-//     <aside className="sidebar">
-//       <div className="sidebar-logo">
-//         <Flower2 className="logo-flower" size={22} />
-
-//         <h2>DreamPlan</h2>
-
-//         <span className="logo-year">2027</span>
-
-//         <p>Your little happy place</p>
-//       </div>
-
-//       <nav className="sidebar-menu">
-//         {menuItems.map((item) => {
-//           const Icon = item.icon;
-
-//           return (
-//             <NavLink
-//               to={item.path}
-//               key={item.title}
-//               end={item.path === "/"}
-//               className={({ isActive }) =>
-//                 isActive ? "menu-link active" : "menu-link"
-//               }
-//             >
-//               <Icon size={18} />
-//               <span>{item.title}</span>
-//             </NavLink>
-//           );
-//         })}
-
-//         {/* LOGOUT (below Settings) */}
-//         <button
-//           type="button"
-//           className="menu-link logout-link"
-//           onClick={handleLogout}
-//         >
-//           <LogOut size={18} />
-//           <span>Logout</span>
-//         </button>
-//       </nav>
-
-//       <div className="sidebar-footer">
-//         <p>Make today a little magical.</p>
-//       </div>
-//     </aside>
-//   );
-// }
-
-// export default Sidebar;
-
-//''''''''''''''''''''''''
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   LayoutDashboard,
@@ -214,9 +14,11 @@ import {
   LogOut,
   Flower2,
   UserRound,
+  Menu,
+  X,
 } from "lucide-react";
 
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 
 import { logoutUser } from "../api/auth";
 import CustomAlert from "./CustomAlert";
@@ -247,16 +49,49 @@ const menuItems = [
 
 function Sidebar({ isLoggedIn }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [alert, setAlert] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Page badalte hi mobile menu band
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  // Menu khula ho to: Esc se band, peeche ka page scroll na ho
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 769px)");
+
+    function handleKey(event) {
+      if (event.key === "Escape") setIsOpen(false);
+    }
+
+    function handleResize() {
+      if (desktop.matches) setIsOpen(false);
+    }
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", handleResize);
+
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", handleResize);
+    };
+  }, [isOpen]);
 
   // =========================
   // LOGOUT
   // =========================
 
   function handleLogout() {
+    setIsOpen(false);
     logoutUser();
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
   }
 
   // =========================
@@ -264,11 +99,7 @@ function Sidebar({ isLoggedIn }) {
   // =========================
 
   const publicMenuItems = [
-    {
-      title: "Home",
-      icon: Flower2,
-      path: "/",
-    },
+    { title: "Home", icon: Flower2, path: "/" },
     ...menuItems.filter((item) => item.path !== "/"),
   ];
 
@@ -279,6 +110,8 @@ function Sidebar({ isLoggedIn }) {
   // =========================
 
   function handleFeatureClick(event, item) {
+    setIsOpen(false);
+
     if (!isLoggedIn && item.path !== "/") {
       event.preventDefault();
 
@@ -290,10 +123,6 @@ function Sidebar({ isLoggedIn }) {
     }
   }
 
-  // =========================
-  // CLOSE ALERT
-  // =========================
-
   function closeAlert() {
     setAlert(null);
   }
@@ -304,21 +133,41 @@ function Sidebar({ isLoggedIn }) {
 
   return (
     <>
-      <aside className="sidebar">
-        {/* LOGO */}
+      {/* MOBILE MENU BUTTON */}
+      <button
+        type="button"
+        className="sidebar-toggle"
+        onClick={() => setIsOpen(true)}
+        aria-label="Open menu"
+        aria-expanded={isOpen}
+      >
+        <Menu size={22} />
+      </button>
 
+      {/* DARK BACKGROUND */}
+      {isOpen && (
+        <div className="sidebar-overlay" onClick={() => setIsOpen(false)} />
+      )}
+
+      <aside className={isOpen ? "sidebar open" : "sidebar"}>
+        <button
+          type="button"
+          className="sidebar-close"
+          onClick={() => setIsOpen(false)}
+          aria-label="Close menu"
+        >
+          <X size={18} />
+        </button>
+
+        {/* LOGO */}
         <div className="sidebar-logo">
           <Flower2 className="logo-flower" size={22} />
-
           <h2>DreamPlan</h2>
-
           <span className="logo-year">2027</span>
-
           <p>Your little happy place</p>
         </div>
 
         {/* MENU */}
-
         <nav className="sidebar-menu">
           {visibleItems.map((item) => {
             const Icon = item.icon;
@@ -334,14 +183,12 @@ function Sidebar({ isLoggedIn }) {
                 }
               >
                 <Icon size={18} />
-
                 <span>{item.title}</span>
               </NavLink>
             );
           })}
 
           {/* LOGOUT */}
-
           {isLoggedIn && (
             <button
               type="button"
@@ -349,21 +196,18 @@ function Sidebar({ isLoggedIn }) {
               onClick={handleLogout}
             >
               <LogOut size={18} />
-
               <span>Logout</span>
             </button>
           )}
         </nav>
 
         {/* FOOTER */}
-
         <div className="sidebar-footer">
           <p>Make today a little magical.</p>
         </div>
       </aside>
 
       {/* LOGIN REQUIRED POPUP */}
-
       {alert && (
         <CustomAlert
           type={alert.type}

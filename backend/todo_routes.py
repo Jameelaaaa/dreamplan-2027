@@ -1,5 +1,4 @@
-
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from database import get_db
@@ -8,10 +7,16 @@ from schemas import TodoCreate, TodoUpdate, TodoResponse
 from auth import get_current_user
 
 
-router = APIRouter(prefix="/todos", tags=["To-Do List"])
+router = APIRouter(
+    prefix="/todos",
+    tags=["To-Do List"]
+)
 
 
-# GET ALL TASKS OF LOGGED-IN USER
+# =========================
+# GET ALL TASKS
+# =========================
+
 @router.get("/", response_model=list[TodoResponse])
 def get_todos(
     db: Session = Depends(get_db),
@@ -19,33 +24,67 @@ def get_todos(
 ):
     return db.query(Todo).filter(
         Todo.user_id == current_user.id
-    ).order_by(Todo.due_date.asc()).all()
+    ).order_by(
+        Todo.due_date.asc(),
+        Todo.id.desc()
+    ).all()
 
 
+# =========================
 # ADD NEW TASK
-@router.post("/", response_model=TodoResponse, status_code=201)
+# =========================
+
+@router.post(
+    "/",
+    response_model=TodoResponse,
+    status_code=201
+)
 def create_todo(
     todo_data: TodoCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    new_todo = Todo(
-        title=todo_data.title,
-        due_date=todo_data.due_date,
-        priority=todo_data.priority,
-        notes=todo_data.notes,
-        user_id=current_user.id
-    )
+    title = todo_data.title.strip()
 
-    db.add(new_todo)
-    db.commit()
-    db.refresh(new_todo)
+    if not title:
+        raise HTTPException(
+            status_code=422,
+            detail="Task title cannot be empty."
+        )
 
-    return new_todo
+    try:
+        new_todo = Todo(
+            title=title,
+            due_date=todo_data.due_date,
+            priority=todo_data.priority,
+            notes=todo_data.notes,
+            user_id=current_user.id,
+            is_completed=False
+        )
+
+        db.add(new_todo)
+        db.commit()
+        db.refresh(new_todo)
+
+        return new_todo
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to create task."
+        )
 
 
+# =========================
 # UPDATE TASK
-@router.put("/{todo_id}", response_model=TodoResponse)
+# =========================
+
+@router.put(
+    "/{todo_id}",
+    response_model=TodoResponse
+)
 def update_todo(
     todo_id: int,
     todo_data: TodoUpdate,
@@ -60,21 +99,58 @@ def update_todo(
     if not todo:
         raise HTTPException(
             status_code=404,
-            detail="Task not found"
+            detail="Task not found."
         )
 
-    update_data = todo_data.model_dump(exclude_unset=True)
+    update_data = todo_data.model_dump(
+        exclude_unset=True
+    )
 
-    for key, value in update_data.items():
-        setattr(todo, key, value)
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No update data provided."
+        )
 
-    db.commit()
-    db.refresh(todo)
+    # Validate title
+    if "title" in update_data:
+        if (
+            update_data["title"] is None
+            or not update_data["title"].strip()
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Task title cannot be empty."
+            )
 
-    return todo
+        update_data["title"] = update_data["title"].strip()
+
+    # Validate notes
+    if "notes" in update_data and update_data["notes"] is not None:
+        update_data["notes"] = update_data["notes"].strip()
+
+    try:
+        for key, value in update_data.items():
+            setattr(todo, key, value)
+
+        db.commit()
+        db.refresh(todo)
+
+        return todo
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to update task."
+        )
 
 
+# =========================
 # DELETE TASK
+# =========================
+
 @router.delete("/{todo_id}")
 def delete_todo(
     todo_id: int,
@@ -89,10 +165,21 @@ def delete_todo(
     if not todo:
         raise HTTPException(
             status_code=404,
-            detail="Task not found"
+            detail="Task not found."
         )
 
-    db.delete(todo)
-    db.commit()
+    try:
+        db.delete(todo)
+        db.commit()
 
-    return {"message": "Task deleted successfully"}
+        return {
+            "message": "Task deleted successfully"
+        }
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to delete task."
+        )

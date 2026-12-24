@@ -1,5 +1,5 @@
 import API from "../api/axios";
-import { setCachedData } from "../hooks/useCachedFetch";
+import { setCachedData, getCacheVersion } from "../hooks/useCachedFetch";
 import { saveNotificationCache } from "../utils/notificationSync";
 import { getHabits, getHabitLogs } from "../api/habits";
 import { getVisions } from "../api/vision";
@@ -36,6 +36,7 @@ async function fetchVisions() {
     id: vision.id,
     title: vision.title,
     description: vision.description || "",
+    imageUrl: vision.image_url || null,
     imageData: vision.image_data || null,
     imageContentType: vision.image_content_type || null,
     createdAt: vision.created_at || vision.createdAt || null,
@@ -54,7 +55,10 @@ async function fetchHabitsWithStreaks() {
       try {
         const response = await API.get(`/habits/${habit.id}/streak`);
 
-        return [habit.id, response.data?.current_streak ?? 0];
+        return [
+          habit.id,
+          response.data?.current_streak ?? response.data?.streak ?? 0,
+        ];
       } catch {
         return [habit.id, 0];
       }
@@ -76,11 +80,11 @@ export async function prefetchData() {
   const currentMonth = today.slice(0, 7);
   const monthStart = `${currentMonth}-01`;
 
-  // Settings aur events ek hi baar mangwayein, do jagah use karein
+  // Request settings and events once, and use each response twice
   const settingsRequest = API.get("/settings/");
   const eventsRequest = API.get("/events/");
 
-  // Task chalne se pehle fail ho to browser warning na aaye
+  // Avoid a browser warning if a request fails before its task runs
   settingsRequest.catch(() => {});
   eventsRequest.catch(() => {});
 
@@ -103,7 +107,7 @@ export async function prefetchData() {
       fetcher: () => getList("/todos/"),
     },
 
-    // SETTINGS PAGE (theme bhi yahin lagti hai)
+    // SETTINGS PAGE (the saved theme is applied here too)
     {
       key: "settings",
       fetcher: async () => {
@@ -130,7 +134,8 @@ export async function prefetchData() {
         try {
           const response = await API.get(`/budget/monthly/${monthStart}`);
 
-          return response.data;
+          // The Budget page expects only the amount, as text
+          return String(response.data?.budget_limit ?? "");
         } catch (error) {
           if (error.response?.status === 404) {
             return "";
@@ -242,15 +247,19 @@ export async function prefetchData() {
 
   const results = await Promise.allSettled(
     tasks.map(async ({ key, fetcher }) => {
+      const version = getCacheVersion(key);
       const data = await fetcher();
 
-      setCachedData(key, data);
+      // Do not overwrite changes made while this was loading
+      if (version === getCacheVersion(key)) {
+        setCachedData(key, data);
+      }
 
       return data;
     }),
   );
 
-  // Fail hue tasks log karein
+  // Log the tasks that failed
   results.forEach((result, index) => {
     if (result.status === "rejected") {
       console.error(`Prefetch failed for ${tasks[index].key}:`, result.reason);

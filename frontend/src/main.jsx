@@ -6,16 +6,28 @@ import App from "./App";
 import "./index.css";
 import "./scrollbar.css";
 
-// Saved theme ko app render hone se pehle lagayein
+// Apply the saved theme before rendering the application
 document.body.setAttribute(
   "data-theme",
   localStorage.getItem("dreamplan-theme") || "lavender",
 );
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
+// Calculate how long the loading screen has been visible
+const elapsed = Date.now() - (window.dreamplanLoaderStart || Date.now());
+
+// Ensure the loading screen stays visible for at least 2 seconds
+const remaining = Math.max(
+  0,
+  (window.dreamplanMinimumLoaderTime || 2000) - elapsed,
 );
+
+// Render the React application after the loading screen finishes
+setTimeout(() => {
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    <React.StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>,
+  );
+}, remaining);

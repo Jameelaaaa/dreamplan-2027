@@ -1,17 +1,72 @@
 /* =========================
-   Dashboard Page
-   (card styles live in each component's own CSS file)
+   DASHBOARD PAGE
+   DreamPlan Lavender Theme
 ========================= */
 
 .dashboard-page {
+  --dashboard-heading: var(--heading, #43245e);
+  --dashboard-text: var(--text, #76538c);
+  --dashboard-muted: var(--muted, #927da2);
+  --dashboard-bg: var(--page-bg, #f7f2fa);
+  --dashboard-card: var(--card-bg, #ffffff);
+  --dashboard-border: var(--border, #e7dcef);
+  --dashboard-accent: var(--accent, #76538c);
+  --dashboard-accent-hover: var(--accent-hover, #43245e);
+  --dashboard-soft: var(--soft, #e7dcef);
+
   width: 100%;
   min-height: 100vh;
   min-width: 0;
   box-sizing: border-box;
+  color: var(--dashboard-text);
+  font-family: "Poppins", sans-serif;
 }
 
 /* =========================
-   Row 1: Progress + Priorities
+   THEME SUPPORT
+========================= */
+
+/* Lavender Dream */
+body[data-theme="lavender"] .dashboard-page {
+  --dashboard-heading: #43245e;
+  --dashboard-text: #76538c;
+  --dashboard-muted: #927da2;
+  --dashboard-bg: #f7f2fa;
+  --dashboard-card: #ffffff;
+  --dashboard-border: #e7dcef;
+  --dashboard-accent: #76538c;
+  --dashboard-accent-hover: #43245e;
+  --dashboard-soft: #e7dcef;
+}
+
+/* Soft Lilac */
+body[data-theme="lilac"] .dashboard-page {
+  --dashboard-heading: #43245e;
+  --dashboard-text: #76538c;
+  --dashboard-muted: #987eae;
+  --dashboard-bg: #f5f0fa;
+  --dashboard-card: #ffffff;
+  --dashboard-border: #dccbea;
+  --dashboard-accent: #76538c;
+  --dashboard-accent-hover: #43245e;
+  --dashboard-soft: #e7dcef;
+}
+
+/* Deep Lavender - Light Theme */
+body[data-theme="dark"] .dashboard-page {
+  --dashboard-heading: #43245e;
+  --dashboard-text: #68477f;
+  --dashboard-muted: #856c9c;
+  --dashboard-bg: #e5d9f0;
+  --dashboard-card: #f0e8f7;
+  --dashboard-border: #cbb5df;
+  --dashboard-accent: #68477f;
+  --dashboard-accent-hover: #43245e;
+  --dashboard-soft: #dccbea;
+}
+
+/* =========================
+   ROW 1: PROGRESS + PRIORITIES
 ========================= */
 
 .dashboard-page .dashboard-grid {
@@ -27,10 +82,7 @@
 }
 
 /* =========================
-   Row 2: Calendar | Events + Inspiration
-   Calendar decides the row height.
-   - Upcoming Events: as tall as its content (list scrolls past 380px)
-   - Daily Inspiration: fills all the remaining height
+   ROW 2: CALENDAR + SIDE STACK
 ========================= */
 
 .dashboard-page .bottom-dashboard-grid {
@@ -45,6 +97,8 @@
   min-width: 0;
 }
 
+/* Side Stack */
+
 .dashboard-page .side-stack {
   display: flex;
   flex-direction: column;
@@ -52,6 +106,8 @@
   min-width: 0;
   min-height: 0;
 }
+
+/* Upcoming Events */
 
 .dashboard-page .side-stack-events {
   flex: 0 0 auto;
@@ -62,7 +118,8 @@
   margin: 0;
 }
 
-/* flex-basis 0 = its content never pushes the row taller */
+/* Daily Inspiration */
+
 .dashboard-page .side-stack-inspiration {
   flex: 1 1 0;
   min-width: 0;
@@ -77,7 +134,7 @@
 }
 
 /* =========================
-   Row 3: Quick Notes (full width)
+   ROW 3: QUICK NOTES
 ========================= */
 
 .dashboard-page .notes-row {
@@ -90,7 +147,7 @@
 }
 
 /* =========================
-   Responsive
+   RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 900px) {

@@ -1,861 +1,3 @@
-// import { useEffect, useMemo, useState } from "react";
-
-// import {
-//   Save,
-//   NotebookPen,
-//   CalendarDays,
-//   ChevronLeft,
-//   ChevronRight,
-//   Calendar,
-//   Pencil,
-//   Trash2,
-//   X,
-//   BookOpen,
-//   ClipboardList,
-// } from "lucide-react";
-
-// import API from "../api/axios";
-// import "./PlannerPage.css";
-
-// // =========================
-// // DATE HELPERS
-// // =========================
-
-// function getToday() {
-//   const today = new Date();
-
-//   const year = today.getFullYear();
-//   const month = String(today.getMonth() + 1).padStart(2, "0");
-//   const day = String(today.getDate()).padStart(2, "0");
-
-//   return `${year}-${month}-${day}`;
-// }
-
-// function parseDate(dateString) {
-//   const [year, month, day] = dateString.split("-").map(Number);
-
-//   return new Date(year, month - 1, day);
-// }
-
-// function formatDateKey(date) {
-//   const year = date.getFullYear();
-//   const month = String(date.getMonth() + 1).padStart(2, "0");
-//   const day = String(date.getDate()).padStart(2, "0");
-
-//   return `${year}-${month}-${day}`;
-// }
-
-// function displayDate(dateString, format) {
-//   if (!dateString) return "";
-
-//   const [year, month, day] = dateString.slice(0, 10).split("-");
-
-//   if (format === "MM/DD/YYYY") {
-//     return `${month}/${day}/${year}`;
-//   }
-
-//   if (format === "YYYY-MM-DD") {
-//     return `${year}-${month}-${day}`;
-//   }
-
-//   return `${day}/${month}/${year}`;
-// }
-
-// function getMonthKey(date) {
-//   const year = date.getFullYear();
-//   const month = String(date.getMonth() + 1).padStart(2, "0");
-
-//   return `${year}-${month}`;
-// }
-
-// function getMonthName(monthKey) {
-//   const [year, month] = monthKey.split("-");
-
-//   return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
-//     "en-IN",
-//     {
-//       month: "long",
-//       year: "numeric",
-//     },
-//   );
-// }
-
-// // =========================
-// // PLANNER PAGE
-// // =========================
-
-// function PlannerPage() {
-//   const [selectedDate, setSelectedDate] = useState(getToday);
-//   const [plan, setPlan] = useState("");
-//   const [plans, setPlans] = useState([]);
-
-//   const [settings, setSettings] = useState({
-//     dateFormat: "DD/MM/YYYY",
-//     weekStart: "Monday",
-//     calendarView: "Monthly",
-//   });
-
-//   const [calendarView, setCalendarView] = useState("Monthly");
-
-//   const [displayMonth, setDisplayMonth] = useState(() => {
-//     const today = new Date();
-
-//     return new Date(today.getFullYear(), today.getMonth(), 1);
-//   });
-
-//   const [loading, setLoading] = useState(true);
-//   const [saving, setSaving] = useState(false);
-//   const [deleting, setDeleting] = useState(false);
-//   const [saved, setSaved] = useState(false);
-//   const [isEditing, setIsEditing] = useState(true);
-//   const [error, setError] = useState("");
-
-//   // =========================
-//   // CURRENT MONTH
-//   // =========================
-
-//   const currentMonthKey = getMonthKey(displayMonth);
-//   const monthHeading = getMonthName(currentMonthKey);
-
-//   // =========================
-//   // EXISTING PLAN
-//   // =========================
-
-//   const existingPlan = plans.find(
-//     (item) => item.plan_date?.slice(0, 10) === selectedDate,
-//   );
-
-//   // =========================
-//   // MONTHLY PLAN HISTORY
-//   // =========================
-
-//   const monthlyPlans = useMemo(() => {
-//     return plans
-//       .filter((item) => item.plan_date?.slice(0, 7) === currentMonthKey)
-//       .sort((a, b) => {
-//         return a.plan_date.slice(0, 10).localeCompare(b.plan_date.slice(0, 10));
-//       });
-//   }, [plans, currentMonthKey]);
-
-//   // =========================
-//   // LOAD SETTINGS
-//   // =========================
-
-//   useEffect(() => {
-//     let isActive = true;
-
-//     async function fetchSettings() {
-//       try {
-//         const response = await API.get("/settings/");
-
-//         if (!isActive) return;
-
-//         const userSettings = {
-//           dateFormat: response.data?.date_format || "DD/MM/YYYY",
-//           weekStart: response.data?.week_start || "Monday",
-//           calendarView: response.data?.calendar_view || "Monthly",
-//         };
-
-//         setSettings(userSettings);
-//         setCalendarView(userSettings.calendarView);
-//       } catch (err) {
-//         console.error("Unable to load planner settings:", err);
-//       }
-//     }
-
-//     fetchSettings();
-
-//     return () => {
-//       isActive = false;
-//     };
-//   }, []);
-
-//   // =========================
-//   // LOAD ALL SAVED PLANS
-//   // =========================
-
-//   useEffect(() => {
-//     let isActive = true;
-
-//     async function fetchPlans() {
-//       try {
-//         const response = await API.get("/planner/");
-
-//         if (!isActive) return;
-
-//         const savedPlans = Array.isArray(response.data) ? response.data : [];
-
-//         setPlans(savedPlans);
-
-//         const todayPlan = savedPlans.find(
-//           (item) => item.plan_date?.slice(0, 10) === getToday(),
-//         );
-
-//         setPlan(todayPlan?.plan_text || "");
-//         setIsEditing(!todayPlan);
-//         setError("");
-//       } catch (err) {
-//         if (isActive) {
-//           console.error("Unable to load plans:", err);
-//           setError("Unable to load your plans.");
-//         }
-//       } finally {
-//         if (isActive) {
-//           setLoading(false);
-//         }
-//       }
-//     }
-
-//     fetchPlans();
-
-//     return () => {
-//       isActive = false;
-//     };
-//   }, []);
-
-//   // =========================
-//   // SELECT DATE
-//   // =========================
-
-//   function handleDateSelect(dateString) {
-//     setSelectedDate(dateString);
-
-//     const selectedPlan = plans.find(
-//       (item) => item.plan_date?.slice(0, 10) === dateString,
-//     );
-
-//     setPlan(selectedPlan?.plan_text || "");
-//     setIsEditing(!selectedPlan);
-//     setSaved(false);
-//     setError("");
-//   }
-
-//   // =========================
-//   // MONTH NAVIGATION
-//   // =========================
-
-//   function changeMonth(direction) {
-//     setDisplayMonth((previous) => {
-//       return new Date(
-//         previous.getFullYear(),
-//         previous.getMonth() + direction,
-//         1,
-//       );
-//     });
-//   }
-
-//   // =========================
-//   // CALENDAR NAVIGATION
-//   // =========================
-
-//   function navigateCalendar(direction) {
-//     if (calendarView === "Monthly") {
-//       changeMonth(direction);
-//     } else {
-//       const selected = parseDate(selectedDate);
-
-//       selected.setDate(selected.getDate() + direction * 7);
-
-//       const newDate = formatDateKey(selected);
-
-//       setDisplayMonth(new Date(selected.getFullYear(), selected.getMonth(), 1));
-
-//       handleDateSelect(newDate);
-//     }
-//   }
-
-//   // =========================
-//   // THIS MONTH
-//   // =========================
-
-//   function goToToday() {
-//     const today = getToday();
-//     const date = parseDate(today);
-
-//     setDisplayMonth(new Date(date.getFullYear(), date.getMonth(), 1));
-
-//     handleDateSelect(today);
-//   }
-
-//   // =========================
-//   // CALENDAR VIEW
-//   // =========================
-
-//   function changeCalendarView(view) {
-//     setCalendarView(view);
-//   }
-
-//   // =========================
-//   // EDIT PLAN
-//   // =========================
-
-//   function editPlan() {
-//     setIsEditing(true);
-//     setSaved(false);
-//     setError("");
-//   }
-
-//   // =========================
-//   // CANCEL EDITING
-//   // =========================
-
-//   function cancelEditing() {
-//     if (existingPlan) {
-//       setPlan(existingPlan.plan_text || "");
-//       setIsEditing(false);
-//     } else {
-//       setPlan("");
-//       setIsEditing(true);
-//     }
-
-//     setSaved(false);
-//     setError("");
-//   }
-
-//   // =========================
-//   // SAVE OR UPDATE PLAN
-//   // =========================
-
-//   async function savePlan() {
-//     if (!plan.trim()) {
-//       setError("Please write something before saving your plan.");
-//       setSaved(false);
-//       return;
-//     }
-
-//     try {
-//       setSaving(true);
-//       setError("");
-//       setSaved(false);
-
-//       let response;
-
-//       if (existingPlan) {
-//         response = await API.put(`/planner/${selectedDate}`, {
-//           plan_text: plan.trim(),
-//         });
-
-//         setPlans((previousPlans) =>
-//           previousPlans.map((item) =>
-//             item.plan_date?.slice(0, 10) === selectedDate
-//               ? response.data
-//               : item,
-//           ),
-//         );
-//       } else {
-//         response = await API.post("/planner/", {
-//           plan_date: selectedDate,
-//           plan_text: plan.trim(),
-//         });
-
-//         setPlans((previousPlans) => [...previousPlans, response.data]);
-//       }
-
-//       setPlan(response.data.plan_text);
-//       setIsEditing(false);
-//       setSaved(true);
-//     } catch (err) {
-//       setError(
-//         err.response?.data?.detail ||
-//           "Unable to save your plan. Please try again.",
-//       );
-//     } finally {
-//       setSaving(false);
-//     }
-//   }
-
-//   // =========================
-//   // DELETE PLAN
-//   // =========================
-
-//   async function deletePlan() {
-//     if (!existingPlan) return;
-
-//     const confirmed = window.confirm(
-//       `Are you sure you want to delete the plan for ${displayDate(
-//         selectedDate,
-//         settings.dateFormat,
-//       )}?`,
-//     );
-
-//     if (!confirmed) return;
-
-//     try {
-//       setDeleting(true);
-//       setError("");
-
-//       await API.delete(`/planner/${selectedDate}`);
-
-//       setPlans((previousPlans) =>
-//         previousPlans.filter(
-//           (item) => item.plan_date?.slice(0, 10) !== selectedDate,
-//         ),
-//       );
-
-//       setPlan("");
-//       setIsEditing(true);
-//       setSaved(false);
-//     } catch (err) {
-//       setError(
-//         err.response?.data?.detail ||
-//           "Unable to delete your plan. Please try again.",
-//       );
-//     } finally {
-//       setDeleting(false);
-//     }
-//   }
-
-//   // =========================
-//   // WEEKDAYS
-//   // =========================
-
-//   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-//   const orderedWeekdays =
-//     settings.weekStart === "Monday"
-//       ? [...weekdays.slice(1), weekdays[0]]
-//       : weekdays;
-
-//   // =========================
-//   // MONTHLY CALENDAR DATES
-//   // =========================
-
-//   function getMonthlyDates() {
-//     const year = displayMonth.getFullYear();
-//     const month = displayMonth.getMonth();
-
-//     const firstDay = new Date(year, month, 1).getDay();
-//     const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-//     const offset =
-//       settings.weekStart === "Monday" ? (firstDay + 6) % 7 : firstDay;
-
-//     const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
-
-//     return Array.from({ length: totalCells }, (_, index) => {
-//       const dayNumber = index - offset + 1;
-
-//       if (dayNumber < 1 || dayNumber > daysInMonth) {
-//         return null;
-//       }
-
-//       return formatDateKey(new Date(year, month, dayNumber));
-//     });
-//   }
-
-//   // =========================
-//   // WEEKLY CALENDAR DATES
-//   // =========================
-
-//   function getWeeklyDates() {
-//     const selected = parseDate(selectedDate);
-//     const day = selected.getDay();
-
-//     const offset = settings.weekStart === "Monday" ? (day + 6) % 7 : day;
-
-//     const weekStart = new Date(selected);
-
-//     weekStart.setDate(selected.getDate() - offset);
-
-//     return Array.from({ length: 7 }, (_, index) => {
-//       const date = new Date(weekStart);
-
-//       date.setDate(weekStart.getDate() + index);
-
-//       return formatDateKey(date);
-//     });
-//   }
-
-//   const calendarDates =
-//     calendarView === "Monthly" ? getMonthlyDates() : getWeeklyDates();
-
-//   // =========================
-//   // UI
-//   // =========================
-
-//   return (
-//     <main className="main-content planner-page">
-//       {/* PAGE HEADING */}
-
-//       <div className="planner-title">
-//         <span className="card-subtitle">MAKE EVERY DAY COUNT</span>
-
-//         <h1>My Daily Planner</h1>
-
-//         <p>A little planning makes a beautiful difference.</p>
-//       </div>
-
-//       {/* =========================
-//           1. CALENDAR
-//       ========================= */}
-
-//       <section className="planner-calendar-card">
-//         <div className="planner-calendar-header">
-//           <div className="planner-calendar-heading">
-//             <div className="planner-heading-icon">
-//               <CalendarDays size={21} />
-//             </div>
-
-//             <div>
-//               <h3>Your Calendar</h3>
-//               <p>Choose a date to plan your day.</p>
-//             </div>
-//           </div>
-
-//           <div className="planner-view-switch">
-//             <button
-//               type="button"
-//               className={calendarView === "Monthly" ? "active" : ""}
-//               onClick={() => changeCalendarView("Monthly")}
-//             >
-//               Monthly
-//             </button>
-
-//             <button
-//               type="button"
-//               className={calendarView === "Weekly" ? "active" : ""}
-//               onClick={() => changeCalendarView("Weekly")}
-//             >
-//               Weekly
-//             </button>
-//           </div>
-//         </div>
-
-//         {/* CALENDAR NAVIGATION */}
-
-//         <div className="planner-calendar-navigation">
-//           <div className="planner-month-name">
-//             <h2>{monthHeading}</h2>
-//           </div>
-
-//           <div className="planner-navigation-buttons">
-//             <button
-//               type="button"
-//               className="planner-today-button"
-//               onClick={goToToday}
-//             >
-//               This Month
-//             </button>
-
-//             <button
-//               type="button"
-//               className="planner-arrow-button"
-//               onClick={() => navigateCalendar(-1)}
-//               aria-label="Previous"
-//             >
-//               <ChevronLeft size={19} />
-//             </button>
-
-//             <button
-//               type="button"
-//               className="planner-arrow-button"
-//               onClick={() => navigateCalendar(1)}
-//               aria-label="Next"
-//             >
-//               <ChevronRight size={19} />
-//             </button>
-//           </div>
-//         </div>
-
-//         {/* WEEKDAYS */}
-
-//         <div className="planner-weekdays">
-//           {orderedWeekdays.map((day) => (
-//             <div key={day}>{day}</div>
-//           ))}
-//         </div>
-
-//         {/* CALENDAR GRID */}
-
-//         <div
-//           className={`planner-calendar-grid ${
-//             calendarView === "Weekly" ? "weekly-grid" : ""
-//           }`}
-//         >
-//           {calendarDates.map((date, index) => {
-//             if (!date) {
-//               return (
-//                 <div
-//                   key={`empty-${index}`}
-//                   className="planner-calendar-empty"
-//                 />
-//               );
-//             }
-
-//             const dateObject = parseDate(date);
-
-//             const isToday = date === getToday();
-//             const isSelected = date === selectedDate;
-
-//             const hasPlan = plans.some(
-//               (item) => item.plan_date?.slice(0, 10) === date,
-//             );
-
-//             return (
-//               <button
-//                 type="button"
-//                 key={date}
-//                 className={`planner-calendar-day ${
-//                   isSelected ? "selected" : ""
-//                 } ${isToday ? "today" : ""} ${hasPlan ? "has-plan" : ""}`}
-//                 onClick={() => handleDateSelect(date)}
-//               >
-//                 <span className="planner-day-number">
-//                   {dateObject.getDate()}
-//                 </span>
-
-//                 {hasPlan && <span className="planner-day-indicator" />}
-//               </button>
-//             );
-//           })}
-//         </div>
-
-//         {/* CALENDAR LEGEND */}
-
-//         <div className="planner-calendar-legend">
-//           <span>
-//             <i className="legend-today" />
-//             Today
-//           </span>
-
-//           <span>
-//             <i className="legend-plan" />
-//             Saved plan
-//           </span>
-//         </div>
-//       </section>
-
-//       {/* =========================
-//           2. PLAN YOUR DAY
-//       ========================= */}
-
-//       <section className="planner-card">
-//         <div className="planner-card-heading">
-//           <div className="planner-heading-icon">
-//             <NotebookPen size={20} />
-//           </div>
-
-//           <div>
-//             <h3>Plan Your Day</h3>
-
-//             <p>{displayDate(selectedDate, settings.dateFormat)}</p>
-//           </div>
-//         </div>
-
-//         <label className="planner-label">
-//           <Calendar size={16} />
-//           Selected Date
-//         </label>
-
-//         <input
-//           type="date"
-//           className="planner-date-input"
-//           value={selectedDate}
-//           onChange={(e) => {
-//             const date = e.target.value;
-
-//             if (date) {
-//               const parsed = parseDate(date);
-
-//               setDisplayMonth(
-//                 new Date(parsed.getFullYear(), parsed.getMonth(), 1),
-//               );
-
-//               handleDateSelect(date);
-//             }
-//           }}
-//         />
-
-//         <label className="planner-label">Your Daily Plan</label>
-
-//         <textarea
-//           className="planner-textarea"
-//           placeholder="Write your plans, goals and little reminders here..."
-//           value={plan}
-//           onChange={(e) => {
-//             setPlan(e.target.value);
-//             setSaved(false);
-//             setError("");
-//           }}
-//           disabled={loading || (!isEditing && !!existingPlan)}
-//           readOnly={!isEditing && !!existingPlan}
-//         />
-
-//         {loading && (
-//           <div className="page-loader-wrapper">
-//             <span className="page-loader"></span>
-//           </div>
-//         )}
-
-//         {error && <p className="auth-error">{error}</p>}
-
-//         {/* FORM BUTTONS */}
-
-//         <div className="planner-footer">
-//           {existingPlan && !isEditing ? (
-//             <button
-//               type="button"
-//               className="planner-save-button"
-//               onClick={editPlan}
-//             >
-//               <Pencil size={16} />
-//               Edit Plan
-//             </button>
-//           ) : (
-//             <button
-//               type="button"
-//               className="planner-save-button"
-//               onClick={savePlan}
-//               disabled={loading || saving || deleting}
-//             >
-//               <Save size={16} />
-
-//               {saving
-//                 ? "Saving..."
-//                 : existingPlan
-//                   ? "Update Plan"
-//                   : "Save My Plan"}
-//             </button>
-//           )}
-
-//           {existingPlan && isEditing && (
-//             <button
-//               type="button"
-//               className="planner-cancel-button"
-//               onClick={cancelEditing}
-//               disabled={saving || deleting}
-//             >
-//               <X size={16} />
-//               Cancel
-//             </button>
-//           )}
-
-//           {existingPlan && (
-//             <button
-//               type="button"
-//               className="planner-delete-button"
-//               onClick={deletePlan}
-//               disabled={deleting || saving}
-//             >
-//               <Trash2 size={16} />
-
-//               {deleting ? "Deleting..." : "Delete Plan"}
-//             </button>
-//           )}
-
-//           {saved && (
-//             <span className="planner-saved-message">
-//               Plan saved successfully!
-//             </span>
-//           )}
-//         </div>
-//       </section>
-
-//       {/* =========================
-//           3. MONTHLY PLAN HISTORY
-//       ========================= */}
-
-//       <section className="planner-history-card">
-//         <div className="planner-history-heading">
-//           <div className="planner-heading-icon">
-//             <BookOpen size={21} />
-//           </div>
-
-//           <div>
-//             <h3>Monthly Plan History</h3>
-//             <p>Your saved plans for {monthHeading}.</p>
-//           </div>
-//         </div>
-
-//         {/* HISTORY MONTH NAVIGATION */}
-
-//         <div className="planner-history-navigation">
-//           <button
-//             type="button"
-//             className="planner-history-arrow"
-//             onClick={() => changeMonth(-1)}
-//             aria-label="Previous month"
-//           >
-//             <ChevronLeft size={19} />
-//           </button>
-
-//           <h3>{monthHeading}</h3>
-
-//           <button
-//             type="button"
-//             className="planner-history-arrow"
-//             onClick={() => changeMonth(1)}
-//             aria-label="Next month"
-//           >
-//             <ChevronRight size={19} />
-//           </button>
-
-//           <button
-//             type="button"
-//             className="planner-history-today-button"
-//             onClick={goToToday}
-//           >
-//             This Month
-//           </button>
-//         </div>
-
-//         {/* MONTH SUMMARY */}
-
-//         <div className="planner-history-summary">
-//           <div className="planner-history-summary-icon">
-//             <ClipboardList size={22} />
-//           </div>
-
-//           <div>
-//             <span>Total Plans</span>
-//             <h2>{monthlyPlans.length}</h2>
-//           </div>
-
-//           <p>{monthHeading}</p>
-//         </div>
-
-//         {/* MONTHLY PLANS */}
-
-//         {loading ? (
-//           <div className="page-loader-wrapper">
-//             <span className="page-loader"></span>
-//           </div>
-//         ) : monthlyPlans.length === 0 ? (
-//           <div className="planner-history-empty">
-//             <NotebookPen size={25} />
-
-//             <h4>No plans for {monthHeading}</h4>
-
-//             <p>Your saved daily plans will appear here.</p>
-//           </div>
-//         ) : (
-//           <div className="planner-history-list">
-//             {monthlyPlans.map((item) => {
-//               const itemDate = item.plan_date.slice(0, 10);
-
-//               return (
-//                 <div className="planner-history-item" key={item.id}>
-//                   <div className="planner-history-date">
-//                     <CalendarDays size={17} />
-
-//                     <span>{displayDate(itemDate, settings.dateFormat)}</span>
-//                   </div>
-
-//                   <div className="planner-history-content">
-//                     <p>{item.plan_text}</p>
-//                   </div>
-//                 </div>
-//               );
-//             })}
-//           </div>
-//         )}
-//       </section>
-//     </main>
-//   );
-// }
-
-// export default PlannerPage;
-
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -892,7 +34,7 @@ function getToday() {
 }
 
 function parseDate(dateString) {
-  const [year, month, day] = dateString.split("-").map(Number);
+  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
 
   return new Date(year, month - 1, day);
 }
@@ -905,20 +47,29 @@ function formatDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
-function displayDate(dateString, format) {
+// =========================
+// DATE FORMAT
+// =========================
+
+function displayDate(dateString, format = "DD/MM/YYYY") {
   if (!dateString) return "";
 
   const [year, month, day] = dateString.slice(0, 10).split("-");
 
-  if (format === "MM/DD/YYYY") {
-    return `${month}/${day}/${year}`;
-  }
+  switch (format) {
+    case "MM/DD/YYYY":
+      return `${month}/${day}/${year}`;
 
-  if (format === "YYYY-MM-DD") {
-    return `${year}-${month}-${day}`;
-  }
+    case "DD - MM - YYYY":
+      return `${day} - ${month} - ${year}`;
 
-  return `${day}/${month}/${year}`;
+    case "YYYY-MM-DD":
+      return `${year}-${month}-${day}`;
+
+    case "DD/MM/YYYY":
+    default:
+      return `${day}/${month}/${year}`;
+  }
 }
 
 function getMonthKey(date) {
@@ -1197,6 +348,9 @@ function PlannerPage() {
     },
   );
 
+  const dateFormat = settings?.dateFormat || "DD/MM/YYYY";
+  const weekStart = settings?.weekStart || "Monday";
+
   const [calendarView, setCalendarView] = useState("Monthly");
 
   const [displayMonth, setDisplayMonth] = useState(() => {
@@ -1389,6 +543,7 @@ function PlannerPage() {
         "Please write something before saving your plan.",
         "Empty Plan",
       );
+
       setSaved(false);
       return;
     }
@@ -1455,7 +610,7 @@ function PlannerPage() {
       "confirm",
       `Are you sure you want to delete the plan for ${displayDate(
         selectedDate,
-        settings.dateFormat,
+        dateFormat,
       )}?`,
       "Delete Plan?",
     );
@@ -1508,9 +663,7 @@ function PlannerPage() {
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   const orderedWeekdays =
-    settings.weekStart === "Monday"
-      ? [...weekdays.slice(1), weekdays[0]]
-      : weekdays;
+    weekStart === "Monday" ? [...weekdays.slice(1), weekdays[0]] : weekdays;
 
   // =========================
   // MONTHLY CALENDAR DATES
@@ -1523,8 +676,7 @@ function PlannerPage() {
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    const offset =
-      settings.weekStart === "Monday" ? (firstDay + 6) % 7 : firstDay;
+    const offset = weekStart === "Monday" ? (firstDay + 6) % 7 : firstDay;
 
     const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
 
@@ -1547,16 +699,16 @@ function PlannerPage() {
     const selected = parseDate(selectedDate);
     const day = selected.getDay();
 
-    const offset = settings.weekStart === "Monday" ? (day + 6) % 7 : day;
+    const offset = weekStart === "Monday" ? (day + 6) % 7 : day;
 
-    const weekStart = new Date(selected);
+    const weekStartDate = new Date(selected);
 
-    weekStart.setDate(selected.getDate() - offset);
+    weekStartDate.setDate(selected.getDate() - offset);
 
     return Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(weekStart);
+      const date = new Date(weekStartDate);
 
-      date.setDate(weekStart.getDate() + index);
+      date.setDate(weekStartDate.getDate() + index);
 
       return formatDateKey(date);
     });
@@ -1583,9 +735,7 @@ function PlannerPage() {
         <p>A little planning makes a beautiful difference.</p>
       </div>
 
-      {/* =========================
-          1. CALENDAR
-      ========================= */}
+      {/* CALENDAR */}
 
       <section className="planner-calendar-card">
         <div className="planner-calendar-header">
@@ -1723,9 +873,7 @@ function PlannerPage() {
         </div>
       </section>
 
-      {/* =========================
-          2. PLAN YOUR DAY
-      ========================= */}
+      {/* PLAN YOUR DAY */}
 
       <section className="planner-card">
         <div className="planner-card-heading">
@@ -1736,7 +884,7 @@ function PlannerPage() {
           <div>
             <h3>Plan Your Day</h3>
 
-            <p>{displayDate(selectedDate, settings.dateFormat)}</p>
+            <p>{displayDate(selectedDate, dateFormat)}</p>
           </div>
         </div>
 
@@ -1747,7 +895,7 @@ function PlannerPage() {
 
         <PlannerDatePicker
           value={selectedDate}
-          dateFormat={settings.dateFormat}
+          dateFormat={dateFormat}
           onChange={(date) => {
             const parsed = parseDate(date);
 
@@ -1844,9 +992,7 @@ function PlannerPage() {
         </div>
       </section>
 
-      {/* =========================
-          3. MONTHLY PLAN HISTORY
-      ========================= */}
+      {/* MONTHLY PLAN HISTORY */}
 
       <section className="planner-history-card">
         <div className="planner-history-heading">
@@ -1933,7 +1079,7 @@ function PlannerPage() {
                   <div className="planner-history-date">
                     <CalendarDays size={17} />
 
-                    <span>{displayDate(itemDate, settings.dateFormat)}</span>
+                    <span>{displayDate(itemDate, dateFormat)}</span>
                   </div>
 
                   <div className="planner-history-content">

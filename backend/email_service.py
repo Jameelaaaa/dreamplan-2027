@@ -1,6 +1,8 @@
 
 import os
 import smtplib
+import html
+
 from email.message import EmailMessage
 from dotenv import load_dotenv
 
@@ -8,18 +10,38 @@ load_dotenv()
 
 
 def send_otp_email(receiver_email: str, otp: str):
+
+    # =========================
+    # SMTP SETTINGS
+    # =========================
+
     smtp_email = os.getenv("SMTP_EMAIL")
     smtp_password = os.getenv("SMTP_APP_PASSWORD")
     smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
 
     if not smtp_email or not smtp_password:
-        raise ValueError("Gmail SMTP settings are missing from .env")
+        raise ValueError(
+            "Gmail SMTP settings are missing from .env"
+        )
+
+    # Safely escape values used in HTML
+    safe_otp = html.escape(str(otp))
+    safe_receiver = html.escape(receiver_email)
+
+    # =========================
+    # EMAIL MESSAGE
+    # =========================
 
     message = EmailMessage()
+
     message["Subject"] = "DreamPlan | Your Password Reset Code"
     message["From"] = smtp_email
     message["To"] = receiver_email
+
+    # =========================
+    # PLAIN TEXT EMAIL
+    # =========================
 
     message.set_content(
         f"""
@@ -32,9 +54,13 @@ This OTP is valid for 5 minutes.
 If you did not request a password reset, please ignore this email.
 
 With love,
-DreamPlan Team
+DreamPlan 
 """
     )
+
+    # =========================
+    # HTML EMAIL
+    # =========================
 
     message.add_alternative(
         f"""
@@ -125,7 +151,7 @@ DreamPlan Team
                             letter-spacing: 9px;
                             margin: 0;
                         ">
-                            {otp}
+                            {safe_otp}
                         </h1>
                     </div>
 
@@ -134,7 +160,7 @@ DreamPlan Team
                         font-size: 13px;
                         font-weight: bold;
                     ">
-                        ⏳ This OTP is valid for 5 minutes.
+                        This OTP is valid for 5 minutes.
                     </p>
 
                     <p style="
@@ -177,7 +203,21 @@ DreamPlan Team
         subtype="html"
     )
 
-    with smtplib.SMTP(smtp_host, smtp_port) as server:
+    # =========================
+    # SEND EMAIL
+    # =========================
+
+    with smtplib.SMTP(
+        smtp_host,
+        smtp_port,
+        timeout=20
+    ) as server:
+
         server.starttls()
-        server.login(smtp_email, smtp_password)
+
+        server.login(
+            smtp_email,
+            smtp_password
+        )
+
         server.send_message(message)

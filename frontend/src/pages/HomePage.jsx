@@ -19,7 +19,12 @@ import {
   TrendingUp,
   ShieldCheck,
   ListTodo,
-  PartyPopper,
+  ArrowUp,
+  Mail,
+  Lightbulb,
+  Sprout,
+  Gift,
+  CircleCheck,
 } from "lucide-react";
 
 import "./HomePage.css";
@@ -37,7 +42,7 @@ const features = [
     title: "To-Do List",
     description:
       "Keep track of your tasks and enjoy the satisfaction of getting things done.",
-    color: "pink",
+    color: "blue",
   },
   {
     icon: CalendarCheck,
@@ -58,7 +63,7 @@ const features = [
     title: "Budget Planner",
     description:
       "Keep your expenses organised and stay mindful of your spending.",
-    color: "blue",
+    color: "purple",
   },
   {
     icon: BookHeart,
@@ -78,19 +83,47 @@ const features = [
     title: "Vision Board",
     description:
       "Collect your inspirations and keep your future goals in sight.",
-    color: "purple",
+    color: "pink",
+  },
+];
+
+const highlights = [
+  {
+    icon: CalendarDays,
+    title: "Plan your days",
+    subtitle: "Stay organised",
+  },
+  {
+    icon: Target,
+    title: "Reach your goals",
+    subtitle: "Make progress",
+  },
+  {
+    icon: Heart,
+    title: "Enjoy little moments",
+    subtitle: "Make life meaningful",
+  },
+  {
+    icon: Sparkles,
+    title: "Grow every day",
+    subtitle: "Be your best self",
   },
 ];
 
 function HomePage() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <main className="main-content public-home">
-      {/* TOP NAVIGATION */}
+    <main className="public-home">
+      {/* NAVBAR */}
       <header className="home-topbar">
         <Link to="/" className="home-topbar-logo">
           <span className="home-logo-icon">
             <Flower2 size={25} />
           </span>
+
           <span>
             DreamPlan <small>2027</small>
           </span>
@@ -111,18 +144,22 @@ function HomePage() {
         </div>
       </header>
 
-      {/* HERO SECTION */}
+      {/* HERO */}
       <section className="home-hero">
+        <div className="home-hero-orb orb-one" />
+        <div className="home-hero-orb orb-two" />
+        <div className="home-hero-orb orb-three" />
+
         <div className="home-hero-decoration home-decoration-one">
-          <Flower2 size={45} />
+          <Flower2 size={48} />
         </div>
 
         <div className="home-hero-decoration home-decoration-two">
-          <Sparkles size={30} />
+          <Sparkles size={32} />
         </div>
 
         <div className="home-hero-decoration home-decoration-three">
-          <Leaf size={36} />
+          <Leaf size={37} />
         </div>
 
         <div className="home-hero-content">
@@ -158,9 +195,21 @@ function HomePage() {
             <Heart size={15} />
             <span>Designed to make everyday life a little easier.</span>
           </div>
+
+          <div className="home-mini-benefits">
+            <span>
+              <CircleCheck size={15} /> Plan better
+            </span>
+            <span>
+              <CircleCheck size={15} /> Stay focused
+            </span>
+            <span>
+              <CircleCheck size={15} /> Grow daily
+            </span>
+          </div>
         </div>
 
-        {/* HERO PLANNER PREVIEW */}
+        {/* PLANNER PREVIEW */}
         <div className="home-hero-visual">
           <div className="home-floating-icon floating-flower">
             <Flower2 size={25} />
@@ -238,6 +287,7 @@ function HomePage() {
             <span className="floating-note-icon">
               <TrendingUp size={19} />
             </span>
+
             <span>
               <strong>One day at a time</strong>
               <small>Keep moving forward</small>
@@ -248,49 +298,30 @@ function HomePage() {
 
       {/* HIGHLIGHTS */}
       <section className="home-highlights">
-        <div className="home-highlight-item">
-          <span className="home-highlight-icon">
-            <CalendarDays size={22} />
-          </span>
-          <div>
-            <strong>Plan your days</strong>
-            <span>Stay organised</span>
-          </div>
-        </div>
+        {highlights.map((item) => {
+          const Icon = item.icon;
 
-        <div className="home-highlight-item">
-          <span className="home-highlight-icon">
-            <Target size={22} />
-          </span>
-          <div>
-            <strong>Reach your goals</strong>
-            <span>Make progress</span>
-          </div>
-        </div>
+          return (
+            <div className="home-highlight-item" key={item.title}>
+              <span className="home-highlight-icon">
+                <Icon size={22} />
+              </span>
 
-        <div className="home-highlight-item">
-          <span className="home-highlight-icon">
-            <Heart size={22} />
-          </span>
-          <div>
-            <strong>Enjoy little moments</strong>
-            <span>Make life meaningful</span>
-          </div>
-        </div>
-
-        <div className="home-highlight-item">
-          <span className="home-highlight-icon">
-            <Sparkles size={22} />
-          </span>
-          <div>
-            <strong>Grow every day</strong>
-            <span>Be your best self</span>
-          </div>
-        </div>
+              <div>
+                <strong>{item.title}</strong>
+                <span>{item.subtitle}</span>
+              </div>
+            </div>
+          );
+        })}
       </section>
 
       {/* FEATURES */}
       <section className="home-features">
+        <div className="home-section-decoration feature-flower">
+          <Flower2 size={55} />
+        </div>
+
         <div className="home-section-heading">
           <span className="home-section-eyebrow">
             <Sparkles size={14} />
@@ -314,19 +345,25 @@ function HomePage() {
             const Icon = feature.icon;
 
             return (
-              <div className="home-feature-card" key={feature.title}>
+              <Link
+                to="/login"
+                className="home-feature-card"
+                key={feature.title}
+                aria-label={`Login to explore ${feature.title}`}
+              >
                 <div className={`home-feature-icon ${feature.color}`}>
                   <Icon size={25} strokeWidth={1.8} />
                 </div>
 
                 <h3>{feature.title}</h3>
+
                 <p>{feature.description}</p>
 
                 <div className="home-feature-bottom">
                   <span>Explore your possibilities</span>
                   <ArrowRight size={16} />
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -337,6 +374,7 @@ function HomePage() {
         <div className="home-why-visual">
           <div className="home-why-circle circle-one" />
           <div className="home-why-circle circle-two" />
+          <div className="home-why-circle circle-three" />
 
           <div className="home-why-center">
             <Flower2 size={62} />
@@ -347,11 +385,17 @@ function HomePage() {
           <span className="why-floating why-one">
             <Heart size={23} />
           </span>
+
           <span className="why-floating why-two">
             <Star size={23} />
           </span>
+
           <span className="why-floating why-three">
             <Leaf size={23} />
+          </span>
+
+          <span className="why-floating why-four">
+            <Sparkles size={21} />
           </span>
         </div>
 
@@ -389,6 +433,11 @@ function HomePage() {
               <Sparkles size={19} />
               <span>A little motivation for every new day</span>
             </div>
+
+            <div>
+              <Heart size={19} />
+              <span>Everything important in one place</span>
+            </div>
           </div>
 
           <Link to="/signup" className="home-why-btn">
@@ -398,11 +447,58 @@ function HomePage() {
         </div>
       </section>
 
+      {/* HOW IT WORKS */}
+      <section className="home-how">
+        <div className="home-section-heading">
+          <span className="home-section-eyebrow">
+            <Lightbulb size={15} />A SIMPLE WAY TO BEGIN
+          </span>
+
+          <h2>
+            Your journey starts
+            <br />
+            <span>with three little steps.</span>
+          </h2>
+
+          <p>Make your everyday planning simple, personal and meaningful.</p>
+        </div>
+
+        <div className="home-how-grid">
+          <div className="home-how-card">
+            <span className="home-how-number">01</span>
+            <div className="home-how-icon">
+              <Gift size={28} />
+            </div>
+            <h3>Create your space</h3>
+            <p>Sign up and create your own personal DreamPlan space.</p>
+          </div>
+
+          <div className="home-how-card">
+            <span className="home-how-number">02</span>
+            <div className="home-how-icon">
+              <CalendarDays size={28} />
+            </div>
+            <h3>Organise your life</h3>
+            <p>Add your tasks, events, habits, notes and personal goals.</p>
+          </div>
+
+          <div className="home-how-card">
+            <span className="home-how-number">03</span>
+            <div className="home-how-icon">
+              <Sprout size={28} />
+            </div>
+            <h3>Grow every day</h3>
+            <p>Take small steps, celebrate progress and keep moving forward.</p>
+          </div>
+        </div>
+      </section>
+
       {/* BOTTOM CTA */}
       <section className="home-bottom">
         <div className="home-bottom-decoration">
           <Flower2 size={38} />
           <Sparkles size={25} />
+          <Star size={20} />
         </div>
 
         <span className="home-section-eyebrow">
@@ -428,23 +524,115 @@ function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* PREMIUM FOOTER */}
       <footer className="home-footer">
-        <Link to="/" className="home-footer-logo">
-          <Flower2 size={21} />
-          DreamPlan 2027
-        </Link>
-
-        <p>Plan with purpose. Grow with happiness.</p>
-
-        <div className="home-footer-links">
-          <Link to="/login">Login</Link>
-          <Link to="/signup">Create Account</Link>
+        <div className="footer-background-flower footer-flower-one">
+          <Flower2 size={105} />
         </div>
 
-        <span className="home-copyright">
-          © 2027 DreamPlan. Made for your everyday dreams.
-        </span>
+        <div className="footer-background-flower footer-flower-two">
+          <Sparkles size={70} />
+        </div>
+
+        <div className="footer-background-flower footer-flower-three">
+          <Star size={45} />
+        </div>
+
+        <div className="home-footer-top">
+          {/* BRAND */}
+          <div className="home-footer-brand">
+            <Link to="/" className="home-footer-logo">
+              <span className="footer-logo-icon">
+                <Flower2 size={28} />
+              </span>
+
+              <span>
+                DreamPlan
+                <small>2027</small>
+              </span>
+            </Link>
+
+            <p>
+              A little space for your plans, dreams and everyday happiness. Make
+              every day meaningful, one little step at a time.
+            </p>
+
+            <div className="home-footer-socials">
+              <a
+                href="mailto:hello@dreamplan.example"
+                aria-label="Email DreamPlan"
+              >
+                <Mail size={17} />
+              </a>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="footer-instagram-link"
+              >
+                <span className="footer-instagram-text">IG</span>
+              </a>
+
+              <Link to="/signup" aria-label="Create your account">
+                <Heart size={17} />
+              </Link>
+            </div>
+          </div>
+
+          {/* DISCOVER */}
+          <div className="home-footer-column">
+            <h4>Discover</h4>
+            <Link to="/">Home</Link>
+            <Link to="/signup">Get Started</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/signup">Create Account</Link>
+          </div>
+
+          {/* PLANNING TOOLS */}
+          <div className="home-footer-column">
+            <h4>Planning Tools</h4>
+            <Link to="/login">Smart Planner</Link>
+            <Link to="/login">To-Do List</Link>
+            <Link to="/login">Upcoming Events</Link>
+            <Link to="/login">Habit Tracker</Link>
+            <Link to="/login">Budget Planner</Link>
+          </div>
+
+          {/* PERSONAL SPACE */}
+          <div className="home-footer-column">
+            <h4>Your Little Space</h4>
+            <Link to="/login">Personal Journal</Link>
+            <Link to="/login">Quick Notes</Link>
+            <Link to="/login">Vision Board</Link>
+            <Link to="/signup">Start Your Journey</Link>
+          </div>
+        </div>
+
+        {/* FOOTER MESSAGE */}
+        <div className="home-footer-message">
+          <Flower2 size={21} />
+          <span>Dream big. Plan little. Grow beautifully.</span>
+          <Sparkles size={19} />
+        </div>
+
+        {/* FOOTER BOTTOM */}
+        <div className="home-footer-bottom">
+          <span>© 2027 DreamPlan. All rights reserved.</span>
+
+          <span className="footer-made-with">
+            Made with <Heart size={14} /> and a little imagination.
+          </span>
+
+          <button
+            type="button"
+            className="footer-back-top"
+            onClick={scrollToTop}
+          >
+            Back to top <ArrowUp size={15} />
+          </button>
+        </div>
       </footer>
     </main>
   );

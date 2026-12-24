@@ -1,84 +1,165 @@
 /* =====================
    Daily Inspiration Card
 ===================== */
-
-.inspiration-card {
-  --inspiration-bg: var(--card-bg);
-  --inspiration-border: var(--border);
-  --inspiration-heading: var(--heading);
-  --inspiration-text: var(--heading);
-  --inspiration-muted: var(--text);
-  --inspiration-soft: var(--soft);
-  --inspiration-hover: var(--hover);
-  --inspiration-accent: var(--accent);
-  --inspiration-accent-hover: var(--accent-hover);
+.main-content .inspiration-card.inspiration-card {
   --flower-color: color-mix(in srgb, var(--accent) 45%, white);
-  --flower-center: var(--card-bg);
-
   position: relative;
   display: flex;
   flex-direction: column;
-
-  /* Fills the space the dashboard gives it, never grows the layout:
-     long thoughts scroll inside the card */
+  justify-content: flex-start;
   width: 100%;
-  height: 100%;
-  min-height: 260px;
+  height: auto;
+  min-height: 0;
   box-sizing: border-box;
-  overflow-x: hidden;
-  overflow-y: auto;
-
+  overflow: hidden; /* scrollbar nahi */
   padding: 22px;
-  background: var(--inspiration-bg);
-  border: 1px solid var(--inspiration-border);
+  background: linear-gradient(135deg, var(--hover), var(--soft));
+  border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: 0 5px 20px rgba(67, 36, 94, 0.05);
-
-  scrollbar-width: thin;
-  scrollbar-color: var(--flower-color) transparent;
 }
 
-.inspiration-card h3,
-.inspiration-card p {
+.main-content .inspiration-card h3,
+.main-content .inspiration-card p {
   margin: 0;
 }
 
-/* =====================
-   Heading
-===================== */
-
-.inspiration-heading {
+/* ===== Heading===== */
+.main-content .inspiration-card .inspiration-heading {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
 }
 
-.inspiration-card .card-subtitle {
+.main-content .inspiration-card .card-subtitle {
   display: block;
-  color: var(--inspiration-muted);
+  color: var(--text);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.5px;
 }
 
-.inspiration-heading h3 {
+.main-content .inspiration-card .inspiration-heading h3 {
   margin-top: 5px;
   font-family: "Playfair Display", serif;
   font-size: 19px;
-  color: var(--inspiration-heading);
+  color: var(--heading);
 }
 
-/* =====================
-   Flower Decoration
-   Bottom Right Corner
-===================== */
+/* ===== Thought ===== */
+.main-content .inspiration-card .inspiration-content,
+.main-content .inspiration-card .inspiration-editor {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 0 0;
+}
 
-.inspiration-decoration {
+.main-content .inspiration-card .inspiration-thought {
+  max-width: 90%;
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.main-content .inspiration-card .inspiration-empty {
+  max-width: 85%;
+  color: var(--heading);
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ===== Buttons ===== */
+.inspiration-edit,
+.inspiration-save,
+.inspiration-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.inspiration-edit,
+.inspiration-save {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.inspiration-edit {
+  margin-top: 24px; 
+}
+
+.inspiration-cancel {
+  background: var(--card-bg);
+  color: var(--heading);
+}
+
+.inspiration-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .inspiration-edit:hover,
+  .inspiration-save:not(:disabled):hover {
+    background: var(--accent-hover);
+  }
+
+  .inspiration-cancel:hover {
+    background: var(--hover);
+  }
+}
+
+.inspiration-edit:focus-visible,
+.inspiration-save:focus-visible,
+.inspiration-cancel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== Editor ===== */
+.inspiration-editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.inspiration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+/* ===== Flower (bottom right) ===== */
+.main-content .inspiration-card .inspiration-decoration {
   position: absolute;
   width: 135px;
   height: 115px;
-  right: 12px;
-  bottom: 8px;
+  right: 14px;
+  top: 30px;
+  transform: scale(0.7);
+  transform-origin: top right;
   pointer-events: none;
   z-index: 1;
 }
@@ -103,22 +184,18 @@
   left: 15px;
   top: 0;
 }
-
 .petal-right {
   right: 0;
   top: 15px;
 }
-
 .petal-bottom-right {
   right: 6px;
   bottom: 0;
 }
-
 .petal-bottom-left {
   left: 6px;
   bottom: 0;
 }
-
 .petal-left {
   left: 0;
   top: 15px;
@@ -128,20 +205,16 @@
   position: absolute;
   width: 19px;
   height: 19px;
-  border-radius: 50%;
-  background: var(--flower-center);
   top: 19px;
   left: 19px;
+  border-radius: 50%;
+  background: var(--card-bg);
 }
-
-/* =====================
-   Small Stars and Heart
-===================== */
 
 .flower-sparkle {
   position: absolute;
-  color: var(--inspiration-accent);
-  fill: var(--inspiration-accent);
+  color: var(--accent);
+  fill: var(--accent);
 }
 
 .sparkle-one {
@@ -165,183 +238,93 @@
   height: 17px;
   right: 0;
   bottom: 4px;
-  color: var(--inspiration-accent);
+  color: var(--accent);
   stroke-width: 1.8;
 }
 
-/* =====================
-   Thought Content
-   margin auto = centered in the space under the heading
-===================== */
-
-.inspiration-content,
-.inspiration-editor {
+/* ===== Mood picker ===== */
+.main-content .inspiration-card .inspiration-mood {
   position: relative;
   z-index: 2;
-  width: 100%;
   margin-top: auto;
-  margin-bottom: auto;
-  padding: 18px 0;
-  box-sizing: border-box;
+  padding-top: 28px;
 }
 
-.inspiration-thought {
-  max-width: 85%;
-  color: var(--inspiration-text);
-  font-family: "Playfair Display", serif;
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 600;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-/* Default reminder */
-
-.inspiration-empty {
-  max-width: 85%;
-  color: var(--inspiration-text);
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-/* =====================
-   Buttons
-===================== */
-
-.inspiration-edit,
-.inspiration-save,
-.inspiration-cancel {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-family: inherit;
+.main-content .inspiration-card .inspiration-mood h4 {
+  margin: 0 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
   font-size: 13px;
   font-weight: 600;
+  color: var(--heading);
+}
+
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mood-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
-.inspiration-edit {
-  margin-top: 18px;
-  background: var(--inspiration-accent);
-  color: #ffffff;
+.mood-button:hover,
+.mood-button:focus-visible {
+  border-color: var(--accent);
 }
 
-/* =====================
-   Editor
-===================== */
-
-.inspiration-editor textarea {
-  display: block;
-  width: 100%;
-  min-height: 110px;
-  box-sizing: border-box;
-  resize: vertical;
-  padding: 15px;
-  border: 1px solid var(--inspiration-border);
-  border-radius: 12px;
-  outline: none;
-  background: var(--inspiration-soft);
-  color: var(--inspiration-text);
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 1.6;
+.mood-button.selected {
+  border-color: var(--accent);
+  background: var(--hover);
+  color: var(--heading);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
-.inspiration-editor textarea:focus {
-  border-color: var(--inspiration-accent);
-  box-shadow: 0 0 0 3px var(--inspiration-hover);
-}
-
-.inspiration-editor textarea::placeholder {
-  color: var(--inspiration-muted);
-}
-
-.inspiration-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+.main-content .inspiration-card .mood-message {
   margin-top: 12px;
+  text-align: center;
+  color: var(--text);
+  font-size: 12px;
 }
 
-.inspiration-save {
-  background: var(--inspiration-accent);
-  color: #ffffff;
-}
-
-.inspiration-save:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.inspiration-cancel {
-  background: var(--inspiration-soft);
-  color: var(--inspiration-text);
-}
-
-/* =====================
-   Hover (theme ke according)
-===================== */
-
-@media (hover: hover) {
-  .inspiration-edit:hover {
-    background: var(--inspiration-accent-hover);
-  }
-
-  .inspiration-cancel:hover {
-    background: var(--inspiration-hover);
-    color: var(--inspiration-heading);
-  }
-
-  .inspiration-save:not(:disabled):hover {
-    background: var(--inspiration-accent-hover);
-  }
-}
-
-.inspiration-edit:focus-visible,
-.inspiration-save:focus-visible,
-.inspiration-cancel:focus-visible {
-  outline: 2px solid var(--inspiration-accent);
-  outline-offset: 2px;
-}
-
-/* =====================
-   Responsive
-===================== */
-
-@media (max-width: 900px) {
-  /* Stacked layout: height follows content */
-  .inspiration-card {
-    height: auto;
-    min-height: 0;
-    overflow-y: visible;
-  }
-}
-
+/* ===== Responsive ===== */
 @media (max-width: 480px) {
-  .inspiration-card {
+  .main-content .inspiration-card.inspiration-card {
     padding: 18px;
   }
 
-  .inspiration-decoration {
-    right: 2px;
-    bottom: 5px;
-    transform: scale(0.8);
-    transform-origin: bottom right;
+  .main-content .inspiration-card .inspiration-decoration {
+    right: 8px;
+    top: 30px;
+    transform: scale(0.6);
   }
 
-  .inspiration-thought {
-    font-size: 20px;
-    max-width: 90%;
-  }
-
-  .inspiration-empty {
+  .main-content .inspiration-card .inspiration-thought {
     font-size: 18px;
-    max-width: 90%;
   }
+}
+
+@media (max-width: 900px) {
+  .main-content .inspiration-card.inspiration-card {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.dashboard-page .side-stack .side-stack-inspiration {
+  flex: 1 0 auto;
 }

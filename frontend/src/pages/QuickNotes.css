@@ -1,59 +1,17 @@
 /* =========================
-   QUICK NOTES THEME VARIABLES
+   QUICK NOTES BASE
 ========================= */
 
+.quick-notes-page,
+.quick-notes-page * {
+  box-sizing: border-box;
+}
+
 .quick-notes-page {
-  --notes-card: #ffffff;
-  --notes-surface: #f7f2fa;
-  --notes-entry: #f7f2fa;
-  --notes-input: #faf8fc;
-
-  --notes-heading: #43245e;
-  --notes-text: #593675;
-  --notes-muted: #927da2;
-
-  --notes-border: #e7dcef;
-  --notes-accent: #76538c;
-  --notes-accent-hover: #43245e;
-
-  --notes-shadow: rgba(67, 36, 94, 0.06);
-
-  color: var(--notes-text);
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
   animation: quickNotesFade 0.4s ease;
-}
-
-body[data-theme="lilac"] .quick-notes-page {
-  --notes-card: #f5f0fa;
-  --notes-surface: #ffffff;
-  --notes-entry: #eee5f6;
-  --notes-input: #ffffff;
-
-  --notes-heading: #503267;
-  --notes-text: #62447a;
-  --notes-muted: #89729c;
-
-  --notes-border: #dccbea;
-  --notes-accent: #806096;
-  --notes-accent-hover: #604477;
-
-  --notes-shadow: rgba(80, 50, 103, 0.07);
-}
-
-body[data-theme="dark"] .quick-notes-page {
-  --notes-card: #e5d9f0;
-  --notes-surface: #f0e8f7;
-  --notes-entry: #d8c8e8;
-  --notes-input: #eee5f6;
-
-  --notes-heading: #39204f;
-  --notes-text: #513468;
-  --notes-muted: #79618e;
-
-  --notes-border: #cbb5df;
-  --notes-accent: #65417f;
-  --notes-accent-hover: #43245e;
-
-  --notes-shadow: rgba(55, 30, 75, 0.1);
 }
 
 /* =========================
@@ -78,7 +36,7 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-notes-title {
   margin: 0 0 8px;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-family: "Playfair Display", serif;
   font-size: 32px;
   font-weight: 700;
@@ -86,7 +44,8 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-notes-subtitle {
   margin: 0 0 28px;
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.75;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -98,12 +57,10 @@ body[data-theme="dark"] .quick-notes-page {
 .quick-notes-form-card {
   margin-bottom: 30px;
   padding: 28px;
-
-  background: var(--notes-card);
-  border: 1px solid var(--notes-border);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 18px;
-
-  box-shadow: 0 5px 20px var(--notes-shadow);
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.06);
 }
 
 /* =========================
@@ -114,18 +71,17 @@ body[data-theme="dark"] .quick-notes-page {
   display: flex;
   align-items: center;
   gap: 13px;
-
   margin-bottom: 24px;
 }
 
 .quick-notes-section-heading svg {
   flex-shrink: 0;
-  color: var(--notes-accent);
+  color: var(--accent);
 }
 
 .quick-notes-section-heading h3 {
   margin: 0;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-family: "Playfair Display", serif;
   font-size: 17px;
   font-weight: 700;
@@ -133,7 +89,8 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-notes-section-heading p {
   margin: 4px 0 0;
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.75;
   font-size: 12px;
 }
 
@@ -154,7 +111,7 @@ body[data-theme="dark"] .quick-notes-page {
 }
 
 .quick-notes-form-group label {
-  color: var(--notes-heading);
+  color: var(--heading);
   font-size: 13px;
   font-weight: 600;
 }
@@ -163,29 +120,25 @@ body[data-theme="dark"] .quick-notes-page {
 .quick-notes-form-group textarea {
   width: 100%;
   padding: 13px 15px;
-
-  background: var(--notes-input);
-  color: var(--notes-text);
-
-  border: 1px solid var(--notes-border);
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 10px;
-
   outline: none;
   font-family: inherit;
   font-size: 13px;
-
   transition: 0.2s ease;
 }
 
 .quick-notes-form-group input::placeholder,
 .quick-notes-form-group textarea::placeholder {
-  color: var(--notes-muted);
-  opacity: 0.8;
+  color: var(--text);
+  opacity: 0.6;
 }
 
 .quick-notes-form-group input:focus,
 .quick-notes-form-group textarea:focus {
-  border-color: var(--notes-accent);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.1);
 }
 
@@ -194,6 +147,7 @@ body[data-theme="dark"] .quick-notes-page {
   resize: none;
   line-height: 1.6;
 }
+
 /* =========================
    FORM ACTIONS
 ========================= */
@@ -206,35 +160,30 @@ body[data-theme="dark"] .quick-notes-page {
   margin-top: 4px;
 }
 
-/* SAVE NOTE BUTTON */
+/* SAVE BUTTON */
 
 .quick-notes-save-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   padding: 12px 22px;
-
-  background: var(--notes-accent);
+  background: var(--accent);
   color: #ffffff;
-
-  border: 1px solid var(--notes-accent);
+  border: 1px solid var(--accent);
   border-radius: 9px;
-
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .quick-notes-save-button:hover {
-  background: var(--notes-accent-hover);
-  border-color: var(--notes-accent-hover);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 5px 12px var(--notes-shadow);
+  box-shadow: 0 5px 12px rgba(67, 36, 94, 0.1);
 }
 
 .quick-notes-save-button:active {
@@ -255,51 +204,31 @@ body[data-theme="dark"] .quick-notes-page {
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   padding: 12px 20px;
-
-  background: var(--notes-surface);
-  color: var(--notes-accent);
-
-  border: 1px solid var(--notes-border);
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 9px;
-
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .quick-notes-cancel-button:hover {
-  background: var(--notes-entry);
+  background: var(--hover);
   transform: translateY(-2px);
-}
-
-/* SAVED MESSAGE */
-
-.quick-notes-saved-message {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  color: var(--notes-accent);
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* ERROR MESSAGE */
 
 .quick-notes-error {
   padding: 10px 13px;
-
   background: #fff2f5;
   color: #a33b59;
-
   border: 1px solid #f3d5df;
   border-radius: 8px;
-
   font-size: 12px;
 }
 
@@ -310,12 +239,10 @@ body[data-theme="dark"] .quick-notes-page {
 .quick-notes-history {
   margin-bottom: 25px;
   padding: 25px;
-
-  background: var(--notes-card);
-  border: 1px solid var(--notes-border);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 18px;
-
-  box-shadow: 0 5px 20px var(--notes-shadow);
+  box-shadow: 0 5px 20px rgba(67, 36, 94, 0.06);
 }
 
 /* =========================
@@ -327,7 +254,6 @@ body[data-theme="dark"] .quick-notes-page {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
   margin-bottom: 20px;
 }
 
@@ -338,13 +264,13 @@ body[data-theme="dark"] .quick-notes-page {
 }
 
 .quick-notes-history-title svg {
-  color: var(--notes-accent);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
 .quick-notes-history-title h3 {
   margin: 0;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-family: "Playfair Display", serif;
   font-size: 19px;
   font-weight: 700;
@@ -352,7 +278,7 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-notes-history-month {
   margin: 0 0 5px;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-family: "Playfair Display", serif;
   font-size: 17px;
   font-weight: 700;
@@ -360,7 +286,8 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-notes-history-count {
   margin: 0;
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.7;
   font-size: 12px;
 }
 
@@ -371,87 +298,290 @@ body[data-theme="dark"] .quick-notes-page {
 .quick-notes-month-navigation {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-
-  margin-bottom: 22px;
-  padding: 15px;
-
-  background: var(--notes-surface);
-  border: 1px solid var(--notes-border);
-  border-radius: 12px;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 18px;
+  padding: 14px 18px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(67, 36, 94, 0.06);
 }
 
-.quick-notes-month-navigation button {
+/* PREVIOUS AND NEXT ARROWS */
+
+.quick-notes-month-navigation > button:not(.quick-notes-today-button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  min-width: 37px;
-  height: 37px;
-  padding: 8px 12px;
-
-  background: var(--notes-card);
-  color: var(--notes-accent);
-
-  border: 1px solid var(--notes-border);
-  border-radius: 9px;
-
+  flex: 0 0 38px;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.quick-notes-month-navigation button:hover {
-  background: var(--notes-entry);
-  border-color: var(--notes-accent);
+.quick-notes-month-navigation
+  > button:not(.quick-notes-today-button):hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--heading);
+  border-color: var(--accent);
 }
 
-.quick-notes-month-navigation input[type="month"] {
-  min-width: 170px;
-  padding: 9px 12px;
-
-  background: var(--notes-card);
-  color: var(--notes-heading);
-
-  border: 1px solid var(--notes-border);
-  border-radius: 9px;
-
-  outline: none;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.quick-notes-month-navigation input[type="month"]:focus {
-  border-color: var(--notes-accent);
-  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.1);
+.quick-notes-month-navigation > button:not(.quick-notes-today-button):disabled {
+  opacity: 0.65;
+  background: var(--card-bg);
+  color: var(--accent);
+  border-color: var(--border);
+  cursor: not-allowed;
 }
 
 /* THIS MONTH BUTTON */
 
 .quick-notes-month-navigation .quick-notes-today-button {
-  min-width: auto;
-  height: 37px;
-  padding: 9px 17px;
-
-  background: var(--notes-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 100px;
+  height: 38px;
+  padding: 9px 15px;
+  background: var(--accent);
   color: #ffffff;
-
-  border: 1px solid var(--notes-accent);
-  border-radius: 9px;
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .quick-notes-month-navigation .quick-notes-today-button:hover {
-  background: var(--notes-accent-hover);
-  border-color: var(--notes-accent-hover);
-  transform: translateY(-2px);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* =========================
+   CUSTOM CALENDAR
+========================= */
+
+.quick-notes-calendar-wrapper {
+  position: relative;
+  z-index: 20;
+}
+
+/* CALENDAR TRIGGER */
+
+.quick-notes-calendar-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  height: 44px;
+  padding: 10px 15px;
+  background: var(--card-bg);
+  color: var(--heading);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quick-notes-calendar-trigger > svg:first-child {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.quick-notes-calendar-trigger span {
+  white-space: nowrap;
+}
+
+.quick-notes-calendar-trigger:hover,
+.quick-notes-calendar-trigger.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--hover);
+}
+
+.quick-notes-calendar-trigger-arrow {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+.quick-notes-calendar-trigger-arrow.rotated {
+  transform: rotate(90deg);
+}
+
+/* CALENDAR POPUP */
+
+.quick-notes-calendar-popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 290px;
+  padding: 17px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(67, 36, 94, 0.16);
+  z-index: 100;
+  animation: quickNotesCalendarOpen 0.2s ease;
+}
+
+@keyframes quickNotesCalendarOpen {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* CALENDAR HEADER */
+
+.quick-notes-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.quick-notes-calendar-header h4 {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.quick-notes-calendar-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quick-notes-calendar-header button:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.quick-notes-calendar-header button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* MONTH GRID */
+
+.quick-notes-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.quick-notes-calendar-month {
+  min-height: 39px;
+  padding: 8px 5px;
+  color: var(--text);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quick-notes-calendar-month:hover:not(:disabled) {
+  color: var(--heading);
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+/* SELECTED MONTH */
+
+.quick-notes-calendar-month.selected {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.quick-notes-calendar-month.selected:hover {
+  color: #ffffff;
+  background: var(--accent-hover);
+}
+
+/* CURRENT MONTH */
+
+.quick-notes-calendar-month.current:not(.selected) {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* DISABLED FUTURE MONTHS */
+
+.quick-notes-calendar-month:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* CALENDAR FOOTER */
+
+.quick-notes-calendar-footer {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.quick-notes-calendar-footer button {
+  padding: 8px 17px;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  font-family: "Poppins", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.quick-notes-calendar-footer button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* =========================
@@ -463,39 +593,37 @@ body[data-theme="dark"] .quick-notes-page {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   min-height: 150px;
   padding: 22px;
-
-  background: var(--notes-surface);
-  border: 1px solid var(--notes-border);
+  background: var(--soft);
+  border: 1px solid var(--border);
   border-radius: 12px;
-
   text-align: center;
 }
 
 .quick-notes-empty svg {
   margin-bottom: 12px;
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.65;
 }
 
 .quick-notes-empty h4 {
   margin: 0 0 6px;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-size: 14px;
   font-weight: 700;
 }
 
 .quick-notes-empty p {
   margin: 0;
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.75;
   font-size: 12px;
   line-height: 1.6;
 }
 
 /* =========================
    NOTES GRID
-   DESKTOP: 3 CARDS
 ========================= */
 
 .quick-notes-list {
@@ -514,20 +642,17 @@ body[data-theme="dark"] .quick-notes-page {
   flex-direction: column;
   justify-content: space-between;
   gap: 15px;
-
   min-width: 0;
   padding: 18px;
-
-  background: var(--notes-entry);
-  border: 1px solid var(--notes-border);
+  background: var(--soft);
+  border: 1px solid var(--border);
   border-radius: 12px;
-
   transition: all 0.25s ease;
 }
 
 .quick-note-item:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 14px var(--notes-shadow);
+  box-shadow: 0 5px 14px rgba(67, 36, 94, 0.08);
 }
 
 .quick-note-content {
@@ -537,7 +662,7 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-note-content h4 {
   margin: 0 0 10px;
-  color: var(--notes-heading);
+  color: var(--heading);
   font-size: 15px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -545,7 +670,7 @@ body[data-theme="dark"] .quick-notes-page {
 
 .quick-note-content p {
   margin: 0 0 14px;
-  color: var(--notes-text);
+  color: var(--text);
   font-size: 13px;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -556,8 +681,8 @@ body[data-theme="dark"] .quick-notes-page {
   display: flex;
   align-items: center;
   gap: 6px;
-
-  color: var(--notes-muted);
+  color: var(--text);
+  opacity: 0.7;
   font-size: 11px;
 }
 
@@ -580,24 +705,20 @@ body[data-theme="dark"] .quick-notes-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   width: 34px;
   height: 34px;
-
-  background: var(--notes-card);
-  color: var(--notes-accent);
-
-  border: 1px solid var(--notes-border);
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
   border-radius: 8px;
-
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .quick-note-actions button:hover {
-  background: var(--notes-accent);
+  background: var(--accent);
   color: #ffffff;
-  border-color: var(--notes-accent);
+  border-color: var(--accent);
 }
 
 .quick-note-actions button:disabled {
@@ -606,7 +727,7 @@ body[data-theme="dark"] .quick-notes-page {
 }
 
 /* =========================
-   TABLET - 2 CARDS
+   TABLET
 ========================= */
 
 @media (max-width: 900px) {
@@ -638,7 +759,7 @@ body[data-theme="dark"] .quick-notes-page {
 }
 
 /* =========================
-   MOBILE - 1 CARD
+   MOBILE
 ========================= */
 
 @media (max-width: 550px) {
@@ -673,18 +794,50 @@ body[data-theme="dark"] .quick-notes-page {
     font-size: 17px;
   }
 
+  /* MOBILE MONTH NAVIGATION */
+
   .quick-notes-month-navigation {
+    width: 100%;
+    gap: 7px;
     padding: 12px;
-    gap: 8px;
   }
 
-  .quick-notes-month-navigation input[type="month"] {
+  .quick-notes-month-navigation > button:not(.quick-notes-today-button) {
+    flex-basis: 35px;
+    width: 35px;
+    min-width: 35px;
+    height: 35px;
+  }
+
+  .quick-notes-calendar-wrapper {
     flex: 1;
     min-width: 0;
   }
 
+  .quick-notes-calendar-trigger {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 8px;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .quick-notes-calendar-trigger span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .quick-notes-calendar-popup {
+    left: 50%;
+    width: min(290px, calc(100vw - 40px));
+  }
+
   .quick-notes-month-navigation .quick-notes-today-button {
-    flex: 1;
+    height: 35px;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 10px;
   }
 
   .quick-notes-form-actions {
@@ -704,27 +857,21 @@ body[data-theme="dark"] .quick-notes-page {
 .quick-notes-loader-container {
   width: 100%;
   min-height: 162px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: var(--notes-surface);
-
-  border: 1px solid var(--notes-border);
+  background: var(--soft);
+  border: 1px solid var(--border);
   border-radius: 12px;
 }
 
 .quick-notes-loader {
   width: 34px;
   height: 34px;
-
-  border: 3px solid var(--notes-border);
-  border-top-color: var(--notes-accent);
-  border-right-color: var(--notes-accent);
-
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
   border-radius: 50%;
-
   animation: quickNotesSpin 0.8s linear infinite;
 }
 

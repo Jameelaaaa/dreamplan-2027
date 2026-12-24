@@ -20,17 +20,22 @@ function WelcomeBanner() {
         </h2>
 
         <p>
-          Every little effort brings you closer to the life you're dreaming of.
+          Every little effort brings you closer to the life you’re dreaming of.
           Make today count!
         </p>
 
-        <button className="banner-button" onClick={() => navigate("/planner")}>
+        <button
+          type="button"
+          className="banner-button"
+          onClick={() => navigate("/planner")}
+        >
           Explore your planner
           <ArrowRight size={16} />
         </button>
       </div>
 
-      <div className="banner-decoration">
+      {/* Decoration only, so screen readers skip it */}
+      <div className="banner-decoration" aria-hidden="true">
         <div className="banner-flower">✿</div>
         <span className="banner-star star-one">✦</span>
         <span className="banner-star star-two">✧</span>

@@ -3,18 +3,18 @@
 ========================= */
 
 .vision-page {
-  --vision-bg: #ffffff;
-  --vision-input-bg: #f7f2fa;
-  --vision-soft-bg: #e7dcef;
-  --vision-heading: #43245e;
-  --vision-text: #76538c;
-  --vision-muted: #a98bbd;
-  --vision-border: #e7dcef;
-  --vision-accent: #76538c;
-  --vision-accent-hover: #43245e;
+  --vision-bg: var(--card-bg, #ffffff);
+  --vision-input-bg: var(--page-bg, #f7f2fa);
+  --vision-soft-bg: var(--soft, #e7dcef);
+  --vision-heading: var(--heading, #43245e);
+  --vision-text: var(--text, #76538c);
+  --vision-muted: var(--muted, #927da2);
+  --vision-border: var(--border, #e7dcef);
+  --vision-accent: var(--accent, #76538c);
+  --vision-accent-hover: var(--accent-hover, #43245e);
   --vision-button-text: #ffffff;
-  --vision-shadow: rgba(67, 36, 94, 0.05);
-  --vision-divider: #eee5f3;
+  --vision-shadow: rgba(67, 36, 94, 0.06);
+  --vision-divider: var(--border, #e7dcef);
 
   width: 100%;
   min-width: 0;
@@ -23,10 +23,35 @@
   animation: visionFade 0.4s ease;
 }
 
-/* Soft Lilac Theme */
+.vision-page,
+.vision-page * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   THEME SUPPORT
+========================= */
+
+/* Lavender Dream */
+body[data-theme="lavender"] .vision-page {
+  --vision-bg: #ffffff;
+  --vision-input-bg: #f7f2fa;
+  --vision-soft-bg: #e7dcef;
+  --vision-heading: #43245e;
+  --vision-text: #76538c;
+  --vision-muted: #927da2;
+  --vision-border: #e7dcef;
+  --vision-accent: #76538c;
+  --vision-accent-hover: #43245e;
+  --vision-button-text: #ffffff;
+  --vision-shadow: rgba(67, 36, 94, 0.06);
+  --vision-divider: #eee5f3;
+}
+
+/* Soft Lilac */
 body[data-theme="lilac"] .vision-page {
-  --vision-bg: #f5f0fa;
-  --vision-input-bg: #e7dcef;
+  --vision-bg: #ffffff;
+  --vision-input-bg: #f5f0fa;
   --vision-soft-bg: #e7dcef;
   --vision-heading: #43245e;
   --vision-text: #76538c;
@@ -39,27 +64,32 @@ body[data-theme="lilac"] .vision-page {
   --vision-divider: #dccbea;
 }
 
-/* Deep Lavender Theme */
+/* Deep Lavender - Light Theme */
 body[data-theme="dark"] .vision-page {
-  --vision-bg: #e5d9f0;
-  --vision-input-bg: #f0e8f7;
-  --vision-soft-bg: #dccbea;
+  --vision-bg: #f0e8f7;
+  --vision-input-bg: #f7f2fa;
+  --vision-soft-bg: #e5d9f0;
   --vision-heading: #43245e;
-  --vision-text: #76538c;
-  --vision-muted: #9276a8;
+  --vision-text: #68477f;
+  --vision-muted: #856c9c;
   --vision-border: #cbb5df;
-  --vision-accent: #76538c;
+  --vision-accent: #68477f;
   --vision-accent-hover: #43245e;
   --vision-button-text: #ffffff;
   --vision-shadow: rgba(67, 36, 94, 0.09);
   --vision-divider: #cbb5df;
 }
 
+/* =========================
+   ANIMATION
+========================= */
+
 @keyframes visionFade {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -74,9 +104,18 @@ body[data-theme="dark"] .vision-page {
   margin-bottom: 22px;
 }
 
+.vision-title .card-subtitle {
+  display: inline-block;
+  color: var(--vision-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
 .vision-title h1 {
   font-family: "Playfair Display", serif;
   font-size: 28px;
+  font-weight: 600;
   color: var(--vision-heading);
   margin: 7px 0;
 }
@@ -84,6 +123,7 @@ body[data-theme="dark"] .vision-page {
 .vision-title p {
   color: var(--vision-text);
   font-size: 12px;
+  margin: 0;
 }
 
 /* =========================
@@ -110,16 +150,21 @@ body[data-theme="dark"] .vision-page {
   margin-bottom: 16px;
 }
 
+.vision-heading > svg {
+  flex-shrink: 0;
+}
+
 .vision-heading h3 {
   color: var(--vision-heading);
   font-family: "Playfair Display", serif;
   font-size: 18px;
+  margin: 0;
 }
 
 .vision-heading p {
   color: var(--vision-muted);
   font-size: 11px;
-  margin-top: 3px;
+  margin: 3px 0 0;
 }
 
 /* Labels */
@@ -136,6 +181,7 @@ body[data-theme="dark"] .vision-page {
 
 .vision-input,
 .vision-textarea {
+  display: block;
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--vision-border);
@@ -145,23 +191,32 @@ body[data-theme="dark"] .vision-page {
   color: var(--vision-heading);
   font-family: "Poppins", sans-serif;
   font-size: 12px;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.vision-input {
+  min-height: 40px;
 }
 
 .vision-input:focus,
 .vision-textarea:focus {
-  border-color: var(--vision-muted);
+  border-color: var(--vision-accent);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.09);
 }
 
 .vision-input::placeholder,
 .vision-textarea::placeholder {
   color: var(--vision-muted);
+  opacity: 0.8;
 }
 
 .vision-textarea {
   min-height: 85px;
-  resize: vertical;
+  resize: none;
   line-height: 1.6;
+  background-image: none !important;
 }
 
 /* =========================
@@ -188,6 +243,7 @@ body[data-theme="dark"] .vision-page {
 
 .vision-upload-label:hover {
   background: var(--vision-accent);
+  border-color: var(--vision-accent);
   color: var(--vision-button-text);
 }
 
@@ -196,14 +252,14 @@ body[data-theme="dark"] .vision-page {
 }
 
 .vision-file-name {
-  margin-top: 8px;
+  margin: 8px 0 0;
   color: var(--vision-heading);
   font-size: 11px;
   overflow-wrap: anywhere;
 }
 
 .vision-upload-hint {
-  margin-top: 7px;
+  margin: 7px 0 0;
   color: var(--vision-muted);
   font-size: 10px;
 }
@@ -225,22 +281,25 @@ body[data-theme="dark"] .vision-page {
   color: var(--vision-button-text);
   font-family: "Poppins", sans-serif;
   font-size: 11px;
+  font-weight: 500;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
-.vision-add-button:hover {
+.vision-add-button:hover:not(:disabled) {
   background: var(--vision-accent-hover);
+  transform: translateY(-1px);
 }
 
-.vision-message {
-  margin-top: 10px;
-  color: var(--vision-text);
-  font-size: 11px;
+.vision-add-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* =========================
-   DREAM GALLERY
+   GALLERY SECTION
 ========================= */
 
 .vision-gallery-section {
@@ -255,10 +314,16 @@ body[data-theme="dark"] .vision-page {
   margin-bottom: 14px;
 }
 
+.vision-gallery-heading > svg {
+  flex-shrink: 0;
+}
+
 .vision-gallery-heading h3 {
   color: var(--vision-heading);
   font-family: "Playfair Display", serif;
   font-size: 19px;
+  font-weight: 600;
+  margin: 0;
 }
 
 /* =========================
@@ -272,13 +337,17 @@ body[data-theme="dark"] .vision-page {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  padding: 15px;
   background: var(--vision-bg);
   border: 1px dashed var(--vision-muted);
   border-radius: 15px;
   color: var(--vision-muted);
   font-size: 12px;
   text-align: center;
-  padding: 15px;
+}
+
+.vision-empty p {
+  margin: 0;
 }
 
 /* =========================
@@ -302,11 +371,14 @@ body[data-theme="dark"] .vision-page {
   border: 1px solid var(--vision-border);
   border-radius: 14px;
   box-shadow: 0 3px 12px var(--vision-shadow);
-  transition: transform 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .vision-card:hover {
   transform: translateY(-3px);
+  box-shadow: 0 6px 17px var(--vision-shadow);
 }
 
 /* Uploaded Image */
@@ -345,14 +417,16 @@ body[data-theme="dark"] .vision-page {
 
 .vision-card-top h4 {
   min-width: 0;
+  color: var(--vision-heading);
   font-family: "Playfair Display", serif;
   font-size: 14px;
-  color: var(--vision-heading);
+  font-weight: 600;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
-.vision-card-content p {
-  margin-top: 7px;
+.vision-card-content > p {
+  margin: 7px 0 0;
   color: var(--vision-text);
   font-size: 11px;
   line-height: 1.6;
@@ -382,49 +456,6 @@ body[data-theme="dark"] .vision-page {
 }
 
 /* =========================
-   RESPONSIVE DESIGN
-========================= */
-
-@media (max-width: 1000px) {
-  .vision-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .vision-title h1 {
-    font-size: 25px;
-  }
-
-  .vision-form-card {
-    padding: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  .vision-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .vision-form-card {
-    padding: 16px;
-  }
-
-  .vision-gallery-heading h3 {
-    font-size: 17px;
-  }
-
-  .vision-image,
-  .vision-image-placeholder {
-    height: 170px;
-  }
-
-  .vision-add-button {
-    width: 100%;
-  }
-}
-
-/* =========================
    DATE AND TIME ON CARDS
 ========================= */
 
@@ -446,6 +477,10 @@ body[data-theme="dark"] .vision-page {
   gap: 5px;
 }
 
+.vision-card-datetime svg {
+  flex-shrink: 0;
+}
+
 /* =========================
    PREVIOUS ENTRIES
 ========================= */
@@ -463,15 +498,19 @@ body[data-theme="dark"] .vision-page {
   color: var(--vision-heading);
   font-family: "Playfair Display", serif;
   font-size: 19px;
+  font-weight: 600;
+  margin: 0;
 }
 
 .vision-previous-heading p {
-  margin-top: 4px;
+  margin: 4px 0 0;
   color: var(--vision-muted);
   font-size: 11px;
 }
 
-/* Month Buttons */
+/* =========================
+   MONTH BUTTONS
+========================= */
 
 .vision-month-buttons {
   display: flex;
@@ -517,18 +556,97 @@ body[data-theme="dark"] .vision-page {
   color: #43245e;
 }
 
-/* Selected Month Results */
+/* =========================
+   SELECTED MONTH RESULTS
+========================= */
 
 .vision-previous-results h4 {
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   color: var(--vision-text);
   font-family: "Playfair Display", serif;
   font-size: 16px;
+  font-weight: 600;
 }
 
-/* Mobile */
+/* =========================
+   LOADER
+========================= */
+
+.vision-loading-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+}
+
+.vision-loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--vision-soft-bg);
+  border-top-color: var(--vision-accent);
+  border-radius: 50%;
+  animation: visionLoaderSpin 0.8s linear infinite;
+}
+
+@keyframes visionLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.vision-message {
+  margin-top: 10px;
+  color: var(--vision-text);
+  font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+  .vision-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vision-title h1 {
+    font-size: 25px;
+  }
+
+  .vision-form-card {
+    padding: 18px;
+  }
+}
 
 @media (max-width: 600px) {
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-form-card {
+    padding: 16px;
+  }
+
+  .vision-gallery-heading h3 {
+    font-size: 17px;
+  }
+
+  .vision-image,
+  .vision-image-placeholder {
+    height: 170px;
+  }
+
+  .vision-add-button {
+    width: 100%;
+  }
+
   .vision-month-buttons {
     flex-direction: column;
   }
@@ -541,33 +659,4 @@ body[data-theme="dark"] .vision-page {
   .vision-month-count {
     margin-left: auto;
   }
-}
-
-.page-loader-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 100px;
-}
-
-.page-loader {
-  width: 28px;
-  height: 28px;
-  border: 3px solid #e7dcef;
-  border-top-color: #76538c;
-  border-radius: 50%;
-  animation: page-loader-spin 0.8s linear infinite;
-}
-
-@keyframes page-loader-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.vision-textarea {
-  min-height: 85px;
-  resize: none;
-  line-height: 1.6;
 }

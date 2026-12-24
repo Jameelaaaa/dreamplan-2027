@@ -668,3 +668,15 @@ body:has(.auth-page) {
   color: #65417f;
   text-decoration: underline;
 }
+
+/* Hide browser's default password eye icon */
+.auth-page input[type="password"]::-ms-reveal,
+.auth-page input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* Hide browser decorations */
+.auth-page input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}

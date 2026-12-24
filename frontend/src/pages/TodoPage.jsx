@@ -1,549 +1,3 @@
-// import { useState, useEffect, useMemo } from "react";
-
-// import {
-//   ListTodo,
-//   Plus,
-//   Trash2,
-//   Check,
-//   ChevronLeft,
-//   ChevronRight,
-//   CalendarDays,
-//   ClipboardList,
-//   CircleCheck,
-//   Clock,
-// } from "lucide-react";
-
-// import API from "../api/axios";
-// import { saveNotificationCache } from "../utils/notificationSync";
-
-// import "./TodoPage.css";
-
-// // =========================
-// // DATE HELPERS
-// // =========================
-
-// function getTodayDate() {
-//   const today = new Date();
-
-//   const year = today.getFullYear();
-//   const month = String(today.getMonth() + 1).padStart(2, "0");
-//   const day = String(today.getDate()).padStart(2, "0");
-
-//   return `${year}-${month}-${day}`;
-// }
-
-// function getCurrentMonth() {
-//   return getTodayDate().slice(0, 7);
-// }
-
-// function getMonthName(monthKey) {
-//   const [year, month] = monthKey.split("-");
-
-//   return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
-//     "en-IN",
-//     {
-//       month: "long",
-//       year: "numeric",
-//     },
-//   );
-// }
-
-// function formatDate(dateString, format) {
-//   if (!dateString) return "";
-
-//   const [year, month, day] = dateString.slice(0, 10).split("-");
-
-//   if (format === "MM/DD/YYYY") {
-//     return `${month}/${day}/${year}`;
-//   }
-
-//   if (format === "YYYY-MM-DD") {
-//     return `${year}-${month}-${day}`;
-//   }
-
-//   return `${day}/${month}/${year}`;
-// }
-
-// // =========================
-// // TODO PAGE
-// // =========================
-
-// function TodoPage() {
-//   const [tasks, setTasks] = useState([]);
-
-//   const [newTask, setNewTask] = useState("");
-//   const [dueDate, setDueDate] = useState(getTodayDate());
-//   const [priority, setPriority] = useState("Medium");
-
-//   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
-
-//   const [dateFormat, setDateFormat] = useState("DD/MM/YYYY");
-
-//   const [loading, setLoading] = useState(true);
-//   const [adding, setAdding] = useState(false);
-//   const [error, setError] = useState("");
-
-//   // =========================
-//   // LOAD USER SETTINGS
-//   // =========================
-
-//   useEffect(() => {
-//     let isActive = true;
-
-//     async function fetchSettings() {
-//       try {
-//         const response = await API.get("/settings/");
-
-//         if (isActive) {
-//           setDateFormat(response.data?.date_format || "DD/MM/YYYY");
-//         }
-//       } catch (err) {
-//         console.error("Unable to load settings:", err);
-//       }
-//     }
-
-//     fetchSettings();
-
-//     return () => {
-//       isActive = false;
-//     };
-//   }, []);
-
-//   // =========================
-//   // LOAD TASKS FROM NEONDB
-//   // =========================
-
-//   useEffect(() => {
-//     let isActive = true;
-
-//     async function fetchTasks() {
-//       try {
-//         const response = await API.get("/todos/");
-
-//         const loadedTasks = Array.isArray(response.data) ? response.data : [];
-
-//         if (isActive) {
-//           setTasks(loadedTasks);
-
-//           // Update notification cache
-//           saveNotificationCache({
-//             tasks: loadedTasks,
-//           });
-//         }
-//       } catch (err) {
-//         if (isActive) {
-//           setError(
-//             err.response?.data?.detail ||
-//               "Unable to load tasks. Please log in again.",
-//           );
-//         }
-//       } finally {
-//         if (isActive) {
-//           setLoading(false);
-//         }
-//       }
-//     }
-
-//     fetchTasks();
-
-//     return () => {
-//       isActive = false;
-//     };
-//   }, []);
-
-//   // =========================
-//   // MONTHLY TASKS
-//   // =========================
-
-//   const monthlyTasks = useMemo(() => {
-//     return tasks
-//       .filter((task) => task.due_date?.slice(0, 7) === selectedMonth)
-//       .sort((a, b) => a.due_date.localeCompare(b.due_date));
-//   }, [tasks, selectedMonth]);
-
-//   // =========================
-//   // MONTHLY COUNTS
-//   // =========================
-
-//   const completedTasks = monthlyTasks.filter(
-//     (task) => task.is_completed,
-//   ).length;
-
-//   const pendingTasks = monthlyTasks.length - completedTasks;
-
-//   const completionPercentage =
-//     monthlyTasks.length > 0
-//       ? Math.round((completedTasks / monthlyTasks.length) * 100)
-//       : 0;
-
-//   // =========================
-//   // MONTH NAVIGATION
-//   // =========================
-
-//   function changeMonth(direction) {
-//     const [year, month] = selectedMonth.split("-").map(Number);
-
-//     const newDate = new Date(year, month - 1 + direction, 1);
-
-//     const newYear = newDate.getFullYear();
-//     const newMonth = String(newDate.getMonth() + 1).padStart(2, "0");
-
-//     setSelectedMonth(`${newYear}-${newMonth}`);
-//   }
-
-//   // =========================
-//   // THIS MONTH
-//   // =========================
-
-//   function goToThisMonth() {
-//     setSelectedMonth(getCurrentMonth());
-//   }
-
-//   // =========================
-//   // ADD NEW TASK
-//   // =========================
-
-//   async function addTask() {
-//     if (!newTask.trim()) {
-//       setError("Please enter a task name.");
-//       return;
-//     }
-
-//     if (!dueDate) {
-//       setError("Please select a due date.");
-//       return;
-//     }
-
-//     try {
-//       setAdding(true);
-//       setError("");
-
-//       const response = await API.post("/todos/", {
-//         title: newTask.trim(),
-//         due_date: dueDate,
-//         priority: priority,
-//       });
-
-//       const updatedTasks = [...tasks, response.data];
-
-//       setTasks(updatedTasks);
-
-//       // Update notification cache immediately
-//       saveNotificationCache({
-//         tasks: updatedTasks,
-//       });
-
-//       setNewTask("");
-//       setDueDate(getTodayDate());
-//       setPriority("Medium");
-//     } catch (err) {
-//       setError(
-//         err.response?.data?.detail || "Unable to add task. Please try again.",
-//       );
-//     } finally {
-//       setAdding(false);
-//     }
-//   }
-
-//   // =========================
-//   // COMPLETE / UNCOMPLETE TASK
-//   // =========================
-
-//   async function toggleTask(id) {
-//     const task = tasks.find((item) => item.id === id);
-
-//     if (!task) return;
-
-//     try {
-//       setError("");
-
-//       const response = await API.put(`/todos/${id}`, {
-//         is_completed: !task.is_completed,
-//       });
-
-//       const updatedTasks = tasks.map((item) =>
-//         item.id === id ? response.data : item,
-//       );
-
-//       setTasks(updatedTasks);
-
-//       // Update notification cache immediately
-//       saveNotificationCache({
-//         tasks: updatedTasks,
-//       });
-//     } catch (err) {
-//       setError(err.response?.data?.detail || "Unable to update task.");
-//     }
-//   }
-
-//   // =========================
-//   // DELETE TASK
-//   // =========================
-
-//   async function deleteTask(id) {
-//     const confirmed = window.confirm(
-//       "Are you sure you want to delete this task?",
-//     );
-
-//     if (!confirmed) return;
-
-//     try {
-//       setError("");
-
-//       await API.delete(`/todos/${id}`);
-
-//       const updatedTasks = tasks.filter((task) => task.id !== id);
-
-//       setTasks(updatedTasks);
-
-//       // Update notification cache immediately
-//       saveNotificationCache({
-//         tasks: updatedTasks,
-//       });
-//     } catch (err) {
-//       setError(err.response?.data?.detail || "Unable to delete task.");
-//     }
-//   }
-
-//   // =========================
-//   // UI
-//   // =========================
-
-//   return (
-//     <main className="main-content todo-page">
-//       {/* PAGE HEADING */}
-
-//       <div className="todo-title">
-//         <span className="card-subtitle">ONE STEP AT A TIME</span>
-
-//         <h1>My To-Do List</h1>
-
-//         <p>Organise your little tasks and make today productive.</p>
-//       </div>
-
-//       {/* =========================
-//           ADD TASK CARD
-//       ========================= */}
-
-//       <section className="todo-card">
-//         <div className="todo-heading">
-//           <ListTodo size={22} />
-
-//           <div>
-//             <h3>My Tasks</h3>
-
-//             <p>Add your tasks and set their due dates.</p>
-//           </div>
-//         </div>
-
-//         <div className="todo-input-area">
-//           <input
-//             type="text"
-//             placeholder="Write a new task..."
-//             value={newTask}
-//             onChange={(e) => setNewTask(e.target.value)}
-//             onKeyDown={(e) => {
-//               if (e.key === "Enter") addTask();
-//             }}
-//           />
-
-//           <input
-//             type="date"
-//             value={dueDate}
-//             onChange={(e) => setDueDate(e.target.value)}
-//           />
-
-//           <select
-//             value={priority}
-//             onChange={(e) => setPriority(e.target.value)}
-//           >
-//             <option value="Low">Low Priority</option>
-//             <option value="Medium">Medium Priority</option>
-//             <option value="High">High Priority</option>
-//           </select>
-
-//           <button type="button" onClick={addTask} disabled={adding}>
-//             <Plus size={17} />
-//             {adding ? "Adding..." : "Add Task"}
-//           </button>
-//         </div>
-
-//         {error && <p className="auth-error">{error}</p>}
-//       </section>
-
-//       {/* =========================
-//           MONTHLY TASK HISTORY
-//       ========================= */}
-
-//       <section className="todo-history-card">
-//         {/* HISTORY HEADING */}
-
-//         <div className="todo-history-heading">
-//           <div className="todo-history-icon">
-//             <CalendarDays size={21} />
-//           </div>
-
-//           <div>
-//             <h3>Monthly To-Do History</h3>
-
-//             <p>View all your tasks month by month.</p>
-//           </div>
-//         </div>
-
-//         {/* MONTH NAVIGATION */}
-
-//         <div className="todo-month-navigation">
-//           <button
-//             type="button"
-//             className="todo-month-arrow"
-//             onClick={() => changeMonth(-1)}
-//             aria-label="Previous month"
-//           >
-//             <ChevronLeft size={19} />
-//           </button>
-
-//           <h3>{getMonthName(selectedMonth)}</h3>
-
-//           <button
-//             type="button"
-//             className="todo-month-arrow"
-//             onClick={() => changeMonth(1)}
-//             aria-label="Next month"
-//           >
-//             <ChevronRight size={19} />
-//           </button>
-
-//           <button
-//             type="button"
-//             className="todo-this-month-button"
-//             onClick={goToThisMonth}
-//           >
-//             This Month
-//           </button>
-//         </div>
-
-//         {/* MONTHLY SUMMARY */}
-
-//         <div className="todo-month-summary">
-//           <div className="todo-summary-box">
-//             <div className="todo-summary-icon">
-//               <ClipboardList size={20} />
-//             </div>
-
-//             <div>
-//               <span>Total Tasks</span>
-//               <h2>{monthlyTasks.length}</h2>
-//             </div>
-//           </div>
-
-//           <div className="todo-summary-box">
-//             <div className="todo-summary-icon">
-//               <CircleCheck size={20} />
-//             </div>
-
-//             <div>
-//               <span>Completed</span>
-//               <h2>{completedTasks}</h2>
-//             </div>
-//           </div>
-
-//           <div className="todo-summary-box">
-//             <div className="todo-summary-icon">
-//               <Clock size={20} />
-//             </div>
-
-//             <div>
-//               <span>Pending</span>
-//               <h2>{pendingTasks}</h2>
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* COMPLETION PROGRESS */}
-
-//         <div className="todo-month-progress">
-//           <div className="todo-progress-heading">
-//             <span>Monthly Progress</span>
-//             <strong>{completionPercentage}%</strong>
-//           </div>
-
-//           <div className="todo-progress-track">
-//             <div
-//               className="todo-progress-fill"
-//               style={{
-//                 width: `${completionPercentage}%`,
-//               }}
-//             />
-//           </div>
-//         </div>
-
-//         {/* TASK LIST */}
-
-//         <div className="todo-list">
-//           {loading ? (
-//             <div className="page-loader-wrapper">
-//               <span className="page-loader"></span>
-//             </div>
-//           ) : monthlyTasks.length === 0 ? (
-//             <div className="todo-empty">
-//               <ListTodo size={27} />
-
-//               <h4>No tasks for {getMonthName(selectedMonth)}</h4>
-
-//               <p>Tasks with due dates in this month will appear here.</p>
-//             </div>
-//           ) : (
-//             monthlyTasks.map((task) => (
-//               <div
-//                 className={`todo-item ${task.is_completed ? "completed" : ""}`}
-//                 key={task.id}
-//               >
-//                 <button
-//                   type="button"
-//                   className={`todo-check ${task.is_completed ? "checked" : ""}`}
-//                   onClick={() => toggleTask(task.id)}
-//                   aria-label="Toggle task completion"
-//                 >
-//                   {task.is_completed && <Check size={14} />}
-//                 </button>
-
-//                 <div className="todo-task-details">
-//                   <span className={task.is_completed ? "task-done" : ""}>
-//                     {task.title}
-//                   </span>
-
-//                   <small>
-//                     Due: {formatDate(task.due_date, dateFormat)}
-//                     {" | "}
-//                     Priority: {task.priority}
-//                   </small>
-//                 </div>
-
-//                 <span
-//                   className={`todo-priority ${task.priority?.toLowerCase()}`}
-//                 >
-//                   {task.priority}
-//                 </span>
-
-//                 <button
-//                   type="button"
-//                   className="todo-delete"
-//                   onClick={() => deleteTask(task.id)}
-//                   aria-label="Delete task"
-//                 >
-//                   <Trash2 size={17} />
-//                 </button>
-//               </div>
-//             ))
-//           )}
-//         </div>
-//       </section>
-//     </main>
-//   );
-// }
-
-// export default TodoPage;
-
 import { useState, useEffect, useMemo, useRef } from "react";
 
 import {
@@ -581,7 +35,7 @@ function getTodayDate() {
 }
 
 function parseDate(dateString) {
-  const [year, month, day] = dateString.split("-").map(Number);
+  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
 
   return new Date(year, month - 1, day);
 }
@@ -610,20 +64,32 @@ function getMonthName(monthKey) {
   );
 }
 
-function formatDate(dateString, format) {
+// =========================
+// FORMAT DATE FROM SETTINGS
+// =========================
+
+function formatDate(dateString, format = "DD/MM/YYYY") {
   if (!dateString) return "";
 
   const [year, month, day] = dateString.slice(0, 10).split("-");
 
-  if (format === "MM/DD/YYYY") {
-    return `${month}/${day}/${year}`;
-  }
+  switch (format) {
+    case "MM/DD/YYYY":
+      return `${month}/${day}/${year}`;
 
-  if (format === "YYYY-MM-DD") {
-    return `${year}-${month}-${day}`;
-  }
+    case "DD - MM - YYYY":
+      return `${day} - ${month} - ${year}`;
 
-  return `${day}/${month}/${year}`;
+    case "MM - DD - YYYY":
+      return `${month} - ${day} - ${year}`;
+
+    case "YYYY-MM-DD":
+      return `${year}-${month}-${day}`;
+
+    case "DD/MM/YYYY":
+    default:
+      return `${day}/${month}/${year}`;
+  }
 }
 
 // =========================
@@ -699,7 +165,9 @@ function TodoDatePicker({ value, onChange, dateFormat }) {
 
   function chooseToday() {
     onChange(getTodayDate());
+
     setViewDate(new Date(today.getFullYear(), today.getMonth(), 1));
+
     setOpen(false);
   }
 
@@ -929,7 +397,7 @@ function TodoPriorityDropdown({ value, onChange }) {
 
 function TodoPage() {
   const [newTask, setNewTask] = useState("");
-  const [dueDate, setDueDate] = useState(getTodayDate());
+  const [dueDate, setDueDate] = useState(getTodayDate);
   const [priority, setPriority] = useState("Medium");
 
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
@@ -994,7 +462,6 @@ function TodoPage() {
 
   const dateFormat = settings?.date_format || "DD/MM/YYYY";
 
-  // Loader depends only on task loading.
   const loading = tasksLoading;
 
   // =========================
@@ -1222,7 +689,7 @@ function TodoPage() {
         {displayedError && <p className="auth-error">{displayedError}</p>}
       </section>
 
-      {/* MONTHLY TASK HISTORY */}
+      {/* MONTHLY TODO HISTORY */}
 
       <section className="todo-history-card">
         <div className="todo-history-heading">
@@ -1316,7 +783,9 @@ function TodoPage() {
           <div className="todo-progress-track">
             <div
               className="todo-progress-fill"
-              style={{ width: `${completionPercentage}%` }}
+              style={{
+                width: `${completionPercentage}%`,
+              }}
             />
           </div>
         </div>

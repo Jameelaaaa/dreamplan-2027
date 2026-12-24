@@ -46,6 +46,7 @@ app = FastAPI(
 # CORS CONFIGURATION
 # =========================
 
+# Add your live website URL here when you deploy
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -110,7 +111,9 @@ def test_database():
             }
 
     except Exception as error:
+        # Keep the details in the server log, not in the response
+        print("Database error:", error)
+
         return {
-            "database": "Connection failed",
-            "error": str(error)
+            "database": "Connection failed"
         }
