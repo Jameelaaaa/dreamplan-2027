@@ -196,7 +196,7 @@ DreamPlan
                         font-size: 11px;
                         margin: 0;
                     ">
-                        The DreamPlan
+                        The DreamPlan 
                     </p>
                 </div>
 
