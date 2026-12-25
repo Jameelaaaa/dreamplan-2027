@@ -41,6 +41,11 @@ app = FastAPI(
     title="DreamPlan 2027 API"
 )
 
+origins=[
+    "http://localhost:5173", 
+    "https://dreamplan-2027-frontend.vercel.app"
+],
+
 
 # =========================
 # CORS CONFIGURATION
@@ -49,7 +54,7 @@ app = FastAPI(
 # Add your live website URL here when you deploy
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://dreamplan-2027-frontend.vercel.app/"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
