@@ -13,7 +13,7 @@ import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
 import CustomAlert from "../components/CustomAlert";
 
-import "./SettingsPage.css";
+import "../page-styling/SettingsPage.css";
 
 // =========================
 // DEFAULT SETTINGS

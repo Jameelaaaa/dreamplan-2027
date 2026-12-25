@@ -16,7 +16,7 @@ import {
   saveNotificationCache,
 } from "../utils/notificationSync";
 
-import "./Dashboard.css";
+import "../component-styling/Dashboard.css";
 
 // Today's date as YYYY-MM-DD
 function getToday() {

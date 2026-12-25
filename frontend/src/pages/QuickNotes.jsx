@@ -24,7 +24,7 @@ import {
 import { useCachedFetch } from "../hooks/useCachedFetch";
 import CustomAlert from "../components/CustomAlert";
 
-import "./QuickNotes.css";
+import "../page-styling/QuickNotes.css";
 
 // =========================
 // FETCH QUICK NOTES

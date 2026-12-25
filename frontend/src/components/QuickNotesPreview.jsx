@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { getQuickNotes } from "../api/quickNotes";
 import { useCachedFetch } from "../hooks/useCachedFetch";
 
-import "./QuickNotesPreview.css";
+import "../component-styling/QuickNotesPreview.css";
 
 // Fetch the full list, the same shape that prefetchData.js saves
 const fetchNotes = () =>

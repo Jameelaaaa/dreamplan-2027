@@ -17,7 +17,7 @@ import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
 import CustomAlert from "../components/CustomAlert";
 
-import "./JournalPage.css";
+import "../page-styling/JournalPage.css";
 
 // =========================
 // DATE HELPERS

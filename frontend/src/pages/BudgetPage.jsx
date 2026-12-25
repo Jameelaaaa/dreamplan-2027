@@ -17,7 +17,7 @@ import API from "../api/axios";
 import { useCachedFetch, setCachedData } from "../hooks/useCachedFetch";
 import MonthPicker from "../components/MonthPicker";
 import CustomAlert from "../components/CustomAlert";
-import "./BudgetPage.css";
+import "../page-styling/BudgetPage.css";
 
 // =========================
 // DATE HELPERS

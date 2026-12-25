@@ -25,7 +25,7 @@ import {
 
 import CustomAlert from "../components/CustomAlert";
 
-import "./ProfilePage.css";
+import "../page-styling/ProfilePage.css";
 
 // =========================
 // GET PROFILE PHOTO

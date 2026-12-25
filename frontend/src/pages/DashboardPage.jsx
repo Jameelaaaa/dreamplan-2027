@@ -11,7 +11,7 @@ import DailyInspiration from "../components/DailyInspiration";
 
 import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
-import "./DashboardPage.css";
+import "../page-styling/DashboardPage.css";
 
 function getTodayDate() {
   const today = new Date();

@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
-import "./UpcomingEvents.css";
+import "../component-styling/UpcomingEvents.css";
 
 // Keep only the date part, so a date with a time also works
 function formatEventDate(dateString) {

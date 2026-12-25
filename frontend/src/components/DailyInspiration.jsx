@@ -11,7 +11,7 @@ import {
   Frown,
 } from "lucide-react";
 import { getCurrentUserId } from "../api/auth";
-import "./DailyInspiration.css";
+import "../component-styling/DailyInspiration.css";
 
 const OLD_KEY = "dreamplan-inspirations";
 

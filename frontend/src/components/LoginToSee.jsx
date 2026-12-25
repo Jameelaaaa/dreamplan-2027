@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { Flower2, LockKeyhole, Sparkles, ArrowRight } from "lucide-react";
 
-import "./LoginToSeePage.css";
+import "../component-styling/LoginToSee.css";
 
 function LoginToSeePage() {
   const location = useLocation();

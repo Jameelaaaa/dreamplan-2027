@@ -4,10 +4,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from backend.src.database.database import get_db
-from backend.src.database.models import Planner, User
-from backend.src.database.schemas import PlannerCreate, PlannerUpdate, PlannerResponse
-from backend.src.auth.auth import get_current_user
+from src.database.database import get_db
+from src.database.models import Planner, User
+from src.database.schemas import PlannerCreate, PlannerUpdate, PlannerResponse
+from src.auth.auth import get_current_user
 
 
 router = APIRouter(

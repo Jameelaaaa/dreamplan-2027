@@ -27,7 +27,7 @@ import {
   CircleCheck,
 } from "lucide-react";
 
-import "./HomePage.css";
+import "../page-styling/HomePage.css";
 
 const features = [
   {

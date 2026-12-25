@@ -10,7 +10,7 @@ import {
 
 import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
-import "./Calendar.css";
+import "../component-styling/Calendar.css";
 
 const defaultSettings = {
   date_format: "DD/MM/YYYY",

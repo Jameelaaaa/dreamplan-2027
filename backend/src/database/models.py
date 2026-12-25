@@ -11,7 +11,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.sql import func
 
-from backend.src.database.database import Base
+from src.database.database import Base
 
 
 # =========================

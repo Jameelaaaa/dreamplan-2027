@@ -17,7 +17,7 @@ import {
 import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
 import CustomAlert from "../components/CustomAlert";
-import "./PlannerPage.css";
+import "../page-styling/PlannerPage.css";
 
 // =========================
 // DATE HELPERS

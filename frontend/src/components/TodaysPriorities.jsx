@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, ListTodo } from "lucide-react";
 import API from "../api/axios";
-import "./TodaysPriorities.css";
+import "../component-styling/TodaysPriorities.css";
 
 function TodaysPriorities({ tasks, setTasks, loading }) {
   const [error, setError] = useState("");

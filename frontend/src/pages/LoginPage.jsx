@@ -1,4 +1,4 @@
-import "./LoginPage.css";
+import "../page-styling/LoginPage.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

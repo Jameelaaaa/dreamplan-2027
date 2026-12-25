@@ -1,6 +1,6 @@
 import { Sparkles, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import "./WelcomeBanner.css";
+import "../component-styling/WelcomeBanner.css";
 
 function WelcomeBanner() {
   const navigate = useNavigate();

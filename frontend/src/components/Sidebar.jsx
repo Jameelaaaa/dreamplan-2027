@@ -23,7 +23,7 @@ import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { logoutUser } from "../api/auth";
 import CustomAlert from "./CustomAlert";
 
-import "./Sidebar.css";
+import "../component-styling/Sidebar.css";
 
 // =========================
 // SIDEBAR MENU ITEMS

@@ -1,5 +1,5 @@
-import "./LoginPage.css";
-import "./SignupPage.css";
+import "../page-styling/LoginPage.css";
+import "../page-styling/SignupPage.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";

@@ -17,7 +17,7 @@ import { saveNotificationCache } from "../utils/notificationSync";
 import MonthPicker from "../components/MonthPicker";
 import CustomAlert from "../components/CustomAlert";
 
-import "./EventsPage.css";
+import "../page-styling/EventsPage.css";
 
 // Today's date as YYYY-MM-DD
 function getTodayDate() {

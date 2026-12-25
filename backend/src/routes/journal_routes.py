@@ -2,14 +2,14 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from backend.src.database.database import get_db
-from backend.src.database.models import JournalEntry, User
-from backend.src.database.schemas import (
+from src.database.database import get_db
+from src.database.models import JournalEntry, User
+from src.database.schemas import (
     JournalCreate,
     JournalUpdate,
     JournalResponse
 )
-from backend.src.auth.auth import get_current_user
+from src.auth.auth import get_current_user
 
 
 router = APIRouter(

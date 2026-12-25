@@ -1,6 +1,6 @@
 import { CheckCircle2, AlertCircle, AlertTriangle, X } from "lucide-react";
 
-import "./CustomAlert.css";
+import "../component-styling/CustomAlert.css";
 
 function CustomAlert({
   type = "success",

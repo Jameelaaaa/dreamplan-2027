@@ -16,10 +16,10 @@ from fastapi import (
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from backend.src.database.database import get_db
-from backend.src.database.models import Vision, User
-from backend.src.database.schemas import VisionResponse
-from backend.src.auth.auth import get_current_user
+from src.database.database import get_db
+from src.database.models import Vision, User
+from src.database.schemas import VisionResponse
+from src.auth.auth import get_current_user
 
 
 router = APIRouter(

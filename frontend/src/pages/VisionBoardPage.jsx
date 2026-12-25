@@ -21,7 +21,7 @@ import API from "../api/axios";
 import { useCachedFetch } from "../hooks/useCachedFetch";
 import CustomAlert from "../components/CustomAlert";
 
-import "./VisionBoardPage.css";
+import "../page-styling/VisionBoardPage.css";
 
 // =========================
 // DATE AND MONTH HELPERS

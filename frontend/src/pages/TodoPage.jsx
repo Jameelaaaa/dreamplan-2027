@@ -18,7 +18,7 @@ import { useCachedFetch } from "../hooks/useCachedFetch";
 import { saveNotificationCache } from "../utils/notificationSync";
 import CustomAlert from "../components/CustomAlert";
 
-import "./TodoPage.css";
+import "../page-styling/TodoPage.css";
 
 // =========================
 // DATE HELPERS

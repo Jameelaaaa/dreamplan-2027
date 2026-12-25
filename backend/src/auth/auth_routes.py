@@ -20,10 +20,9 @@ from fastapi import (
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from backend.src.database.database import get_db
-from backend.src.database.models import User, PasswordResetOTP
-
-from backend.src.database.schemas import (
+from src.database.database import get_db
+from src.database.models import User, PasswordResetOTP
+from src.database.schemas import (
     UserCreate,
     UserLogin,
     UserResponse,
@@ -41,8 +40,8 @@ from security import (
     SECRET_KEY
 )
 
-from backend.src.auth.auth import get_current_user
-from backend.src.email.email_service import send_otp_email
+from src.auth.auth import get_current_user
+from src.email.email_service import send_otp_email
 
 
 router = APIRouter(

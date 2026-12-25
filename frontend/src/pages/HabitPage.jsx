@@ -31,7 +31,7 @@ import { useCachedFetch } from "../hooks/useCachedFetch";
 import MonthPicker from "../components/MonthPicker";
 import CustomAlert from "../components/CustomAlert";
 
-import "./HabitPage.css";
+import "../page-styling/HabitPage.css";
 
 // =========================
 // DATE HELPERS

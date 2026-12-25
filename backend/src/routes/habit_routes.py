@@ -6,16 +6,16 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from backend.src.database.database import get_db
-from backend.src.database.models import Habit, HabitLog, User
-from backend.src.database.schemas import (
+from src.database.database import get_db
+from src.database.models import Habit, HabitLog, User
+from src.database.schemas import (
     HabitCreate,
     HabitUpdate,
     HabitResponse,
     HabitLogUpdate,
     HabitLogResponse
 )
-from backend.src.auth.auth import get_current_user
+from src.auth.auth import get_current_user
 
 
 router = APIRouter(

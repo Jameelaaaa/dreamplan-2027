@@ -1,5 +1,5 @@
 import { Target, CheckCircle2 } from "lucide-react";
-import "./DailyProgress.css";
+import "../component-styling/DailyProgress.css";
 
 function DailyProgress({ completed, total }) {
   // Avoid dividing by zero when there are no tasks today
