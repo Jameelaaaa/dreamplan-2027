@@ -3,9 +3,11 @@ import { clearCachedData } from "../hooks/useCachedFetch";
 
 const API = axios.create({
   baseURL:
-    "https://dreamplan-2027-backend.vercel.app" |
-    "http://localhost:8000" |
-    "http://127.0.0.1:8000",
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+      ? "http://localhost:8000"
+      : "https://dreamplan-2027-backend.vercel.app",
+
   headers: {
     "Content-Type": "application/json",
   },
