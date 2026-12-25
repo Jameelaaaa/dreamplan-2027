@@ -2,14 +2,14 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from database import get_db
-from models import QuickNote, User
-from schemas import (
+from backend.src.database.database import get_db
+from backend.src.database.models import QuickNote, User
+from backend.src.database.schemas import (
     QuickNoteCreate,
     QuickNoteUpdate,
     QuickNoteResponse
 )
-from auth import get_current_user
+from backend.src.auth.auth import get_current_user
 
 
 router = APIRouter(

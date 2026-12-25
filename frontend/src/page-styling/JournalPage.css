@@ -327,6 +327,7 @@
   box-shadow: none;
   appearance: none;
   transition: 0.2s ease;
+  resize: none;
 }
 
 .journal-textarea:focus {

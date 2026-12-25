@@ -343,6 +343,7 @@
   appearance: none;
   -webkit-appearance: none;
   background-image: none !important;
+  resize: none;
 }
 
 .planner-textarea:focus,

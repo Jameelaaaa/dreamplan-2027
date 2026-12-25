@@ -3,10 +3,10 @@ from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from database import get_db
-from models import Event, User
-from schemas import EventCreate, EventUpdate, EventResponse
-from auth import get_current_user
+from backend.src.database.database import get_db
+from backend.src.database.models import Event, User
+from backend.src.database.schemas import EventCreate, EventUpdate, EventResponse
+from backend.src.auth.auth import get_current_user
 
 
 router = APIRouter(

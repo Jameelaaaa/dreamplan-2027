@@ -30,7 +30,7 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
-// Token expire ya invalid ho to auto-logout
+// Automatically log out if the token has expired or is invalid
 API.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -38,7 +38,6 @@ API.interceptors.response.use(
     const isAuthRequest =
       url.includes("/auth/login") || url.includes("/auth/signup");
 
-    // Galat password wale 401 par logout nahi karna
     if (
       error.response?.status === 401 &&
       !isAuthRequest &&
@@ -49,7 +48,6 @@ API.interceptors.response.use(
       localStorage.removeItem("dreamplan-name");
       clearCachedData();
 
-      // Page reload hota hai, isliye memory wala data bhi saaf ho jata hai
       window.location.replace("/login");
     }
 

@@ -6,24 +6,24 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from database import engine, Base
-import models
+from backend.src.database.database import engine, Base
+import backend.src.database.models as models
 
 # =========================
 # IMPORT API ROUTES
 # =========================
 
-from auth_routes import router as auth_router
-from todo_routes import router as todo_router
-from event_routes import router as event_router
-from planner_routes import router as planner_router
-from budget_routes import router as budget_router
-from journal_routes import router as journal_router
-from habit_routes import router as habit_router
-from quick_note_routes import router as quick_note_router
-from vision_routes import router as vision_router
-from settings_routes import router as settings_router
-from daily_inspiration_routes import router as daily_inspiration_router
+from backend.src.auth.auth_routes import router as auth_router
+from backend.src.routes.todo_routes import router as todo_router
+from backend.src.routes.event_routes import router as event_router
+from backend.src.routes.planner_routes import router as planner_router
+from backend.src.routes.budget_routes import router as budget_router
+from backend.src.routes.journal_routes import router as journal_router
+from backend.src.routes.habit_routes import router as habit_router
+from backend.src.routes.quick_note_routes import router as quick_note_router
+from backend.src.routes.vision_routes import router as vision_router
+from backend.src.routes.settings_routes import router as settings_router
+from backend.src.routes.daily_inspiration_routes import router as daily_inspiration_router
 
 
 # =========================
