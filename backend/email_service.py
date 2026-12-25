@@ -1,9 +1,9 @@
-
 import os
 import smtplib
 import html
 
 from email.message import EmailMessage
+from email.utils import formataddr
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -27,7 +27,6 @@ def send_otp_email(receiver_email: str, otp: str):
 
     # Safely escape values used in HTML
     safe_otp = html.escape(str(otp))
-    safe_receiver = html.escape(receiver_email)
 
     # =========================
     # EMAIL MESSAGE
@@ -35,8 +34,8 @@ def send_otp_email(receiver_email: str, otp: str):
 
     message = EmailMessage()
 
-    message["Subject"] = "DreamPlan | Your Password Reset Code"
-    message["From"] = smtp_email
+    message["Subject"] = "Let's get you back to your dreams ✿"
+    message["From"] = formataddr(("The DreamPlan", smtp_email))
     message["To"] = receiver_email
 
     # =========================
@@ -71,6 +70,11 @@ DreamPlan
             background-color: #f8f3fc;
             font-family: Arial, sans-serif;
         ">
+
+            <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+                Open this email to continue your password reset ♡
+                {"&#847;&zwnj;&nbsp;" * 120}
+            </div>
 
             <div style="
                 max-width: 480px;
@@ -192,7 +196,7 @@ DreamPlan
                         font-size: 11px;
                         margin: 0;
                     ">
-                        DreamPlan Team
+                        The DreamPlan
                     </p>
                 </div>
 
