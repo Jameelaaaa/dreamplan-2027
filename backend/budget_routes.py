@@ -34,6 +34,10 @@ def get_month_start(value: date):
 # GET MONTHLY BUDGET
 # =========================
 
+# =========================
+# GET MONTHLY BUDGET
+# =========================
+
 @router.get(
     "/monthly/{budget_month}",
     response_model=BudgetResponse
@@ -51,10 +55,12 @@ def get_monthly_budget(
     ).first()
 
     if not budget:
-        raise HTTPException(
-            status_code=404,
-            detail="Monthly budget not found."
-        )
+        return {
+            "id": 0,
+            "user_id": current_user.id,
+            "budget_month": month_start,
+            "budget_limit": 0
+        }
 
     return budget
 
