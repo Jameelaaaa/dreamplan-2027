@@ -49,6 +49,7 @@ origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://dreamplan-2027-frontend.vercel.app",
+    "https://dreamplan-2027.vercel.app/"
 ]
 
 app.add_middleware(
