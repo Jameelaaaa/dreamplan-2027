@@ -178,3 +178,21 @@ html body[data-theme] .page-loader {
   --loader-track: var(--border);
   --loader-color: var(--accent);
 }
+
+/* Remove blue tap highlight throughout the app */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Remove default mobile touch highlight */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep custom keyboard focus visible */
+:focus-visible {
+  outline: 2px solid #76538c;
+  outline-offset: 2px;
+}

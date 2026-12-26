@@ -7,6 +7,7 @@ import {
   Save,
   RotateCcw,
   Check,
+  ChevronRight,
 } from "lucide-react";
 
 import API from "../api/axios";
@@ -30,6 +31,99 @@ const allowedThemes = ["lavender", "lilac", "dark"];
 
 function getValidTheme(theme) {
   return allowedThemes.includes(theme) ? theme : "lavender";
+}
+
+// =========================
+// DROPDOWN OPTIONS
+// =========================
+
+const DATE_FORMATS = [
+  "DD/MM/YYYY",
+  "MM/DD/YYYY",
+  "YYYY-MM-DD",
+  "DD - MM - YYYY",
+  "MM - DD - YYYY",
+];
+
+const WEEK_STARTS = ["Monday", "Sunday"];
+
+const CALENDAR_VIEWS = ["Monthly", "Weekly"];
+
+// =========================
+// CUSTOM DROPDOWN
+// =========================
+
+function SettingsDropdown({ id, label, value, options, onChange, disabled }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleOutsideClick(event) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [open]);
+
+  return (
+    <div className="settings-dropdown" ref={wrapperRef}>
+      <button
+        type="button"
+        id={id}
+        className={`settings-dropdown-trigger ${open ? "active" : ""}`}
+        onClick={() => setOpen((previous) => !previous)}
+        aria-label={`${label}: ${value}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        disabled={disabled}
+      >
+        <span>{value}</span>
+        <ChevronRight size={16} className="settings-dropdown-chevron" />
+      </button>
+
+      {open && !disabled && (
+        <div
+          className="settings-dropdown-options"
+          role="listbox"
+          aria-label={label}
+        >
+          {options.map((option) => (
+            <button
+              type="button"
+              key={option}
+              role="option"
+              aria-selected={value === option}
+              className={`settings-dropdown-option ${
+                value === option ? "selected" : ""
+              }`}
+              onClick={() => {
+                onChange(option);
+                setOpen(false);
+              }}
+            >
+              <span className="settings-dropdown-dot" />
+              <span>{option}</span>
+              {value === option && <Check size={15} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SettingsPage() {
@@ -415,18 +509,14 @@ function SettingsPage() {
           <div className="preference-field">
             <label htmlFor="dateFormat">Date Format</label>
 
-            <select
+            <SettingsDropdown
               id="dateFormat"
+              label="Date Format"
               value={settings.date_format}
-              onChange={(e) => updateSetting("date_format", e.target.value)}
+              options={DATE_FORMATS}
+              onChange={(value) => updateSetting("date_format", value)}
               disabled={saving}
-            >
-              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
-              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
-              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
-              <option value="DD - MM - YYYY">DD - MM - YYYY</option>
-              <option value="MM - DD - YYYY">MM - DD - YYYY</option>
-            </select>
+            />
           </div>
 
           {/* WEEK START */}
@@ -434,15 +524,14 @@ function SettingsPage() {
           <div className="preference-field">
             <label htmlFor="weekStart">Week Starts On</label>
 
-            <select
+            <SettingsDropdown
               id="weekStart"
+              label="Week Starts On"
               value={settings.week_start}
-              onChange={(e) => updateSetting("week_start", e.target.value)}
+              options={WEEK_STARTS}
+              onChange={(value) => updateSetting("week_start", value)}
               disabled={saving}
-            >
-              <option value="Monday">Monday</option>
-              <option value="Sunday">Sunday</option>
-            </select>
+            />
           </div>
 
           {/* CALENDAR VIEW */}
@@ -450,15 +539,14 @@ function SettingsPage() {
           <div className="preference-field">
             <label htmlFor="calendarView">Default Calendar View</label>
 
-            <select
+            <SettingsDropdown
               id="calendarView"
+              label="Default Calendar View"
               value={settings.calendar_view}
-              onChange={(e) => updateSetting("calendar_view", e.target.value)}
+              options={CALENDAR_VIEWS}
+              onChange={(value) => updateSetting("calendar_view", value)}
               disabled={saving}
-            >
-              <option value="Monthly">Monthly</option>
-              <option value="Weekly">Weekly</option>
-            </select>
+            />
           </div>
         </div>
       </section>

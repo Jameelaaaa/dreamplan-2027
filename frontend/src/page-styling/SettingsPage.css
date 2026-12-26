@@ -193,23 +193,120 @@
   font-weight: 500;
 }
 
-.preference-field select {
+/* =========================
+   Custom Dropdown
+========================= */
+
+.settings-dropdown {
+  position: relative;
   width: 100%;
+  min-width: 0;
+}
+
+.settings-dropdown-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--settings-border);
   border-radius: 10px;
-  outline: none;
+  background: var(--settings-surface);
   color: var(--settings-text);
-  background-color: var(--settings-surface);
   font-family: "Poppins", sans-serif;
   font-size: 12px;
+  text-align: left;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
-.preference-field select:focus {
+.settings-dropdown-trigger:not(:disabled):hover,
+.settings-dropdown-trigger.active {
   border-color: var(--settings-accent);
+  background: var(--settings-card);
   box-shadow: 0 0 0 3px var(--settings-hover);
+}
+
+.settings-dropdown-chevron {
+  flex-shrink: 0;
+  color: var(--settings-accent);
+  transition: transform 0.2s ease;
+}
+
+.settings-dropdown-trigger.active .settings-dropdown-chevron {
+  transform: rotate(90deg);
+}
+
+.settings-dropdown-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  background: var(--settings-card);
+  border: 1px solid var(--settings-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--settings-shadow);
+  animation: settingsDropdownOpen 0.18s ease;
+}
+
+.settings-dropdown-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--settings-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.settings-dropdown-option:hover {
+  background: var(--settings-surface);
+  color: var(--settings-heading);
+}
+
+.settings-dropdown-option.selected {
+  background: var(--settings-hover);
+  color: var(--settings-heading);
+  font-weight: 600;
+}
+
+.settings-dropdown-option > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--settings-accent);
+}
+
+.settings-dropdown-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--settings-accent);
+}
+
+@keyframes settingsDropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================
@@ -259,10 +356,6 @@
     transform: translateY(-2px);
   }
 
-  .preference-field select:not(:disabled):hover {
-    border-color: var(--settings-accent);
-  }
-
   .settings-save-button:not(:disabled):hover {
     background: var(--settings-accent-hover);
     transform: translateY(-2px);
@@ -275,6 +368,7 @@
 }
 
 .theme-option:focus-visible,
+.settings-dropdown button:focus-visible,
 .settings-save-button:focus-visible,
 .settings-reset-button:focus-visible {
   outline: 2px solid var(--settings-accent);
@@ -282,7 +376,7 @@
 }
 
 .theme-option:disabled,
-.preference-field select:disabled,
+.settings-dropdown-trigger:disabled,
 .settings-save-button:disabled,
 .settings-reset-button:disabled {
   opacity: 0.6;
@@ -352,5 +446,11 @@
   .settings-save-button,
   .settings-reset-button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-dropdown-options {
+    animation: none;
   }
 }

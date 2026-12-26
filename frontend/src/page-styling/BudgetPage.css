@@ -236,8 +236,7 @@ body[data-theme="dark"] .budget-page {
   align-items: center;
 }
 
-.budget-form input,
-.budget-form select {
+.budget-form input {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -256,19 +255,13 @@ body[data-theme="dark"] .budget-page {
   color: var(--budget-muted);
 }
 
-.budget-form input:focus,
-.budget-form select:focus {
+.budget-form input:focus {
   border-color: var(--budget-accent);
   box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
 }
 
-.budget-form select option {
-  background: var(--budget-card);
-  color: var(--budget-text);
-}
-
 /* Add / Update / Cancel Buttons
-   ">" keeps these styles away from the calendar buttons */
+   ">" keeps these styles away from the calendar and dropdown buttons */
 .budget-form > button {
   display: inline-flex;
   align-items: center;
@@ -300,6 +293,127 @@ body[data-theme="dark"] .budget-page {
 
 .budget-form .budget-cancel-button:hover {
   background: var(--budget-accent-hover);
+}
+
+/* =========================
+   Custom Dropdown (Type + Category)
+========================= */
+.budget-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.budget-dropdown-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--budget-border);
+  border-radius: 10px;
+  background: var(--budget-surface);
+  color: var(--budget-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.budget-dropdown-trigger:hover,
+.budget-dropdown-trigger.active {
+  border-color: var(--budget-accent);
+  background: var(--budget-card);
+  box-shadow: 0 0 0 3px rgba(118, 83, 140, 0.12);
+}
+
+.budget-dropdown-chevron {
+  flex-shrink: 0;
+  color: var(--budget-accent);
+  transition: transform 0.2s ease;
+}
+
+.budget-dropdown-trigger.active .budget-dropdown-chevron {
+  transform: rotate(90deg);
+}
+
+.budget-dropdown-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 170px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--budget-card);
+  border: 1px solid var(--budget-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--budget-shadow);
+  animation: budgetDropdownOpen 0.18s ease;
+}
+
+.budget-dropdown-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--budget-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.budget-dropdown-option:hover {
+  background: var(--budget-surface);
+  color: var(--budget-heading);
+}
+
+.budget-dropdown-option.selected {
+  background: var(--budget-icon-bg);
+  color: var(--budget-heading);
+  font-weight: 600;
+}
+
+.budget-dropdown-option > svg {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--budget-accent);
+}
+
+.budget-dropdown-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.budget-dropdown button:focus-visible {
+  outline: 2px solid var(--budget-accent);
+  outline-offset: -2px;
+}
+
+@keyframes budgetDropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================
@@ -752,7 +866,8 @@ body[data-theme="dark"] .budget-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .planner-date-picker-popup {
+  .planner-date-picker-popup,
+  .budget-dropdown-options {
     animation: none;
   }
 }
